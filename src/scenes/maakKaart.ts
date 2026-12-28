@@ -2,7 +2,7 @@ import type { Kaart, Kamer, Opening, Voorwerp } from '../engine/model.ts';
 import { maakRng } from '../engine/rng.ts';
 import { VOORWERPEN, type VoorwerpSoort } from './voorwerpen.ts';
 
-const PER_TEKEN = new Map(Object.entries(VOORWERPEN as Record<string, VoorwerpSoort>).map(([id, v]) => [v.teken, id]));
+const PER_TEKEN = new Map(Object.entries(VOORWERPEN as Record<string, VoorwerpSoort>).flatMap(([id, v]) => (v.teken ? [[v.teken, id] as const] : [])));
 
 export function maakKaart(locatie: string, kamers: Record<string, Omit<Kamer, 'id'>>, tekening: string): Kaart {
   const regels = tekening.trim().split('\n').map((r) => r.trim().split(/\s+/));

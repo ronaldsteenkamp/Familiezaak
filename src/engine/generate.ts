@@ -6,7 +6,7 @@ import { maakRng, type Rng } from './rng.ts';
 import { zoekOplossingen } from './solver.ts';
 
 /** Ophogen bij elke wijziging die een andere zaak kan opleveren. */
-export const GENERATOR_VERSIE = 1;
+export const GENERATOR_VERSIE = 2;
 
 export type Opdracht = {
   seed: string;

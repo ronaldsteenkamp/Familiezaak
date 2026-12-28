@@ -10,9 +10,9 @@ import { Avatar } from './tekening/Avatar.tsx';
 
 const BEGIN: Familie = { kanten: { A: 'de familie A', B: 'de familie B' }, leden: [], gasten: DEMOFAMILIE.gasten, huisdieren: [], voorwerpen: [], feesten: [], locaties: [] };
 export type FamilieProps = { familie: Familie; eigen: boolean; zetFamilie: (f: Familie) => void; bewaard: boolean };
-type Pakketdeel = { uitPakket: boolean; heeftPakket: boolean; naar: (pad: string) => void; stopEigen: () => void; vergeet: () => void };
+type Pakketdeel = { uitPakket: boolean; heeftPakket: boolean; /** De familie die klaarstaat terwijl je met de standaardpersonages speelt. */ pauze: Familie | null; zetStandaard: (aan: boolean) => void; naar: (pad: string) => void; stopEigen: () => void; vergeet: () => void };
 
-export function Familiescherm({ familie: f, eigen, zetFamilie, bewaard, open, spullen, terug, uitPakket, heeftPakket, naar, stopEigen, vergeet }: FamilieProps & Pakketdeel & { spullen: () => void; open: (id: string) => void; terug: () => void }) {
+export function Familiescherm({ familie: f, eigen, zetFamilie, bewaard, open, spullen, terug, uitPakket, heeftPakket, pauze, zetStandaard, naar, stopEigen, vergeet }: FamilieProps & Pakketdeel & { spullen: () => void; open: (id: string) => void; terug: () => void }) {
   const kiezer = useRef<HTMLInputElement>(null);
   const [fout, setFout] = useState('');
   const [nieuw, setNieuw] = useState<Familie | null>(null);
@@ -66,6 +66,13 @@ export function Familiescherm({ familie: f, eigen, zetFamilie, bewaard, open, sp
       {!l.doetMee && <small>doet niet mee</small>}
     </button>
   );
+  const naarStandaard = (tekst: string) => (
+    <section>
+      <h2>Standaardpersonages</h2>
+      <p>{tekst}</p>
+      <button className="knop rustig" onClick={() => zetStandaard(true)}>Speel met de standaardpersonages</button>
+    </section>
+  );
   return (
     <main className="thuis familie">
       <header><button className="terugknop" onClick={terug} aria-label="Terug naar het album">{ICOON.terug}</button><h1>De familie</h1></header>
@@ -84,7 +91,13 @@ export function Familiescherm({ familie: f, eigen, zetFamilie, bewaard, open, sp
               <button className="knop rustig" onClick={() => setVraag('weg')}>Haal de familie van dit toestel</button>
             </div>
           </section>
+          {naarStandaard('Losse zaken gaan dan over de verzonnen familie. De zaak van vandaag blijft over jullie gaan.')}
         </>
+      ) : pauze ? (
+        <section>
+          <p>Je speelt nu met de standaardpersonages. {pauze.leden.length ? `Jullie eigen familie, met ${pauze.leden.length} ${pauze.leden.length === 1 ? 'persoon' : 'personen'}, is bewaard.` : 'Waar je aan begonnen was, is bewaard.'}</p>
+          <button className="knop groot" onClick={() => zetStandaard(false)}>Ga verder met jullie familie</button>
+        </section>
       ) : !eigen ? (
         <section>
           <p>Je speelt nu met een verzonnen familie. Voer jullie eigen twee families in, dan komen zij in de zaken voor.</p>
@@ -93,6 +106,7 @@ export function Familiescherm({ familie: f, eigen, zetFamilie, bewaard, open, sp
         </section>
       ) : (
         <>
+          {naarStandaard('Nog niet klaar, of geen zin om het af te maken? Speel dan met de verzonnen familie. Wat je hier hebt gemaakt, blijft bewaard.')}
           {(['A', 'B'] as const).map((kant) => (
             <section key={kant} data-kant={kant}>
               <label className="veld">
@@ -139,7 +153,7 @@ export function Familiescherm({ familie: f, eigen, zetFamilie, bewaard, open, sp
           </section>
         </>
       )}
-      {!uitPakket && <section>
+      {!uitPakket && !pauze && <section>
         <h2>Bestand</h2>
         <p>De familie staat alleen op dit toestel. Met een bestand zet je haar over naar een ander toestel. Er staan namen in, dus deel het alleen met familie.</p>
         <div className="knoppen">

@@ -256,7 +256,7 @@ Vette woorden zijn in de app ook vet. "een" staat er als er meer van zijn op de 
 ## Iemand met een kenmerk
 
 - Was in dezelfde kamer als iemand met **een bril**.
-- Was in dezelfde kamer als iemand met **een hoed, pet of helm**.
+- Was in dezelfde kamer als iemand met **een hoofddeksel**.
 - Was in dezelfde kamer als iemand met **een baard**.
 
 ## Iemand van een kant

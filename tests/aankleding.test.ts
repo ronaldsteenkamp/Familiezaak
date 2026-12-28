@@ -14,7 +14,7 @@ import { verdeelRollen, verdeelZelf } from '../src/family/rolverdeling.ts';
 import { kiesAankleding, kleedAan } from '../src/scenes/aankleding.ts';
 import { KAARTEN, zoekKaart } from '../src/scenes/kaarten.ts';
 import { NIVEAU_VAN } from '../src/scenes/niveaus.ts';
-import { HUISDIEREN } from '../src/scenes/voorwerpen.ts';
+import { HUISDIEREN, WISSEL } from '../src/scenes/voorwerpen.ts';
 import { zin } from '../src/text/aanwijzingen.ts';
 
 const F: Familie = {
@@ -151,5 +151,30 @@ describe('vrienden', () => {
     const f = leesFamilie(JSON.parse(schrijfFamilie(V)));
     expect(f.leden.filter((l) => l.vriend).map((l) => l.id)).toEqual(['v1', 'v2', 'v3', 'v4']);
     expect(f.leden.find((l) => l.id === 'v1')).toMatchObject({ kant: null, magDader: true, magSlachtoffer: true });
+  });
+});
+
+describe('wisselende voorwerpen', () => {
+  const leeg = { huisdieren: [], voorwerpen: [] };
+  it('komen allemaal weleens voorbij, en nooit dubbel op één kaart', () => {
+    const gezien = new Set<string>();
+    for (const basis of KAARTEN) for (let i = 0; i < 40; i++) {
+      const { vervangen } = kiesAankleding(leeg, basis, `w${i}`);
+      const nieuw = Object.values(vervangen);
+      expect(new Set(nieuw).size).toBe(nieuw.length);
+      for (const s of nieuw) { gezien.add(s); expect(basis.voorwerpen.some((v) => v.soort === s)).toBe(false); }
+    }
+    for (const s of Object.values(WISSEL).flat()) expect(gezien, s).toContain(s);
+  });
+  it('laten een getekend huis en eigen voorwerpen met rust', () => {
+    const basis = zoekKaart('huisA', 7);
+    expect(kiesAankleding(leeg, { ...basis, naam: 'Ons huis' }, 'x').vervangen).toEqual({});
+    for (let i = 0; i < 30; i++) {
+      const a = kiesAankleding({ huisdieren: [], voorwerpen: [{ soort: 'piano', naam: 'valse piano', lidwoord: 'de' }, { soort: 'wafelijzer', naam: 'wafelding', lidwoord: 'het' }] }, basis, `e${i}`);
+      expect(a.vervangen.piano).toBeUndefined();
+      // Een eigen voorwerp krijgt voorrang op de andere wissels.
+      expect(a.vervangen.airfryer).toBe('wafelijzer');
+      expect(a.namen).toEqual({ piano: { naam: 'valse piano', lidwoord: 'de' }, wafelijzer: { naam: 'wafelding', lidwoord: 'het' } });
+    }
   });
 });

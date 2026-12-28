@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { isBegaanbaar } from '../src/engine/rules.ts';
 import { KAARTEN } from '../src/scenes/kaarten.ts';
-import { HUISDIEREN, voorwerpSoort, VOORWERPEN } from '../src/scenes/voorwerpen.ts';
+import { HUISDIEREN, voorwerpSoort, VOORWERPEN, WISSEL } from '../src/scenes/voorwerpen.ts';
+import { HEEFT_TEKENING } from '../src/ui/tekening/Voorwerpen.tsx';
 
 describe('kaarten', () => {
   it('elke locatie heeft 5 tot en met 8, woonboot, tuin en apotheek ook 10', () => {
@@ -9,11 +10,15 @@ describe('kaarten', () => {
       ['apotheek', 'huisA', 'huisB', 'tuin', 'woonboot'].flatMap((l) => [5, 6, 7, 8, ...(!l.startsWith('huis') ? [10] : [])].map((n) => `${l}-${n}`)).sort(),
     );
   });
-  it('elk voorwerp heeft een eigen teken en komt ergens voor', () => {
-    const tekens = Object.values(VOORWERPEN).map((v) => v.teken);
+  it('elk voorwerp heeft een eigen teken of kan met een ander wisselen', () => {
+    const tekens = Object.values(VOORWERPEN).flatMap((v) => ('teken' in v ? [v.teken] : []));
     expect(new Set(tekens).size).toBe(tekens.length);
     const gebruikt = new Set(KAARTEN.flatMap((k) => k.voorwerpen.map((v) => v.soort)));
-    expect(Object.keys(VOORWERPEN).filter((id) => !gebruikt.has(id))).toEqual(HUISDIEREN.filter((id) => id !== 'hond'));
+    const wissels = Object.entries(WISSEL).flatMap(([oud, l]) => l.map((nieuw) => [oud, nieuw] as const));
+    for (const [oud, nieuw] of wissels) expect(!!voorwerpSoort(oud).op, `${oud} en ${nieuw}`).toBe(!!voorwerpSoort(nieuw).op);
+    const wissel = new Set<string>(wissels.map(([, nieuw]) => nieuw));
+    expect(Object.keys(VOORWERPEN).filter((id) => !gebruikt.has(id) && !wissel.has(id))).toEqual(HUISDIEREN.filter((id) => id !== 'hond'));
+    for (const id of Object.keys(VOORWERPEN)) expect(HEEFT_TEKENING(id), id).toBe(true);
   });
   it.each(KAARTEN.map((k) => [k.id, k] as const))('%s klopt', (_, kaart) => {
     const { n } = kaart;

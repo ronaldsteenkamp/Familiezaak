@@ -20,7 +20,7 @@ import { isVanVandaag, Vandaag, type Dagbron } from './Vandaag.tsx';
 
 export type Bron = 'eigen' | 'pakket' | 'demo';
 /** `bekend`: iedereen die nog in de familie zit, of null bij de demofamilie. Anderen verdwijnen uit oude zaken. */
-export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bord, naarMeedoen, open, uitleg, naarFamilie, naarMaken, instellingen, zetInstellingen }: { familie: Familie; bron: Bron; dagbron: Dagbron; versteBron: () => Promise<Dagbron>; bekend: ReadonlySet<string> | null; melding: string; bord: ReactNode; naarMeedoen: () => void; naarFamilie: () => void; naarMaken: () => void; open: (id: string) => void; uitleg: () => void; instellingen: Instellingen; zetInstellingen: (i: Instellingen) => void }) {
+export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bord, naarMeedoen, open, uitleg, naarFamilie, speelStandaard, naarMaken, instellingen, zetInstellingen }: { speelStandaard: () => void; familie: Familie; bron: Bron; dagbron: Dagbron; versteBron: () => Promise<Dagbron>; bekend: ReadonlySet<string> | null; melding: string; bord: ReactNode; naarMeedoen: () => void; naarFamilie: () => void; naarMaken: () => void; open: (id: string) => void; uitleg: () => void; instellingen: Instellingen; zetInstellingen: (i: Instellingen) => void }) {
   const [spellen, setSpellen] = useState<Spel[] | null>(null);
   const [kiest, setKiest] = useState(false);
   const [bezig, setBezig] = useState(false);
@@ -35,6 +35,8 @@ export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bor
   });
   useEffect(herlaad, [bekend]);
 
+  /** Een eigen familie die nog te klein is voor een zaak. */
+  const onaf = bron === 'eigen' && !!watOntbreekt(familie, MATEN[0]);
   const FOTO = locatienamen(familie);
   const titel = (s: Spel) => spelVerhaal(s, maakCast(actueel(s.bezetting, familie)).namen).titel;
   const start = async (n: number) => {
@@ -85,6 +87,7 @@ export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bor
           <span className="rijtje">{familie.leden.slice(0, 6).map((l) => <Avatar key={l.id} u={l.uiterlijk} dichtbij />)}</span>
           <span>{bron === 'pakket' ? 'Bekijk de familie' : 'Gezichten en namen aanpassen'}</span>
         </button>
+        {onaf && <button className="link" onClick={speelStandaard}>Speel met de standaardpersonages</button>}
       </section>
       {dicht.length > 0 && <section><h2>Gesloten zaken</h2><ul className="dossiers">{dicht.map(dossier)}</ul></section>}
 
@@ -97,6 +100,7 @@ export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bor
             })}
           </div>
           {MATEN.some((n) => watOntbreekt(familie, n)) && <button className="link" onClick={naarFamilie}>Naar de familie</button>}
+          {onaf && <button className="link" onClick={speelStandaard}>Speel met de standaardpersonages</button>}
           <p role="status">{bezig ? 'Even geduld, de zaak wordt gemaakt…' : 'Waar het gebeurde en wat er aan de hand is, is een verrassing.'}</p>
           {fout && <p role="alert">{fout}</p>}
         </Paneel>

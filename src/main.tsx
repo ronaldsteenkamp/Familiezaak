@@ -1,10 +1,11 @@
 import { StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './lettertypes.css';
+import { DEMOFAMILIE } from './family/demo.ts';
 import { actueel } from './family/bezetting.ts';
 import type { Familie } from './family/model.ts';
 import { CodeFout, geldigOp } from './family/pakket.ts';
-import { bewaarFamilie, bewaarInstellingen, bewaarLocaties, bewaarPakket, haalPakket, laad, laadFamilie, laadInstellingen, laadLocaties, laadPakket, wisFamilie, wisFamiliezaken, type Instellingen, type Pakket } from './opslag/opslag.ts';
+import { bewaarFamilie, bewaarInstellingen, bewaarStandaard, bewaarLocaties, bewaarPakket, haalPakket, laad, laadFamilie, laadInstellingen, laadLocaties, laadPakket, laadStandaard, wisFamilie, wisFamiliezaken, type Instellingen, type Pakket } from './opslag/opslag.ts';
 import { kaartVan, nieuwSpel, type Spel } from './spel/spel.ts';
 import { UITLEGKAART, uitlegZaak } from './spel/uitleg.ts';
 import { Album } from './ui/Album.tsx';
@@ -48,15 +49,18 @@ function App() {
   const [pakket, setPakket] = useState(laadPakket);
   const [melding, setMelding] = useState('');
   const bord = useBord();
-  // Een eigen familie gaat voor, dan het pakket, en anders speel je met de demofamilie.
-  const { eigen } = lokaal;
+  // Een eigen familie gaat voor, dan het pakket, en anders speel je met de demofamilie. Of als je daar zelf voor kiest.
+  const [gekozen, setStandaard] = useState(laadStandaard);
+  const zetStandaard = (aan: boolean) => { setStandaard(aan); bewaarStandaard(aan); };
   const uitPakket = pakket?.delen[0]?.familie;
+  const standaard = gekozen && (lokaal.eigen || !!uitPakket);
+  const eigen = lokaal.eigen && !standaard;
   const [huizen, setHuizen] = useState(laadLocaties);
-  const basis = eigen ? lokaal.familie : uitPakket ?? lokaal.familie;
+  const basis = standaard ? DEMOFAMILIE : eigen ? lokaal.familie : uitPakket ?? lokaal.familie;
   const familie = useMemo(() => ({ ...basis, locaties: voegLocaties(basis.locaties, huizen) }), [basis, huizen]);
-  const bron = eigen ? 'eigen' : uitPakket ? 'pakket' : 'demo';
+  const bron = eigen ? 'eigen' : uitPakket && !standaard ? 'pakket' : 'demo';
   const [bewaard, setBewaard] = useState(true);
-  const zetFamilie = (f: Familie) => { setFamilie({ familie: f, eigen: true }); setBewaard(bewaarFamilie(f)); };
+  const zetFamilie = (f: Familie) => { zetStandaard(false); setFamilie({ familie: f, eigen: true }); setBewaard(bewaarFamilie(f)); };
   const zetHuizen = (l: EigenLocatie[]) => { setHuizen(l); setBewaard(bewaarLocaties(l)); };
   const zetHuis = (l: EigenLocatie) => zetHuizen(voegLocaties(huizen, [l]));
   const wisHuis = (id: string) => {
@@ -106,7 +110,7 @@ function App() {
     return () => document.removeEventListener('visibilitychange', kijk);
   }, [pad, pakket]);
 
-  const bekend = useMemo(() => (bron === 'demo' ? null : new Set([familie, ...(pakket?.delen ?? []).map((d) => d.familie)].flatMap((f) => [...f.leden, ...f.gasten]).map((l) => l.id))), [bron, familie, pakket]);
+  const bekend = useMemo(() => (bron === 'demo' && !standaard ? null : new Set([familie, lokaal.familie, ...(pakket?.delen ?? []).map((d) => d.familie)].flatMap((f) => [...f.leden, ...f.gasten]).map((l) => l.id))), [bron, standaard, familie, lokaal, pakket]);
   const bronVan = (p: Pakket | null): Dagbron => (datum) => geldigOp(p?.delen ?? [], datum) ?? { familie, versie: bron };
   const dagbron = bronVan(pakket);
   /** Net voor de zaak van vandaag: eerst zeker weten dat dit het nieuwste pakket is. Zonder verbinding niet te lang wachten. */
@@ -126,20 +130,20 @@ function App() {
   );
 
   const uitleg = pad === 'uitleg';
-  if (!pad) return <Album familie={familie} bron={bron} dagbron={dagbron} versteBron={versteBron} bekend={bekend} melding={melding} bord={bordje} naarMeedoen={() => ga('/mee')} naarFamilie={() => ga('/familie')} naarMaken={() => ga('/maken')} open={(id) => ga(`/zaak/${encodeURIComponent(id)}`)} uitleg={() => ga('/uitleg')} instellingen={instellingen} zetInstellingen={zetInstellingen} />;
+  if (!pad) return <Album familie={familie} bron={bron} dagbron={dagbron} versteBron={versteBron} bekend={bekend} melding={melding} bord={bordje} naarMeedoen={() => ga('/mee')} naarFamilie={() => ga('/familie')} speelStandaard={() => zetStandaard(true)} naarMaken={() => ga('/maken')} open={(id) => ga(`/zaak/${encodeURIComponent(id)}`)} uitleg={() => ga('/uitleg')} instellingen={instellingen} zetInstellingen={zetInstellingen} />;
   const familieProps = { familie, eigen, zetFamilie, bewaard };
   if (pad === 'maken') return <Maken familie={familie} open={(id) => ga(`/zaak/${encodeURIComponent(id)}`)} naarHuizen={() => ga('/huizen')} terug={() => ga('/')} />;
   const huis = pad.startsWith('huis/') && familie.locaties.find((l) => l.id === pad.slice(5));
   if (huis) return <Huis key={huis.id} huis={huis} zet={zetHuis} bewaard={bewaard} terug={() => ga('/huizen')} />;
   if (pad === 'huizen' || pad.startsWith('huis/')) return <Huizen familie={familie} magWeg={(id) => eigen || huizen.some((l) => l.id === id)} zet={zetHuis} wis={wisHuis} open={(id) => ga(`/huis/${id}`)} terug={() => ga('/')} />;
-  if (pad === 'mee') return <Meedoen key={code} uitLink={code} pakket={pakket} eigen={eigen} zetPakket={zetPakket} terug={() => ga('/')} />;
+  if (pad === 'mee') return <Meedoen key={code} uitLink={code} pakket={pakket} eigen={lokaal.eigen} zetPakket={(p) => { zetStandaard(false); return zetPakket(p); }} terug={() => ga('/')} />;
   if (pad === 'scorebord') return <Scorebord pakket={pakket} terug={() => ga('/')} naarMeedoen={() => ga('/mee')} naarBeheer={() => ga('/beheer')} />;
   if (pad === 'beheer') return <Beheer key={code} uitLink={code} familie={uitPakket} terug={() => ga('/scorebord')} />;
   if (pad === 'pakket' && eigen) return <Pakketscherm familie={familie} pakket={pakket} zetPakket={zetPakket} terug={() => ga('/familie')} />;
   if (pad === 'feesten' && eigen) return <Feesten familie={familie} zetFamilie={zetFamilie} terug={() => ga('/familie')} />;
   if (pad === 'spullen' && eigen) return <Spullen {...familieProps} terug={() => ga('/familie')} />;
   if (['spullen', 'feesten', 'pakket', 'familie'].includes(pad) || (pad.startsWith('familie/') && !(eigen && [...familie.leden, ...familie.gasten].some((l) => l.id === pad.slice(8)))))
-    return <Familiescherm {...familieProps} uitPakket={bron === 'pakket'} heeftPakket={!!pakket?.delen.length} naar={ga} stopEigen={() => { wisFamilie(); setFamilie(laadFamilie()); }} vergeet={() => { zetPakket(null); wisBord(); void wisFamiliezaken().then(() => ga('/')); }} open={(id) => ga(`/familie/${id}`)} spullen={() => ga('/spullen')} terug={() => ga('/')} />;
+    return <Familiescherm {...familieProps} uitPakket={bron === 'pakket'} heeftPakket={!!pakket?.delen.length} pauze={standaard ? (lokaal.eigen ? lokaal.familie : uitPakket!) : null} zetStandaard={(aan) => { zetStandaard(aan); scrollTo(0, 0); }} naar={ga} stopEigen={() => { wisFamilie(); setFamilie(laadFamilie()); }} vergeet={() => { zetPakket(null); wisBord(); void wisFamiliezaken().then(() => ga('/')); }} open={(id) => ga(`/familie/${id}`)} spullen={() => ga('/spullen')} terug={() => ga('/')} />;
   if (pad.startsWith('familie/')) return <Profiel key={pad} {...familieProps} id={pad.slice(8)} terug={() => ga('/familie')} />;
   if (!spel) return <main className="scherm album" aria-busy="true" />;
   return (

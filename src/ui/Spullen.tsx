@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { MAX, schoon } from '../family/bestand.ts';
 import type { EigenVoorwerp, Familie, Huisdier } from '../family/model.ts';
 import { KAARTEN } from '../scenes/kaarten.ts';
-import { HUISDIEREN, VOORWERPEN, voorwerpSoort } from '../scenes/voorwerpen.ts';
+import { HUISDIEREN, VOORWERPEN, voorwerpSoort, WISSEL } from '../scenes/voorwerpen.ts';
 import { hoofdletter } from '../text/aanwijzingen.ts';
 import type { FamilieProps } from './Familie.tsx';
 import { ICOON, Paneel } from './hulp.tsx';
@@ -12,7 +12,7 @@ import { VoorwerpTekening } from './tekening/Voorwerpen.tsx';
 
 export const Tekening = ({ soort }: { soort: string }) => {
   const b = (voorwerpSoort(soort).maten as readonly number[]).includes(1) ? 1 : 2;
-  const staand = soort === 'bed' || soort === 'logeermatras';
+  const staand = ['bed', 'logeermatras', 'luchtbed'].includes(soort);
   const [w, h] = staand ? [1, b] : [b, 1];
   return <svg viewBox={`0 0 ${w * 100} ${h * 100}`} aria-hidden="true"><VoorwerpTekening soort={soort} breed={w} hoog={h} /></svg>;
 };
@@ -20,7 +20,7 @@ const isDier = (s: string) => (HUISDIEREN as readonly string[]).includes(s);
 
 export function Spullen({ familie: f, zetFamilie, terug }: FamilieProps & { terug: () => void }) {
   const [kiezen, setKiezen] = useState(false);
-  const plekken = (soort: string) => [...new Set(KAARTEN.filter((k) => k.voorwerpen.some((v) => v.soort === soort)).map((k) => locatienamen(f)[k.locatie]))].join(', ');
+  const plekken = (soort: string) => [...new Set(KAARTEN.filter((k) => k.voorwerpen.some((v) => v.soort === soort || (WISSEL[v.soort as keyof typeof WISSEL] as readonly string[] | undefined)?.includes(soort))).map((k) => locatienamen(f)[k.locatie]))].join(', ');
   const dier = (id: string, d: Partial<Huisdier>) => zetFamilie({ ...f, huisdieren: f.huisdieren.map((x) => (x.id === id ? { ...x, ...d } : x)) });
   const ding = (soort: string, d: Partial<EigenVoorwerp>) => zetFamilie({ ...f, voorwerpen: f.voorwerpen.map((x) => (x.soort === soort ? { ...x, ...d } : x)) });
   const weg = (zet: Partial<Familie>, naam: string) => <button className="weg" aria-label={`Verwijder ${naam}`} onClick={() => zetFamilie({ ...f, ...zet })}>{ICOON.kruis}</button>;

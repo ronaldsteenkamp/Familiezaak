@@ -36,7 +36,7 @@ export const DEMOFAMILIE: Familie = {
     lid('de schipper', null, { huid: '#c98a5f', haar: '#4a3a36', kapsel: 'slordig', hoofd: 'hoekig', wenkbrauwen: 'dik', ogen: 'smal', neus: 'dop', mond: 'lach', baard: 'baard', kleding: 'trui', kleur: '#3f7d78', achtergrond: '#7db3c8' }),
     lid('de taartbezorger', null, { huid: '#a4653f', haar: '#2a222c', kapsel: 'stekels', hoofd: 'rond', wenkbrauwen: 'dun', ogen: 'open', neus: 'breed', mond: 'lach', bril: 'recht', scheef: -3, kleding: 'trui', kleur: '#d79a96', achtergrond: '#5a5168' }),
   ],
-  huisdieren: [],
+  huisdieren: ([['kip', 'Krijsje'], ['geit', 'Mopper'], ['hamster', 'Bolle'], ['varken', 'Truffel'], ['goudvis', 'Kapitein'], ['kat', 'Vlek'], ['alpaca', 'Wolletje'], ['uil', 'Wakker']] as const).map(([soort, naam], i) => ({ id: `d-${i}`, soort, naam })),
   voorwerpen: [],
   feesten: [],
   locaties: [],

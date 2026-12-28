@@ -66,6 +66,9 @@ export function bewaarFamilie(f: Familie): boolean {
     return false;
   }
 }
+/** Even met de verzonnen personages spelen. De eigen familie blijft gewoon bewaard. */
+export const laadStandaard = () => { try { return localStorage.getItem('familiezaak.standaard') === '1'; } catch { return false; } };
+export const bewaarStandaard = (aan: boolean) => { try { aan ? localStorage.setItem('familiezaak.standaard', '1') : localStorage.removeItem('familiezaak.standaard'); } catch { /* dan alleen tot de app dichtgaat */ } };
 export const wisFamilie = () => { try { localStorage.removeItem('familiezaak.familie'); } catch { /* niets bewaard */ } };
 
 /** Zelf getekende huizen. Los van de familie, zodat je ook met een familiepakket kunt tekenen. */

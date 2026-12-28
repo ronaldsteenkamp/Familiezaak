@@ -192,3 +192,47 @@ test('een vriend toevoegen en als dader kiezen', async ({ page: p }, info) => {
   await expect(p.locator('[data-wie]')).toHaveCount(7);
   await expect(p.locator('[data-wie]', { hasText: 'Kameraad' })).toBeVisible();
 });
+
+test('een onaffe familie laten liggen, met de standaardpersonages spelen en weer verder gaan', async ({ page: p }, info) => {
+  await p.goto('/#/familie');
+  await p.getByRole('button', { name: 'Begin met jullie familie' }).click();
+  await p.getByRole('button', { name: 'Toevoegen aan vrienden' }).click();
+  await p.getByLabel('Naam', { exact: true }).fill('Testje');
+  await p.getByRole('button', { name: 'Terug naar de familie' }).click();
+  await p.getByRole('button', { name: 'Speel met de standaardpersonages' }).click();
+  await expect(p.getByText('Jullie eigen familie, met 1 persoon, is bewaard.')).toBeVisible();
+  await expect(p.getByRole('button', { name: 'Lees een bestand' })).toHaveCount(0);
+  await past(p);
+  await p.screenshot({ path: `e2e/beelden/standaard-${info.project.name}.png` });
+  await p.reload();
+  await p.getByRole('button', { name: 'Terug naar het album' }).click();
+  await p.getByRole('button', { name: 'Open een nieuwe zaak' }).click();
+  await p.getByRole('button', { name: /^Normaal/ }).click();
+  await p.getByRole('button', { name: 'Begin met zoeken' }).click();
+  await expect(p.getByRole('grid')).toBeVisible();
+  await expect(p.locator('[data-wie]', { hasText: 'Testje' })).toHaveCount(0);
+  await p.goto('/#/familie');
+  await p.getByRole('button', { name: 'Ga verder met jullie familie' }).click();
+  await expect(p.locator('[data-lid]', { hasText: 'Testje' })).toBeVisible();
+  // Ook vanaf het album, zolang de familie te klein is.
+  await p.getByRole('button', { name: 'Terug naar het album' }).click();
+  await p.getByRole('button', { name: 'Open een nieuwe zaak' }).click();
+  await p.getByRole('dialog').getByRole('button', { name: 'Speel met de standaardpersonages' }).click();
+  await expect(p.getByRole('button', { name: /^Normaal/ })).toBeEnabled();
+});
+
+test('een kostuum met één tik, en weer terug', async ({ page: p }, info) => {
+  await voerIn(p);
+  await p.locator('[data-lid]', { hasText: 'Proefje' }).click();
+  await p.getByRole('button', { name: 'Gezicht', exact: true }).click();
+  const voor = await p.evaluate(() => localStorage.getItem('familiezaak.familie'));
+  await p.getByRole('button', { name: 'Verkleden' }).click();
+  await p.getByRole('button', { name: 'Piraat' }).click();
+  await past(p);
+  await p.screenshot({ path: `e2e/beelden/verkleden-${info.project.name}.png` });
+  await p.getByRole('button', { name: 'Hoed', exact: true }).click();
+  await expect(p.getByRole('button', { name: 'Piraat' })).toHaveAttribute('aria-pressed', 'true');
+  await p.screenshot({ path: `e2e/beelden/hoeden-${info.project.name}.png` });
+  await p.getByRole('button', { name: 'Zet terug' }).click();
+  expect(await p.evaluate(() => localStorage.getItem('familiezaak.familie'))).toBe(voor);
+});

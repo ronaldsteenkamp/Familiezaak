@@ -1,14 +1,16 @@
 import type { ReactNode } from 'react';
-import { INKT } from './Avatar.tsx';
+import { INKT } from './inkt.tsx';
+import { NIEUW_REKBAAR, NIEUWE_SPULLEN } from './spullen.tsx';
 
 // Eén vakje is 100 eenheden. Lijnen zijn 3,2 dik; `diep` maakt ze dikker aan de schaduwkant.
 const i = { stroke: INKT, strokeWidth: 3.2, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
 
 /** Liggende of staande basisvorm van voorwerpen van twee vakjes. De rest is 1 bij 1. */
-const BASIS: Record<string, [number, number]> = { bed: [1, 2], hangmat: [2, 1], bank: [2, 1], logeermatras: [1, 2], balie: [2, 1] };
+const BASIS: Record<string, [number, number]> = { bed: [1, 2], hangmat: [2, 1], bank: [2, 1], logeermatras: [1, 2], balie: [2, 1], divan: [2, 1], luchtbed: [1, 2] };
 
 /** Voorwerpen die meegroeien met het aantal vakjes. */
 const REKBAAR: Record<string, (b: number, h: number) => ReactNode> = {
+  ...NIEUW_REKBAAR,
   kleed: (b, h) => (
     <>
       <path d={Array.from({ length: Math.round(h / 16) - 1 }, (_, x) => `M4 ${16 + x * 16}H${b - 4}`).join('')} stroke={INKT} strokeWidth="4" />
@@ -38,6 +40,7 @@ const REKBAAR: Record<string, (b: number, h: number) => ReactNode> = {
 };
 
 const VOORWERP: Record<string, ReactNode> = {
+  ...NIEUWE_SPULLEN,
   bed: (
     <>
       <rect {...i} x="12" y="10" width="76" height="178" rx="8" fill="#9e6544" />

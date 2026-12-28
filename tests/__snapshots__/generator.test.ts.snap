@@ -5,48 +5,55 @@ exports[`generator > dezelfde seed geeft altijd dezelfde zaak 1`] = `
   "aanwijzingen": [
     {
       "feit": {
-        "type": "hoek",
+        "soort": "hangmat",
+        "type": "naast",
       },
       "wie": "door",
     },
     {
       "feit": {
-        "soort": "zwaan",
+        "soort": "flamingo",
         "type": "naast",
       },
       "wie": "truida",
     },
     {
       "feit": {
-        "met": "siep",
+        "met": "door",
         "type": "schuinNaast",
       },
       "wie": "balthasar",
     },
     {
       "feit": {
-        "soort": "kapiteinsstoel",
-        "type": "op",
+        "kolom": 4,
+        "type": "kolom",
+      },
+      "wie": "balthasar",
+    },
+    {
+      "feit": {
+        "type": "alleen",
       },
       "wie": "siep",
     },
     {
       "feit": {
-        "soort": "stoel",
-        "type": "naast",
+        "rij": 0,
+        "type": "rij",
       },
       "wie": "hendrika",
     },
     {
       "feit": {
-        "rij": 3,
-        "type": "rij",
+        "soort": "bed",
+        "type": "op",
       },
       "wie": "hendrika",
     },
   ],
   "dader": "hendrika",
-  "generatorVersie": 1,
+  "generatorVersie": 2,
   "id": "woonboot-6-normaal-t1",
   "kaart": "woonboot-6",
   "locatie": "woonboot",
@@ -54,28 +61,28 @@ exports[`generator > dezelfde seed geeft altijd dezelfde zaak 1`] = `
   "niveau": "normaal",
   "oplossing": {
     "balthasar": [
-      0,
-      3,
+      2,
+      4,
     ],
     "door": [
-      2,
-      2,
+      3,
+      5,
     ],
     "hendrika": [
-      3,
+      0,
       0,
     ],
     "hilde": [
-      4,
+      1,
       1,
     ],
     "siep": [
-      1,
       4,
+      3,
     ],
     "truida": [
       5,
-      5,
+      2,
     ],
   },
   "seed": "t1",
@@ -119,8 +126,8 @@ exports[`generator > dezelfde seed geeft altijd dezelfde zaak 1`] = `
       "kenmerken": [],
     },
   ],
-  "stappen": 20,
-  "wapen": "handdoek",
+  "stappen": 24,
+  "wapen": "krant",
   "zwaarte": 3,
 }
 `;

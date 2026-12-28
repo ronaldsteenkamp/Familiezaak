@@ -12,7 +12,7 @@ export const schoon = (s: string) => s.replace(/[*\p{Cc}]/gu, ' ');
 const tekst = (x: unknown, max: number) => (typeof x === 'string' ? schoon(x).trim().slice(0, max) : '');
 const kleur = (x: unknown): x is string => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x);
 
-export const MAX = { leden: 40, naam: 16, kant: 30, bijnaam: 24, beroep: 30, tekst: 160, dier: 12, dieren: 8, voorwerp: 24, voorwerpen: 20, titel: 32, boodschap: 300, feesten: 60 };
+export const MAX = { leden: 40, naam: 16, kant: 30, bijnaam: 24, beroep: 30, tekst: 160, dier: 12, dieren: 12, voorwerp: 24, voorwerpen: 20, titel: 32, boodschap: 300, feesten: 60 };
 const VERPLICHT = ['hoofd', 'kapsel', 'wenkbrauwen', 'ogen', 'neus', 'mond', 'kleding'] as const;
 const VRIJ = ['bril', 'baard', 'hoed', 'kettingvorm', 'versiering', 'extra'] as const;
 
