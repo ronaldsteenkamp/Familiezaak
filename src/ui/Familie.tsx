@@ -5,6 +5,7 @@ import { nieuwLid } from '../family/keuzes.ts';
 import { korteKant, type Familie, type Familielid } from '../family/model.ts';
 import { ICOON, Paneel } from './hulp.tsx';
 import { bewaarBestand } from './Pakketscherm.tsx';
+import { VasteGezichten } from './Personage.tsx';
 import { Avatar } from './tekening/Avatar.tsx';
 
 const BEGIN: Familie = { kanten: { A: 'de familie A', B: 'de familie B' }, leden: [], gasten: DEMOFAMILIE.gasten, huisdieren: [], voorwerpen: [], feesten: [], locaties: [] };
@@ -167,6 +168,7 @@ export function Familiescherm({ familie: f, eigen, zetFamilie, bewaard, open, sp
           <button className="knop" onClick={vergeet}>Haal de familie weg</button>
         </Paneel>
       )}
+      <VasteGezichten />
       {nieuw && (
         <Paneel titel="Familie inlezen" sluit={() => setNieuw(null)}>
           <p>In het bestand staan {nieuw.leden.length} familieleden.</p>

@@ -94,6 +94,12 @@ strong, h1, h2, h3, .naam, .kopje, blockquote, summary { font-family: var(--lett
 .polaroid figcaption { font: 400 1.25rem/1.3 var(--letter); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .verdachten { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 12px 10px; }
 .verdachten span { display: block; font-size: 0.875rem; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
+.polaroid button, .verdachten button { display: block; width: 100%; }
+:is(.polaroid, .verdachten) button:disabled { opacity: 1; }
+.personagekop { display: flex; align-items: center; gap: 16px; }
+.personagekop .plaat { flex: none; width: 120px; aspect-ratio: 1; rotate: -1.5deg; }
+.personagekop p { font: 400 1.375rem/1.15 var(--letter); word-spacing: 0.15em; }
+.personagekop b { font-weight: 400; }
 .begin > footer { flex: none; padding: 12px 10px; }
 
 /* Alle teksten van een zaak liggen op elkaar. De langste bepaalt de hoogte, zodat de foto's nooit van grootte wisselen. */

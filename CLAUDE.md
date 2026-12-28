@@ -69,6 +69,7 @@ Ontbreekt de browser van Playwright, zet dan `PW_CHROMIUM_PAD` op een al aanwezi
 - Gekozen speelscherm: schets 1 (fotoalbum) met het gereedschap direct onder het bord en een knop "Alle" voor alle aanwijzingen.
 - De foto's op het speelscherm wisselen nooit van grootte: alle teksten van de strook liggen op elkaar (`.vel`) en de langste bepaalt de hoogte.
 - Elke zaak begint met een verhaal (`src/ui/Begin.tsx`, teksten in `src/text/vertelling.ts`). De klok loopt pas op het bord. Het verhaal noemt nooit een kamer of waar iemand was, en maakt alleen grappen over de situatie. Per wapen hoort er een absurde verwonding bij, nooit bloederig. Nieuw wapen of nieuwe plaats: schrijf er ook een verhaal bij.
+- Alleen de verzonnen demofamilie en gastrollen hebben een achtergrondverhaal (`src/text/personages.ts`). `personageVan` geeft niets terug zodra id of naam afwijkt, zodat een echt persoon er nooit een krijgt.
 - Tekst is niet te selecteren en niets licht op bij aanraken, behalve in invoervelden en de familiecode. Het scherm blijft aan zolang de app open is (`src/wakker.ts`).
 - Zinnen zeggen "was vlak naast", niet "stond naast": iemand kan daar ook zitten of liggen.
 - Verandert de uitkomst van de generator, hoog dan `GENERATOR_VERSIE` op en maak de reservezaken en snapshots opnieuw.

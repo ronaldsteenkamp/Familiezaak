@@ -264,6 +264,27 @@ test('eerst het verhaal, met de klok stil, en later terug te lezen', async ({ pa
   await expect(p.getByRole('grid')).toBeVisible();
 });
 
+test('tik op een foto voor het verhaal van een verzonnen personage', async ({ page: p }, info) => {
+  await p.goto('/#/familie');
+  await expect(p.locator('[data-personage]')).toHaveCount(14);
+  await p.locator('[data-personage="hendrika"]').click();
+  await expect(p.getByRole('dialog')).toContainText('vier-op-een-rij');
+  await p.waitForTimeout(300);
+  await p.screenshot({ path: `e2e/beelden/personage-${info.project.name}.png` });
+  await p.keyboard.press('Escape');
+  await p.goto('/');
+  await p.getByRole('button', { name: 'Open een nieuwe zaak' }).click();
+  await p.getByRole('button', { name: /^Normaal/ }).click();
+  await p.locator('.verdachten button').first().click({ timeout: 20_000 });
+  await expect(p.getByRole('dialog').locator('.personagekop')).toBeVisible();
+  await p.keyboard.press('Escape');
+  await p.locator('.polaroid button').click();
+  await expect(p.getByRole('dialog').locator('.personagekop')).toBeVisible();
+  await p.keyboard.press('Escape');
+  await p.locator('.verdachten').scrollIntoViewIfNeeded();
+  await expect(p.getByText('Tik op een foto')).toBeVisible();
+});
+
 test('als app: installeren, scherm aan en geen tekst selecteren', async ({ page: p }) => {
   await p.addInitScript(() => {
     const w = window as unknown as { sloten: number; gevraagd: number };

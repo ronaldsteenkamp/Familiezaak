@@ -30,6 +30,7 @@ De mensen op deze schermfoto's zijn verzonnen.
 - Zet je iemand neer, dan komen er meteen kruisjes in de rest van de rij en kolom
 - Elke zaak begint met een verhaal en de verdachten op een rij
 - Eén knop voor een nieuwe zaak: je kiest alleen hoe moeilijk, de plaats en het verhaal zijn een verrassing
+- Verzonnen personages met een eigen achtergrondverhaal: tik op hun foto
 - Moordzaken en milde zaken, bijvoorbeeld over de laatste oliebol
 - Eigen familie en vrienden met een getekend gezicht, huisdieren en eigen spullen
 - Feestzaken op verjaardagen, met een persoonlijke boodschap
