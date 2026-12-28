@@ -1,0 +1,18 @@
+# Privé: foto's, avatars, echte namen en het plan. Nooit committen.
+prive/
+
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+.env*
+.dev.vars
+.wrangler/
+e2e/beelden/
+familiezaak-familie*.json
+
+# Het versleutelde familiepakket gaat alleen mee naar de site, nooit in git.
+public/pakket.json
+familiepakket*.json

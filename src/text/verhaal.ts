@@ -1,0 +1,79 @@
+import type { Zaak } from '../engine/model.ts';
+import { maakRng } from '../engine/rng.ts';
+import type { Toon } from '../spel/spel.ts';
+import { WAPENS } from '../scenes/voorwerpen.ts';
+import type { Familielid } from '../family/model.ts';
+import { hoofdletter, type Namen } from './aanwijzingen.ts';
+
+export type Verhaal = { titel: string; inleiding: string; motief: string; bekentenis: string; stempel: string; vraag: string; laatsteWoorden: string };
+/** Zelf ingevulde teksten gaan voor de standaardteksten. */
+export type Profielen = (id: string) => Partial<Pick<Familielid, 'motief' | 'bekentenis' | 'laatsteWoorden'>>;
+
+const TITELS: Record<string, string> = {
+  stokbrood: 'Het bevroren stokbrood', handdoek: 'De natte handdoek', kerststol: 'De keiharde kerststol', krant: 'De krant van vorige week',
+  pannenkoekenpan: 'De pannenkoekenpan', tuinkabouter: 'De tuinkabouter', sjaal: 'De zelfgebreide sjaal', anekdote: 'De te lange anekdote',
+  ukelele: 'De valse ukelele', cadeaupapier: 'De rol cadeaupapier', bitterbal: 'De bitterbal', anker: 'Het anker aan een touwtje',
+};
+
+// Neutrale standaardteksten: grappig over de situatie, nooit over de persoon.
+const MOTIEVEN = [
+  'De laatste plak kaas was op.',
+  'De thermostaat stond op zeventien.',
+  'De afwas stond er al sinds dinsdag.',
+  'Iemand had verteld hoe de serie afliep.',
+  'Er is vorig jaar valsgespeeld met kaarten.',
+  'De parkeerplek voor de deur was weg.',
+  'Er was halfvolle melk gekocht.',
+  'De goede schaar was niet teruggelegd.',
+  'De tuinstoelen waren geleend en nooit teruggebracht.',
+  'Het ging over de gourmetset van de zolder.',
+  'De oplader was zoek.',
+  'Er was niet gebeld op een verjaardag.',
+];
+const BEKENTENISSEN = [
+  'Ja, dat was ik.',
+  'Oké, ik was het. Is er nog koffie?',
+  'Ik dacht dat niemand het zag.',
+  'Ik was het. Zeg het maar niet tegen de buren.',
+  'Het liep uit de hand.',
+  'Goed, ik was het. Ik ruim het zelf wel op.',
+  'Ik had ook gewoon thuis kunnen blijven.',
+  'Dat heb je knap gevonden. Ik ga maar eens.',
+  'Klopt. Mag ik nu zitten?',
+];
+
+const MILD = [
+  { titel: 'De laatste oliebol', wat: 'de laatste oliebol opat', gemist: 'had de laatste oliebol bewaard voor bij de koffie', motief: 'Er lag er nog één.' },
+  { titel: 'De verdwenen afstandsbediening', wat: 'de afstandsbediening verstopte', gemist: 'wilde alleen even het journaal kijken', motief: 'Het was weer een kookprogramma.' },
+  { titel: 'Het laatste stuk taart', wat: 'het laatste stuk taart pakte', gemist: 'had dat laatste stuk speciaal bewaard', motief: 'Er stond geen naam op.' },
+  { titel: 'Het geheime wifi-wachtwoord', wat: 'het wifi-wachtwoord veranderde', gemist: 'zit al sinds het ontbijt zonder internet', motief: 'Niemand keek nog op van zijn telefoon.' },
+  { titel: 'Het ontbrekende puzzelstukje', wat: 'het laatste puzzelstukje in een broekzak stak', gemist: 'puzzelde er drie weken aan', motief: 'Wie het laatste stukje heeft, mag hem afmaken.' },
+];
+
+export function verhaal(zaak: Pick<Zaak, 'seed' | 'wapen' | 'slachtoffer' | 'dader'>, toon: Toon, namen: Namen, profiel: Profielen = () => ({})): Verhaal {
+  const rng = maakRng(`verhaal|${zaak.seed}`);
+  const slachtoffer = hoofdletter(namen.persoon(zaak.slachtoffer));
+  const { motief, bekentenis } = profiel(zaak.dader);
+  if (toon === 'mild') {
+    const m = rng.kies(MILD);
+    return {
+      titel: m.titel,
+      inleiding: `${slachtoffer} ${m.gemist}. Eén ander was op dat moment in dezelfde kamer.`,
+      motief: m.motief,
+      bekentenis: bekentenis || rng.kies(BEKENTENISSEN),
+      laatsteWoorden: '',
+      stempel: 'ZAAK GESLOTEN',
+      vraag: `Wie was het die ${m.wat}?`,
+    };
+  }
+  const wapen = WAPENS.find((w) => w.id === zaak.wapen)?.naam ?? zaak.wapen;
+  return {
+    titel: TITELS[zaak.wapen] ?? 'Een onbekend voorwerp',
+    inleiding: `${slachtoffer} is gevonden naast ${wapen}. Eén ander was op dat moment in dezelfde kamer.`,
+    motief: motief || rng.kies(MOTIEVEN),
+    bekentenis: bekentenis || rng.kies(BEKENTENISSEN),
+    laatsteWoorden: profiel(zaak.slachtoffer).laatsteWoorden || '',
+    stempel: 'ZAAK GESLOTEN',
+    vraag: `Wie deed het, met ${wapen}?`,
+  };
+}

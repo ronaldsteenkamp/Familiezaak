@@ -1,0 +1,126 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`generator > dezelfde seed geeft altijd dezelfde zaak 1`] = `
+{
+  "aanwijzingen": [
+    {
+      "feit": {
+        "type": "hoek",
+      },
+      "wie": "door",
+    },
+    {
+      "feit": {
+        "soort": "zwaan",
+        "type": "naast",
+      },
+      "wie": "truida",
+    },
+    {
+      "feit": {
+        "met": "siep",
+        "type": "schuinNaast",
+      },
+      "wie": "balthasar",
+    },
+    {
+      "feit": {
+        "soort": "kapiteinsstoel",
+        "type": "op",
+      },
+      "wie": "siep",
+    },
+    {
+      "feit": {
+        "soort": "stoel",
+        "type": "naast",
+      },
+      "wie": "hendrika",
+    },
+    {
+      "feit": {
+        "rij": 3,
+        "type": "rij",
+      },
+      "wie": "hendrika",
+    },
+  ],
+  "dader": "hendrika",
+  "generatorVersie": 1,
+  "id": "woonboot-6-normaal-t1",
+  "kaart": "woonboot-6",
+  "locatie": "woonboot",
+  "n": 6,
+  "niveau": "normaal",
+  "oplossing": {
+    "balthasar": [
+      0,
+      3,
+    ],
+    "door": [
+      2,
+      2,
+    ],
+    "hendrika": [
+      3,
+      0,
+    ],
+    "hilde": [
+      4,
+      1,
+    ],
+    "siep": [
+      1,
+      4,
+    ],
+    "truida": [
+      5,
+      5,
+    ],
+  },
+  "seed": "t1",
+  "slachtoffer": "hilde",
+  "spelers": [
+    {
+      "id": "door",
+      "kant": "B",
+      "kenmerken": [],
+    },
+    {
+      "id": "truida",
+      "kant": "A",
+      "kenmerken": [
+        "bril",
+        "hoed",
+      ],
+    },
+    {
+      "id": "balthasar",
+      "kant": "A",
+      "kenmerken": [
+        "baard",
+      ],
+    },
+    {
+      "id": "siep",
+      "kant": "A",
+      "kenmerken": [],
+    },
+    {
+      "id": "hilde",
+      "kant": "B",
+      "kenmerken": [
+        "bril",
+      ],
+    },
+    {
+      "id": "hendrika",
+      "kant": "B",
+      "kenmerken": [],
+    },
+  ],
+  "stappen": 20,
+  "wapen": "handdoek",
+  "zwaarte": 3,
+}
+`;

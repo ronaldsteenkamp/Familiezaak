@@ -1,0 +1,93 @@
+import type { Kaart, Speler } from '../engine/model.ts';
+import { maakRng, type Rng } from '../engine/rng.ts';
+import { WAPENS } from '../scenes/voorwerpen.ts';
+import type { Familie, Familielid } from './model.ts';
+
+export type Rolverdeling = { spelers: Speler[]; slachtoffer: string; dader: string };
+
+/**
+ * Verdeelt de rollen op basis van een beurtnummer (bijvoorbeeld de dag). Zo krijgt elk toestel dezelfde
+ * verdeling, ook als er op dat toestel nog nooit gespeeld is.
+ */
+export function verdeelRollen(familie: Familie, n: number, beurt: number, seed = ''): Rolverdeling {
+  const rng = maakRng(`rollen|${seed}|${beurt}`);
+  const leden = familie.leden.filter((l) => l.doetMee);
+  const daders = leden.filter((l) => l.magDader);
+  // Is er maar één mogelijke dader, dan mag die niet het slachtoffer worden.
+  const slachtoffer = aanDeBeurt(leden.filter((l) => l.magSlachtoffer && daders.some((d) => d !== l)), beurt, `slachtoffer|${seed}`);
+  const dader = aanDeBeurt(daders, beurt, `dader|${seed}`, slachtoffer);
+  return vulAan([slachtoffer, dader], slachtoffer, dader, leden, familie, n, beurt, rng);
+}
+
+function vulAan(gekozen: Familielid[], slachtoffer: Familielid, dader: Familielid, leden: Familielid[], familie: Familie, n: number, beurt: number, rng: Rng): Rolverdeling {
+  const rest = rng.schud(leden.filter((l) => !gekozen.includes(l)));
+  // Vrienden komen af en toe langs. Bij de hele familie vullen ze alleen aan.
+  const vrienden = rest.filter((l) => l.vriend);
+  let plek = vrienden.length && n < 10 ? rng.geheel(1 + Math.round(n / 4)) - gekozen.filter((l) => l.vriend).length : 0;
+  for (const v of vrienden)
+    if (plek > 0 && gekozen.length < n) {
+      gekozen.push(...rest.splice(rest.indexOf(v), 1));
+      plek--;
+    }
+  const telt = (kant: string) => gekozen.filter((l) => l.kant === kant).length;
+  while (gekozen.length < n && rest.length) {
+    const voorkeur = telt('A') === telt('B') ? (beurt % 2 ? 'A' : 'B') : telt('A') < telt('B') ? 'A' : 'B';
+    let i = rest.findIndex((l) => l.kant === voorkeur);
+    if (i < 0) i = Math.max(0, rest.findIndex((l) => !l.vriend));
+    // Minstens twee per kant gaat vanzelf goed zolang elke kant twee mensen heeft.
+    gekozen.push(...rest.splice(i, 1));
+  }
+  const gasten = rng.schud(familie.gasten.filter((l) => l.doetMee && !gekozen.includes(l)));
+  while (gekozen.length < n && gasten.length) gekozen.push(gasten.pop()!);
+  if (gekozen.length < n) throw new Error('te weinig personen voor deze kaart');
+  return {
+    spelers: rng.schud(gekozen).map(({ id, kant, kenmerken }) => ({ id, kant, kenmerken })),
+    slachtoffer: slachtoffer.id,
+    dader: dader.id,
+  };
+}
+
+export type Wens = { mee: readonly string[]; slachtoffer?: string; dader?: string };
+/** Voor een zelf samengestelde zaak. Gooit een leesbare fout als de keuzes niet samengaan. */
+export function verdeelZelf(familie: Familie, n: number, wens: Wens, seed: string): Rolverdeling {
+  const leden = familie.leden.filter((l) => l.doetMee);
+  const iedereen = [...leden, ...familie.gasten.filter((l) => l.doetMee)];
+  const vast = iedereen.filter((l) => wens.mee.includes(l.id) || l.id === wens.slachtoffer || l.id === wens.dader);
+  if (vast.length > n) throw new Error(`Je hebt ${vast.length} mensen gekozen, maar er passen er ${n} op dit bord.`);
+  const tekort = watOntbreekt(familie, n);
+  if (tekort) throw new Error(tekort);
+  const paren = leden.flatMap((s) => leden.map((d) => [s, d] as const)).filter(
+    ([s, d]) => s !== d && s.magSlachtoffer && d.magDader && (!wens.slachtoffer || s.id === wens.slachtoffer) && (!wens.dader || d.id === wens.dader) && new Set([...vast, s, d]).size <= n,
+  );
+  if (!paren.length) throw new Error('Met deze keuzes is er geen dader en slachtoffer te vinden. Kies iemand minder of kijk bij Gegevens wie dat mag zijn.');
+  const rng = maakRng(`zelf|${seed}`);
+  const [slachtoffer, dader] = rng.kies(paren);
+  return vulAan([...new Set([...vast, slachtoffer, dader])], slachtoffer, dader, leden, familie, n, rng.geheel(2), rng);
+}
+
+/** Waarom er met deze familie geen zaak van n personen kan, of null als het kan. */
+export function watOntbreekt(familie: Familie, n: number): string | null {
+  const leden = familie.leden.filter((l) => l.doetMee);
+  const gasten = familie.gasten.filter((l) => l.doetMee).length;
+  const daders = leden.filter((l) => l.magDader);
+  if (!daders.length) return 'Er is nog niemand die de dader mag zijn.';
+  if (!leden.some((l) => l.magSlachtoffer && daders.some((d) => d !== l))) return 'Er is nog niemand die het slachtoffer mag zijn.';
+  const tekort = n - leden.length - gasten;
+  if (tekort > 0) return `Er ${tekort === 1 ? 'is nog 1 persoon' : `zijn nog ${tekort} personen`} nodig voor ${n}×${n}.`;
+  return null;
+}
+
+/** Iedereen komt precies één keer langs per ronde, elke ronde in een andere volgorde. */
+function aanDeBeurt(wie: Familielid[], beurt: number, seed: string, niet?: Familielid): Familielid {
+  if (!wie.some((l) => l !== niet)) throw new Error('niemand beschikbaar voor deze rol');
+  const ronde = Math.floor(beurt / wie.length);
+  const volgorde = maakRng(`${seed}|${ronde}`).schud(wie);
+  const i = beurt % wie.length;
+  return volgorde[i] !== niet ? volgorde[i]! : volgorde[(i + 1) % wie.length]!;
+}
+
+/** Een wapen dat ook als voorwerp op de kaart staat, zou op een aanwijzing lijken. */
+export function kiesWapen(kaart: Kaart, seed: string): string {
+  const opKaart = new Set(kaart.voorwerpen.map((v) => v.soort));
+  return maakRng(`wapen|${seed}`).kies(WAPENS.filter((w) => !w.lijktOp || !opKaart.has(w.lijktOp))).id;
+}

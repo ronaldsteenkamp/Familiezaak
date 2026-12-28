@@ -1,0 +1,41 @@
+{
+  "name": "familiezaak",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "bewijs": "node scripts/bewijs.ts",
+    "reserve": "node scripts/reserve.ts",
+    "voorbeelden": "node scripts/voorbeelden.ts",
+    "publiceer": "node scripts/publiceer.ts",
+    "iconen": "node scripts/iconen.mjs",
+    "privacy": "node scripts/privacycheck.mjs",
+    "telefoon": "vite build && vite preview --host --port 4180 --strictPort"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^6.0.1",
+    "@fontsource/delicious-handrawn": "^6.0.0",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsqr": "^1.4.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

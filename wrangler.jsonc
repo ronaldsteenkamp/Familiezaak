@@ -1,0 +1,11 @@
+{
+  "name": "familiezaak",
+  "main": "server/index.ts",
+  "compatibility_date": "2026-12-01",
+  "preview_urls": false,
+  // Gewone bestanden gaan rechtstreeks naar buiten; alleen /api/ komt bij de server.
+  "assets": { "directory": "./dist" },
+  "d1_databases": [{ "binding": "DB", "database_name": "familiezaak", "database_id": "3d0cbd1a-0d3d-4a28-b302-d7eac28cd8b8", "migrations_dir": "server/migrations" }],
+  "ratelimits": [{ "name": "LIMIET", "namespace_id": "5127", "simple": { "limit": 60, "period": 60 } }]
+  // TOEGANG en BEHEER (alleen een hash) geeft scripts/publiceer.ts mee.
+}
