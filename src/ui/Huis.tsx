@@ -12,7 +12,7 @@ import { vloerVan } from './tekening/Vloeren.tsx';
 
 type Stand = 'kamers' | 'spullen' | 'deur' | 'raam' | 'gum';
 const STANDEN: readonly (readonly [Stand, string])[] = [['kamers', 'Kamers'], ['spullen', 'Spullen'], ['deur', 'Deuren'], ['raam', 'Ramen'], ['gum', 'Gum']];
-const VLOERNAAM: Record<VloerId, string> = { visgraat: 'parket', planken: 'planken', tegels: 'tegels', mozaiek: 'steentjes', blauw: 'blauw', roze: 'roze', lila: 'lila', geel: 'geel', stipjes: 'stippen', baksteen: 'baksteen', staal: 'metaal', klinkers: 'klinkers', gras: 'gras', aarde: 'aarde', tent: 'tentdoek', water: 'water' };
+const VLOERNAAM: Record<VloerId, string> = { visgraat: 'parket', planken: 'planken', tegels: 'tegels', mozaiek: 'steentjes', blauw: 'blauw', roze: 'roze', lila: 'lila', geel: 'geel', stipjes: 'stippen', baksteen: 'baksteen', staal: 'metaal', klinkers: 'klinkers', gras: 'gras', aarde: 'aarde', tent: 'tentdoek', water: 'water', sneeuw: 'sneeuw' };
 
 function Staal({ vloer }: { vloer: VloerId }) {
   const v = vloerVan(vloer);

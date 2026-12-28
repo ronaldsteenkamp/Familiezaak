@@ -7,6 +7,7 @@ import { kiesAankleding, kleedAan } from '../src/scenes/aankleding.ts';
 import { zoekKaart } from '../src/scenes/kaarten.ts';
 import { NIVEAU_VAN } from '../src/scenes/niveaus.ts';
 import { dagelijkseZaak, dagnummer, datumVan, feestenOp, feestzaak, langeDag, maatOp, morgenVan, type Dagzaak } from '../src/spel/dag.ts';
+import { LOCATIES } from '../src/scenes/kaarten.ts';
 import { nieuwSpel } from '../src/spel/spel.ts';
 import { uitslagTekst } from '../src/text/uitslag.ts';
 
@@ -42,7 +43,7 @@ describe('dagelijkse zaak', () => {
   }, 30_000);
   it('komt overal langs en geeft iedereen een beurt', () => {
     const jaar = reeks('2027-01-01', 200).map((d) => dagelijkseZaak(DEMOFAMILIE, 'v', d));
-    expect(new Set(jaar.map((z) => z.locatie)).size).toBe(5);
+    expect(new Set(jaar.map((z) => z.locatie)).size).toBe(Object.keys(LOCATIES).length);
     expect(new Set(jaar.map((z) => z.rollen.dader)).size).toBe(DEMOFAMILIE.leden.length);
     expect(Math.max(...jaar.map((z) => z.n))).toBe(7);
   });

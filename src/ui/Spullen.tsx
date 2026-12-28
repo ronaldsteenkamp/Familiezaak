@@ -12,7 +12,7 @@ import { VoorwerpTekening } from './tekening/Voorwerpen.tsx';
 
 export const Tekening = ({ soort }: { soort: string }) => {
   const b = (voorwerpSoort(soort).maten as readonly number[]).includes(1) ? 1 : 2;
-  const staand = ['bed', 'logeermatras', 'luchtbed'].includes(soort);
+  const staand = ['bed', 'logeermatras', 'luchtbed', 'slaapzak'].includes(soort);
   const [w, h] = staand ? [1, b] : [b, 1];
   return <svg viewBox={`0 0 ${w * 100} ${h * 100}`} aria-hidden="true"><VoorwerpTekening soort={soort} breed={w} hoog={h} /></svg>;
 };

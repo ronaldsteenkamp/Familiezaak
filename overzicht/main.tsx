@@ -30,7 +30,7 @@ createRoot(document.getElementById('root')!).render(
     <div style={raster}>
       {Object.entries(VOORWERPEN).map(([id, v]) => {
         const twee = (v.maten as readonly number[]).includes(2);
-        const [b, h] = !twee ? [1, 1] : ['bed', 'logeermatras', 'luchtbed'].includes(id) ? [1, 2] : [2, 1];
+        const [b, h] = !twee ? [1, 1] : ['bed', 'logeermatras', 'luchtbed', 'slaapzak'].includes(id) ? [1, 2] : [2, 1];
         return (
           <div key={id}>
             {v.naam}

@@ -20,6 +20,7 @@ const V = {
   stipjes: { kleur: '#eedfb3', patroon: <path d="M25 25h.1M75 75h.1M75 25h.1M25 75h.1" stroke="#d6c184" strokeWidth="10" strokeLinecap="round" /> },
   klinkers: { kleur: '#d5cdbf', patroon: lijnen('M0 33H100M0 66H100M0 100H100M33 0V33M83 0V33M10 33V66M60 33V66M33 66V100M83 66V100', '#b7ae9c') },
   gras: { kleur: '#b2c782', patroon: lijnen('M18 30l5-12l5 12M66 72l5-12l5 12M74 24l4-8M26 82l-4-8', '#91aa63', 3.4) },
+  sneeuw: { kleur: '#f1f5f6', patroon: lijnen('M10 30q12-8 24 0M60 18q10-7 20 0M48 66q12-8 24 0M8 88q10-7 20 0', '#c5d6dd', 3.4) },
   tent: { kleur: '#f8f0e3', patroon: <path d="M0 0H25V100H0ZM50 0H75V100H50Z" fill="#e9c3b7" /> },
   aarde: { kleur: '#b59170', patroon: <><path d="M0 16H100M0 50H100M0 84H100" stroke="#987659" strokeWidth="9" /><path d="M20 12l5-8l5 8M70 46l5-8l5 8M34 80l5-8l5 8" stroke="#91aa63" strokeWidth="5" fill="none" strokeLinecap="round" /></> },
 } satisfies Record<VloerId, Vloer>;
@@ -29,6 +30,14 @@ const PER_KAMER: Record<string, Record<string, keyof typeof V>> = {
   huisA: { W: 'visgraat', K: 'tegels', S: 'blauw', H: 'baksteen', B: 'mozaiek', T: 'stipjes' },
   huisB: { W: 'visgraat', K: 'mozaiek', S: 'roze', L: 'lila', H: 'baksteen' },
   apotheek: { W: 'tegels', L: 'mozaiek', V: 'stipjes', K: 'visgraat', S: 'lila', D: 'blauw', H: 'baksteen' },
+  kasteel: { R: 'klinkers', T: 'roze', O: 'lila', K: 'staal', E: 'tegels', B: 'baksteen', G: 'water' },
+  camping: { R: 'planken', W: 'mozaiek', C: 'geel', V: 'tent', K: 'aarde', S: 'gras', M: 'water' },
+  museum: { E: 'tegels', S: 'visgraat', D: 'stipjes', W: 'blauw', P: 'staal', B: 'gras' },
+  trein: { L: 'staal', R: 'geel', C: 'roze', S: 'blauw', B: 'planken', P: 'klinkers' },
+  ruimtestation: { C: 'blauw', L: 'mozaiek', S: 'lila', K: 'aarde', F: 'stipjes', M: 'staal', A: 'tegels' },
+  skihut: { G: 'visgraat', K: 'tegels', S: 'blauw', Z: 'planken', B: 'staal', T: 'klinkers', P: 'sneeuw' },
+  circus: { T: 'tent', K: 'roze', S: 'planken', R: 'geel', V: 'klinkers' },
+  boerderij: { W: 'tegels', O: 'roze', S: 'baksteen', H: 'planken', E: 'klinkers', D: 'gras' },
   uitleg: { K: 'tegels', T: 'klinkers' },
   tuin: { K: 'tegels', T: 'klinkers', G: 'gras', S: 'planken', P: 'tent', M: 'aarde' },
 };

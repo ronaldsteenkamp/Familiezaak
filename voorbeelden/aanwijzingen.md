@@ -29,6 +29,52 @@ Vette woorden zijn in de app ook vet. "een" staat er als er meer van zijn op de 
 - Was in de **kantine**.
 - Was in de **spreekkamer**.
 - Was in de **dienstkamer**.
+- Was in de **ridderzaal**.
+- Was in de **troonzaal**.
+- Was in de **torenkamer**.
+- Was op de **binnenplaats**.
+- Was in de **kerker**.
+- Was in de **slotgracht**.
+- Was in de **receptie**.
+- Was in het **wasgebouw**.
+- Was in de **vouwwagen**.
+- Was in de **voortent**.
+- Was op het **speelveld**.
+- Was op de **kampvuurplek**.
+- Was in het **meertje**.
+- Was in de **entree**.
+- Was in de **schilderijenzaal**.
+- Was in de **dinozaal**.
+- Was in de **museumwinkel**.
+- Was in het **depot**.
+- Was in de **beeldentuin**.
+- Was in de **locomotief**.
+- Was in de **restauratiewagen**.
+- Was in de **coupé**.
+- Was in de **slaapwagen**.
+- Was in de **bagagewagen**.
+- Was op het **perron**.
+- Was op de **commandobrug**.
+- Was in de **slaapcabine**.
+- Was in de **kas**.
+- Was in de **fitnessruimte**.
+- Was in de **luchtsluis**.
+- Was in de **gelagkamer**.
+- Was in de **slaapzaal**.
+- Was in de **sauna**.
+- Was in de **skiberging**.
+- Was op de **piste**.
+- Was in de **circustent**.
+- Was in de **kleedwagen**.
+- Was in de **stal**.
+- Was in de **kassa**.
+- Was op het **voorplein**.
+- Was in de **woonkeuken**.
+- Was in de **koeienstal**.
+- Was in de **opkamer**.
+- Was in de **hooischuur**.
+- Was op het **erf**.
+- Was in het **weiland**.
 
 ## Niet in een kamer
 
@@ -57,6 +103,52 @@ Vette woorden zijn in de app ook vet. "een" staat er als er meer van zijn op de 
 - Was **niet** in de **kantine**.
 - Was **niet** in de **spreekkamer**.
 - Was **niet** in de **dienstkamer**.
+- Was **niet** in de **ridderzaal**.
+- Was **niet** in de **troonzaal**.
+- Was **niet** in de **torenkamer**.
+- Was **niet** op de **binnenplaats**.
+- Was **niet** in de **kerker**.
+- Was **niet** in de **slotgracht**.
+- Was **niet** in de **receptie**.
+- Was **niet** in het **wasgebouw**.
+- Was **niet** in de **vouwwagen**.
+- Was **niet** in de **voortent**.
+- Was **niet** op het **speelveld**.
+- Was **niet** op de **kampvuurplek**.
+- Was **niet** in het **meertje**.
+- Was **niet** in de **entree**.
+- Was **niet** in de **schilderijenzaal**.
+- Was **niet** in de **dinozaal**.
+- Was **niet** in de **museumwinkel**.
+- Was **niet** in het **depot**.
+- Was **niet** in de **beeldentuin**.
+- Was **niet** in de **locomotief**.
+- Was **niet** in de **restauratiewagen**.
+- Was **niet** in de **coupé**.
+- Was **niet** in de **slaapwagen**.
+- Was **niet** in de **bagagewagen**.
+- Was **niet** op het **perron**.
+- Was **niet** op de **commandobrug**.
+- Was **niet** in de **slaapcabine**.
+- Was **niet** in de **kas**.
+- Was **niet** in de **fitnessruimte**.
+- Was **niet** in de **luchtsluis**.
+- Was **niet** in de **gelagkamer**.
+- Was **niet** in de **slaapzaal**.
+- Was **niet** in de **sauna**.
+- Was **niet** in de **skiberging**.
+- Was **niet** op de **piste**.
+- Was **niet** in de **circustent**.
+- Was **niet** in de **kleedwagen**.
+- Was **niet** in de **stal**.
+- Was **niet** in de **kassa**.
+- Was **niet** op het **voorplein**.
+- Was **niet** in de **woonkeuken**.
+- Was **niet** in de **koeienstal**.
+- Was **niet** in de **opkamer**.
+- Was **niet** in de **hooischuur**.
+- Was **niet** op het **erf**.
+- Was **niet** in het **weiland**.
 
 ## Op of in een voorwerp
 
@@ -89,6 +181,22 @@ Vette woorden zijn in de app ook vet. "een" staat er als er meer van zijn op de 
 - Zat op de **houten stoel**.
 - Stond op de **weegschaal**.
 - Zat op de **kruk**.
+- Zat op de **troon**.
+- Zat op een **hooibaal**.
+- Lag in de **slaapzak**.
+- Sprong op een **trampoline**.
+- Zat op de **treinbank**.
+- Zat op een **treinbank**.
+- Lag in een **bed**.
+- Zat op de **wachtstoel**.
+- Zweefde in een **zweefstoel**.
+- Liep op de **loopband**.
+- Zat op de **tuinstoel**.
+- Zweette op de **saunabank**.
+- Zat op een **slee**.
+- Hing aan de **trapeze**.
+- Wiebelde op een **eenwieler**.
+- Hing aan een **trapeze**.
 
 ## De enige op een voorwerp
 
@@ -106,6 +214,18 @@ Vette woorden zijn in de app ook vet. "een" staat er als er meer van zijn op de 
 - Was de **enige** die op de **trampoline** sprong.
 - Was de **enige** die op een **wachtstoel** zat.
 - Was de **enige** die op een **kruk** zat.
+- Was de **enige** die op een **hooibaal** zat.
+- Was de **enige** die op het **kleed** stond.
+- Was de **enige** die in de **slaapzak** lag.
+- Was de **enige** die op een **trampoline** sprong.
+- Was de **enige** die op de **treinbank** zat.
+- Was de **enige** die op een **treinbank** zat.
+- Was de **enige** die in een **bed** lag.
+- Was de **enige** die in een **zweefstoel** zweefde.
+- Was de **enige** die op de **saunabank** zweette.
+- Was de **enige** die op een **slee** zat.
+- Was de **enige** die op een **eenwieler** wiebelde.
+- Was de **enige** die aan een **trapeze** hing.
 
 ## Naast een voorwerp
 
@@ -175,6 +295,46 @@ Vette woorden zijn in de app ook vet. "een" staat er als er meer van zijn op de 
 - Was vlak naast het **folderrek**.
 - Was vlak naast de **stapel dozen**.
 - Was vlak naast de **medicijnrobot**.
+- Was vlak naast een **harnas**.
+- Was vlak naast de **troon**.
+- Was vlak naast een **hooibaal**.
+- Was vlak naast het **kanon**.
+- Was vlak naast de **telescoop**.
+- Was vlak naast de **boekenkast**.
+- Was vlak naast de **schatkist**.
+- Was vlak naast het **kampvuur**.
+- Was vlak naast de **slaapzak**.
+- Was vlak naast een **trampoline**.
+- Was vlak naast een **vitrine**.
+- Was vlak naast het **dinoskelet**.
+- Was vlak naast een **standbeeld**.
+- Was vlak naast het **harnas**.
+- Was vlak naast de **stoomketel**.
+- Was vlak naast een **tafel**.
+- Was vlak naast de **treinbank**.
+- Was vlak naast een **stapel koffers**.
+- Was vlak naast een **treinbank**.
+- Was vlak naast een **bed**.
+- Was vlak naast de **wachtstoel**.
+- Was vlak naast het **paneel vol knopjes**.
+- Was vlak naast de **microscoop**.
+- Was vlak naast een **zweefstoel**.
+- Was vlak naast de **loopband**.
+- Was vlak naast een **ruimtepak**.
+- Was vlak naast een **microscoop**.
+- Was vlak naast de **houtkachel**.
+- Was vlak naast de **tuinstoel**.
+- Was vlak naast de **saunabank**.
+- Was vlak naast een **paar ski's**.
+- Was vlak naast een **slee**.
+- Was vlak naast de **trapeze**.
+- Was vlak naast een **eenwieler**.
+- Was vlak naast het **kaartjesloket**.
+- Was vlak naast de **popcornmachine**.
+- Was vlak naast de **partytent-paal**.
+- Was vlak naast een **trapeze**.
+- Was vlak naast de **melkbus**.
+- Was vlak naast een **melkbus**.
 
 ## Naast een raam, deur of hekje
 
@@ -291,6 +451,52 @@ Vette woorden zijn in de app ook vet. "een" staat er als er meer van zijn op de 
 - Er was niemand in de **kantine**.
 - Er was niemand in de **spreekkamer**.
 - Er was niemand in de **dienstkamer**.
+- Er was niemand in de **ridderzaal**.
+- Er was niemand in de **troonzaal**.
+- Er was niemand in de **torenkamer**.
+- Er was niemand op de **binnenplaats**.
+- Er was niemand in de **kerker**.
+- Er was niemand in de **slotgracht**.
+- Er was niemand in de **receptie**.
+- Er was niemand in het **wasgebouw**.
+- Er was niemand in de **vouwwagen**.
+- Er was niemand in de **voortent**.
+- Er was niemand op het **speelveld**.
+- Er was niemand op de **kampvuurplek**.
+- Er was niemand in het **meertje**.
+- Er was niemand in de **entree**.
+- Er was niemand in de **schilderijenzaal**.
+- Er was niemand in de **dinozaal**.
+- Er was niemand in de **museumwinkel**.
+- Er was niemand in het **depot**.
+- Er was niemand in de **beeldentuin**.
+- Er was niemand in de **locomotief**.
+- Er was niemand in de **restauratiewagen**.
+- Er was niemand in de **coupé**.
+- Er was niemand in de **slaapwagen**.
+- Er was niemand in de **bagagewagen**.
+- Er was niemand op het **perron**.
+- Er was niemand op de **commandobrug**.
+- Er was niemand in de **slaapcabine**.
+- Er was niemand in de **kas**.
+- Er was niemand in de **fitnessruimte**.
+- Er was niemand in de **luchtsluis**.
+- Er was niemand in de **gelagkamer**.
+- Er was niemand in de **slaapzaal**.
+- Er was niemand in de **sauna**.
+- Er was niemand in de **skiberging**.
+- Er was niemand op de **piste**.
+- Er was niemand in de **circustent**.
+- Er was niemand in de **kleedwagen**.
+- Er was niemand in de **stal**.
+- Er was niemand in de **kassa**.
+- Er was niemand op het **voorplein**.
+- Er was niemand in de **woonkeuken**.
+- Er was niemand in de **koeienstal**.
+- Er was niemand in de **opkamer**.
+- Er was niemand in de **hooischuur**.
+- Er was niemand op het **erf**.
+- Er was niemand in het **weiland**.
 
 ## Algemeen: precies één
 
@@ -308,3 +514,15 @@ Vette woorden zijn in de app ook vet. "een" staat er als er meer van zijn op de 
 - Precies **één persoon** sprong op de **trampoline**.
 - Precies **één persoon** zat op een **wachtstoel**.
 - Precies **één persoon** zat op een **kruk**.
+- Precies **één persoon** zat op een **hooibaal**.
+- Precies **één persoon** stond op het **kleed**.
+- Precies **één persoon** lag in de **slaapzak**.
+- Precies **één persoon** sprong op een **trampoline**.
+- Precies **één persoon** zat op de **treinbank**.
+- Precies **één persoon** zat op een **treinbank**.
+- Precies **één persoon** lag in een **bed**.
+- Precies **één persoon** zweefde in een **zweefstoel**.
+- Precies **één persoon** zweette op de **saunabank**.
+- Precies **één persoon** zat op een **slee**.
+- Precies **één persoon** wiebelde op een **eenwieler**.
+- Precies **één persoon** hing aan een **trapeze**.

@@ -198,7 +198,7 @@ test('toetsenbord, gum, kruisje, vakje met meubel en grote tekst', async ({ page
   const z = await nieuweZaak(p, /^Normaal/, 'Tuinfeest');
   await p.locator('[data-cel="0"]').focus();
   await p.keyboard.press('Enter');
-  await expect(p.getByRole('status').last()).toContainText('Hier staat de taart');
+  await expect(p.getByRole('status').last()).toContainText(/Hier staat .+, dus geen persoon/);
   await wie(p, z.ids[0]!).click();
   await p.locator('[data-cel="0"]').focus();
   const doel = z.plek[z.ids[0]!]!;
@@ -325,4 +325,14 @@ for (const niveau of ['Normaal', 'Moeilijk', 'Duivels'])
       if (id === z.ids[2]) await p.screenshot({ path: `e2e/beelden/apotheek-${z.n}-${info.project.name}.png` });
     }
     await rondAf(p, z);
+  });
+
+for (const [i, naam] of ['Kasteel', 'Camping', 'Museum', 'Nachttrein', 'Ruimtestation', 'Skihut', 'Circus', 'Boerderij'].entries())
+  test(`nieuwe plaats delict: ${naam}`, async ({ page: p }, info) => {
+    // Per locatie een ander bord; op het tweede toestel weer een ander.
+    const niveau = ['Normaal', 'Moeilijk', 'Duivels'][(i + (info.project.name.startsWith('360') ? 0 : 1)) % 3]!;
+    const z = await nieuweZaak(p, new RegExp(`^${niveau}`), naam);
+    await pastOpScherm(p);
+    for (const id of z.ids.slice(0, 3)) { await wie(p, id).click(); await pastOpScherm(p); }
+    await p.screenshot({ path: `e2e/beelden/plek-${naam}-${info.project.name}.png` });
   });

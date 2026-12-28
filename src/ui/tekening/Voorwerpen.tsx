@@ -6,7 +6,7 @@ import { NIEUW_REKBAAR, NIEUWE_SPULLEN } from './spullen.tsx';
 const i = { stroke: INKT, strokeWidth: 3.2, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
 
 /** Liggende of staande basisvorm van voorwerpen van twee vakjes. De rest is 1 bij 1. */
-const BASIS: Record<string, [number, number]> = { bed: [1, 2], hangmat: [2, 1], bank: [2, 1], logeermatras: [1, 2], balie: [2, 1], divan: [2, 1], luchtbed: [1, 2] };
+const BASIS: Record<string, [number, number]> = { bed: [1, 2], hangmat: [2, 1], bank: [2, 1], logeermatras: [1, 2], balie: [2, 1], divan: [2, 1], treinbank: [2, 1], saunabank: [2, 1], slaapzak: [1, 2], luchtbed: [1, 2] };
 
 /** Voorwerpen die meegroeien met het aantal vakjes. */
 const REKBAAR: Record<string, (b: number, h: number) => ReactNode> = {

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LOCATIES } from '../scenes/kaarten.ts';
 import type { Spel } from '../spel/spel.ts';
 import { langeDag } from '../spel/datum.ts';
 import { hoofdletter } from '../text/aanwijzingen.ts';
@@ -9,7 +10,7 @@ import { personageVan } from '../text/personages.ts';
 import { PersonagePaneel } from './Personage.tsx';
 import { Avatar } from './tekening/Avatar.tsx';
 
-const PLAATS: Record<string, string> = { woonboot: 'Woonboot', tuin: 'Tuinfeest', apotheek: 'Apotheek' };
+const PLAATS: Record<string, string> = { ...Object.fromEntries(Object.entries(LOCATIES).filter(([id]) => !id.startsWith('huis')).map(([id, l]) => [id, l.naam])), tuin: 'Tuinfeest' };
 
 /** Het beginscherm van een zaak. De klok loopt pas als je het bord opent. */
 export function Begin({ spel, verhaal: v, terug, start, alBezig }: { spel: Spel; verhaal: Verhaal; terug: () => void; start: () => void; alBezig: boolean }) {

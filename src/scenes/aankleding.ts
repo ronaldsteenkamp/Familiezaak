@@ -9,6 +9,7 @@ import { HUISDIEREN, voorwerpSoort, WISSEL } from './voorwerpen.ts';
  */
 export type Aankleding = { vervangen: Record<string, string>; namen: Record<string, Benaming> };
 
+const ICONEN = new Set(['kampvuur', 'dinoskelet', 'stoomketel', 'paneel', 'popcornmachine', 'kanon', 'telescoop', 'stuurwiel']);
 const isDier = (soort: string) => (HUISDIEREN as readonly string[]).includes(soort);
 const aantal = (kaart: Kaart, soort: string) => kaart.voorwerpen.filter((v) => v.soort === soort).length;
 
@@ -45,6 +46,8 @@ export function kiesAankleding(f: Pick<Familie, 'huisdieren' | 'voorwerpen'>, ka
       (v) => !v.begaanbaar && v.cellen.length === 1 && aantal(kaart, v.soort) === 1 && !isDier(v.soort) && !uit.namen[v.soort] && !uit.namen[uit.vervangen[v.soort] ?? ''] && kaart.kamers[kaart.kamerVan[v.cellen[0]!]!]!.naam !== 'water',
     ),
   ).map((v) => v.soort);
+  // Wat een plek bijzonder maakt, zoals het kampvuur, gaat er pas als laatste af voor een dier.
+  vrij.sort((a, b) => Number(ICONEN.has(b)) - Number(ICONEN.has(a)));
   // Staat er al een dier op de kaart, dan maakt dat als eerste plaats.
   vrij.push(...kaart.voorwerpen.map((v) => v.soort).filter((s) => isDier(s) && !dieren.some((d) => d.soort === s)));
   for (const d of dieren) {

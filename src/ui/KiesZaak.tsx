@@ -7,7 +7,7 @@ import { NIVEAUNAAM } from '../text/uitslag.ts';
 import { Kaartje } from './Bord.tsx';
 
 export const locatienamen = (f: Familie): Record<string, string> => ({
-  woonboot: 'Woonboot', huisA: `Huis ${korteKant(f.kanten.A)}`, huisB: `Huis ${korteKant(f.kanten.B)}`, tuin: 'Tuinfeest', apotheek: 'Apotheek',
+  ...Object.fromEntries(Object.entries(LOCATIES).map(([id, l]) => [id, l.naam])), huisA: `Huis ${korteKant(f.kanten.A)}`, huisB: `Huis ${korteKant(f.kanten.B)}`, tuin: 'Tuinfeest',
   ...Object.fromEntries(f.locaties.map((l) => [l.id, l.naam.trim() || 'Eigen huis'])),
 });
 export type Plek = { locatie: string; n: number; toon: Toon };
@@ -43,7 +43,7 @@ export function KiesZaak({ familie, plek, zet, naarHuizen }: { familie: Familie;
         ))}
       </div>
       <button className="link" onClick={naarHuizen}>{familie.locaties.length ? 'Eigen huizen tekenen en aanpassen' : 'Teken je eigen huis'}</button>
-      {n === 10 && <p className="klein">Een bord van 10×10 is er alleen op de woonboot, in de tuin, in de apotheek en in een eigen huis van 10×10.</p>}
+      {n === 10 && <p className="klein">Een bord van 10×10 kan overal, behalve in de twee huizen. Een eigen huis moet daarvoor zelf 10×10 zijn.</p>}
       <div className="toon" role="group" aria-label="Soort zaak">
         <button aria-pressed={toon === 'moord'} onClick={() => zet({ ...plek, toon: 'moord' })}>Moordzaak</button>
         <button aria-pressed={toon === 'mild'} onClick={() => zet({ ...plek, toon: 'mild' })}>Milde zaak</button>

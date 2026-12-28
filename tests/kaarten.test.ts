@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { isBegaanbaar } from '../src/engine/rules.ts';
-import { KAARTEN } from '../src/scenes/kaarten.ts';
+import { KAARTEN, LOCATIES } from '../src/scenes/kaarten.ts';
 import { HUISDIEREN, voorwerpSoort, VOORWERPEN, WISSEL } from '../src/scenes/voorwerpen.ts';
 import { HEEFT_TEKENING } from '../src/ui/tekening/Voorwerpen.tsx';
 
 describe('kaarten', () => {
-  it('elke locatie heeft 5 tot en met 8, woonboot, tuin en apotheek ook 10', () => {
+  it('de eerste vijf locaties hebben ook de kleine kaarten van vroeger, en alleen de huizen geen 10', () => {
     expect(KAARTEN.map((k) => k.id).sort()).toEqual(
-      ['apotheek', 'huisA', 'huisB', 'tuin', 'woonboot'].flatMap((l) => [5, 6, 7, 8, ...(!l.startsWith('huis') ? [10] : [])].map((n) => `${l}-${n}`)).sort(),
+      Object.keys(LOCATIES).flatMap((l) => [...(['apotheek', 'huisA', 'huisB', 'tuin', 'woonboot'].includes(l) ? [5, 6] : []), 7, 8, ...(!l.startsWith('huis') ? [10] : [])].map((n) => `${l}-${n}`)).sort(),
     );
   });
   it('elk voorwerp heeft een eigen teken of kan met een ander wisselen', () => {

@@ -24,6 +24,46 @@ export const DECOR: Record<string, readonly string[]> = {
     'Door een storing in het alarm bleef de deur van de apotheek op slot. Binnen zaten {n} mensen te wachten op een monteur die er tussen vier en acht zou zijn. Om kwart over acht was er nog niemand.',
     'Het was open dag in de apotheek, met een rondleiding, een schaal dropjes en een weegschaal die bij iedereen iets anders aangaf. {N} mensen bleven hangen toen de deur al dicht was.',
   ],
+  kasteel: [
+    'Het kasteel was voor één nacht gehuurd. In de folder stond: inclusief ontbijt en een vriendelijk spook. Het ontbijt bleek niet waar te zijn. {N} mensen zaten in dikke truien aan een tafel van twaalf meter en gaven het zout door.',
+    'Er was een riddermaaltijd beloofd, met kippenpoten en zonder bestek. {N} mensen hadden zich verkleed. Bij het toetje ging het gesprek over wie er eigenlijk op de grote stoel mocht zitten, en daarna werd het rumoerig.',
+    'De rondleiding door het kasteel duurde langer dan gepland. De gids ging naar huis en deed uit gewoonte de poort op slot. Pas bij het derde wandtapijt merkte iemand dat {n} mensen vastzaten.',
+  ],
+  camping: [
+    'Het zou een weekendje kamperen worden, terug naar de natuur. De natuur kwam vooral van boven, met bakken tegelijk. {N} mensen zaten met natte sokken onder één zeil en deelden de laatste droge handdoek.',
+    'Op de camping was om tien uur stilte, stond er op het bord. Om half negen was er al ruzie over een haring, een scheerlijn en wie er op wiens plek stond. {N} mensen wisten precies hoe het wel moest.',
+    'De barbecue was thuisgebleven, net als de lucifers en de luchtpomp. Wat er wel was: drie dozen afwasmiddel. {N} mensen aten koude knakworsten en zeiden tegen elkaar dat dit pas echt vakantie was.',
+  ],
+  museum: [
+    'Het was museumnacht. {N} mensen liepen met een plastic bekertje wijn langs de kunst en knikten af en toe. Niemand begreep het grootste doek, maar iedereen had er iets over te zeggen.',
+    'De audiotour was in het Nederlands op, dus {n} mensen luisterden naar een Fin die iets uitlegde over een vaas. Om vijf uur ging het licht uit en de deur op slot. Alleen was er toen nog niemand weg.',
+    'Er hing een nieuw bordje: niet aankomen. Binnen tien minuten was er overal aan gezeten. De suppoost had even pauze genomen en liet {n} mensen achter met een heel oude pot en een slecht idee.',
+  ],
+  trein: [
+    'De nachttrein zou om zeven uur vertrekken en deed dat om tien over acht. Daarna stond hij stil tussen de sloten, vanwege een koe. {N} mensen hadden één stekkerdoos en geen bereik.',
+    'Alle plaatsen waren gereserveerd, maar iedereen bleek stoel 24 te hebben. De conducteur beloofde het uit te zoeken en is daarna niet meer gezien. {N} mensen hielden hun jas dan maar aan.',
+    'Volgens de omroeper was er een vertraging van enkele minuten. Dat zei hij om het kwartier. {N} mensen speelden kaart, deelden een zak drop en hielden elkaars tassen in de gaten.',
+  ],
+  ruimtestation: [
+    'Het ruimtestation was tweehonderd dagen onderweg. {N} mensen kenden inmiddels elkaars verhalen, elkaars sokken en elkaars manier van kauwen. Op het menu stond voor de zestigste keer stamppot uit een tube.',
+    'De verbinding met de aarde viel weg tijdens de weekvergadering. Daar was eerst niemand rouwig om. Toen begon ook de zwaartekracht te haperen en zweefden er {n} mensen en een kop koffie door de lucht.',
+    'Eén keer per maand kwam er een pakketje van de aarde. Dit keer zat er een taart in, voor vier personen. Ze waren met z’n {n}en. De commandant had een schema gemaakt, maar daar hield niemand zich aan.',
+  ],
+  skihut: [
+    'Het sneeuwde al sinds de lunch en de laatste lift was weg. {N} mensen zaten met rode wangen rond één pan kaasfondue. Wie zijn stokbrood liet vallen, moest een liedje zingen. Er vielen erg veel stokbroden.',
+    'De skihut lag volgens de kaart op tien minuten lopen. Dat was in de zomer. Na drie uur kwamen er {n} mensen binnen met ijs in de wenkbrauwen, en er was nog warme chocolademelk voor eentje.',
+    'Buiten was het min veertien, binnen rook het naar natte wanten en gesmolten kaas. {N} mensen vertelden om de beurt hoe hard ze naar beneden waren gegaan. Bij elke ronde ging het harder.',
+  ],
+  circus: [
+    'Een uur voor de voorstelling bleek dat er maar negen kaartjes waren verkocht. {N} mensen in glitterpakken aten de popcorn dan maar zelf op. De directeur zei dat het publiek nog wel zou komen.',
+    'Het circus was in de stad en iedereen mocht een middag meedoen. {N} mensen leerden jongleren met borden. Aan het eind van de middag waren er geen borden meer en nog veel overgebleven energie.',
+    'Bij de generale repetitie ging er van alles mis. De ladder was te kort, de muziek te snel en de grote trommel was zoek. {N} mensen gaven elkaar de schuld, en dat ging een stuk soepeler dan het optreden.',
+  ],
+  boerderij: [
+    'Het was open dag op de boerderij. {N} mensen hadden laarzen geleend, allemaal in de verkeerde maat. Er was verse karnemelk voor iedereen. Daar was opvallend veel van over.',
+    'Logeren op de boerderij, dat leek iedereen heerlijk rustig. Om vijf uur ging de haan. Om half zes ging de trekker. Tegen de avond hadden {n} mensen samen ongeveer elf uur geslapen.',
+    'De boer moest een dagje weg en had gevraagd of iemand op de dieren kon passen. {N} mensen zeiden ja. Er lag een briefje van vier kantjes, en dat was als eerste opgegeten door de geit.',
+  ],
   eigen: [
     'Iedereen zou alleen even langskomen voor koffie. Dat was om twee uur. Tegen etenstijd waren alle {n} er nog en had niemand boodschappen gedaan.',
     'Het was lang geleden dat iedereen er was. De koffie was sterk, de stoelen waren op en er lag een planning op tafel waar niemand zich aan hield.',

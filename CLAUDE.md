@@ -74,9 +74,12 @@ Ontbreekt de browser van Playwright, zet dan `PW_CHROMIUM_PAD` op een al aanwezi
 - Zinnen zeggen "was vlak naast", niet "stond naast": iemand kan daar ook zitten of liggen.
 - Verandert de uitkomst van de generator, hoog dan `GENERATOR_VERSIE` op en maak de reservezaken en snapshots opnieuw.
 - `voorbeelden/aanwijzingen.md` is een snapshot van alle zinnen; de test faalt als een zin verandert.
-- Gezichten: penseelstijl uit `src/ui/tekening/penseel.ts` (dun in het licht, dik in de schaduw), opgebouwd uit de onderdelen in `src/family/uiterlijk.ts`. Gebruik `klein` bij ongeveer 30 pixels en minder.
+- Gezichten: penseelstijl uit `src/ui/tekening/penseel.ts` (dun in het licht, dik in de schaduw), opgebouwd uit de onderdelen in `src/family/uiterlijk.ts`. Hoeden, kleding, kapsels en versiering staan in eigen bestanden in `src/ui/tekening/`; kostuums in `KOSTUUMS` (`src/family/keuzes.ts`). Bestaande onderdelen niet veranderen, want echte gezichten gebruiken ze. Gebruik `klein` bij ongeveer 30 pixels en minder.
 - De eigen familie staat in localStorage (`familiezaak.familie`) en gaat via `src/family/bestand.ts` in en uit een bestand; die controle laat alleen bekende velden door.
 - Elke zaak bewaart een `bezetting`: wie er meededen en hoe ze eruitzagen. Zo blijven aanwijzingen over bril, baard, hoed of familie kloppen als iemand later verandert of verdwijnt.
+- Per zaak wisselt een deel van de voorwerpen (`WISSEL` in `voorwerpen.ts`, gekozen in `aankleding.ts`). Begaanbaar wisselt alleen met begaanbaar. In een zelfgetekend huis wisselt niets. Tekeningen van nieuwe voorwerpen en dieren staan in `src/ui/tekening/spullen.tsx`.
+- Nieuwe locatie: kamers en kaarten (7, 8 en 10) in `kaarten.ts`, vloeren in `Vloeren.tsx`, verhalen in `DECOR`, daarna `GENERATOR_VERSIE` ophogen en `npm run reserve`. De verhalen mogen geen kamernaam noemen.
+- Spelen met de standaardpersonages (`familiezaak.standaard`) laat de eigen familie of het pakket onaangeroerd; elke wijziging aan de eigen familie zet het weer uit.
 - Huisdieren en eigen voorwerpen lopen via `src/scenes/aankleding.ts`: een dier neemt de plek van één niet-begaanbaar voorwerp in, een eigen voorwerp krijgt alleen een andere naam. Haal namen in de schermen altijd op met `benoem(kaart, soort)`.
 - Gebruik `kaartVan(spel)` voor de kaart van een zaak, niet rechtstreeks `zoekKaart`.
 - Vrienden staan bij `leden` met `kant: null` en `vriend: true`. Ze mogen dader of slachtoffer zijn; gastrollen (`gasten`) nooit.
