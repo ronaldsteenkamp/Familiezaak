@@ -8,6 +8,7 @@ Het volledige plan staat in `prive/plan.md` (alleen lokaal). Lees het bij het be
 - Niets pushen, publiceren of deployen zonder akkoord.
 - Gekozen stijl: oud fotoalbum. Zwartbruin karton, papier met korrel, foto's met plakhoekjes die net niet recht hangen, baksteenrood als enige accent.
   Handschrift (Delicious Handrawn) voor titels, namen en de bekentenis; Alegreya Sans voor de rest. Geen gekleurde randbalken, harde knopschaduwen of afgeronde kaarten.
+- Werk aan het einde van elke sessie waarin iets is veranderd `STATUS.md` bij: status, laatst_gewerkt, laatste resultaat, één concrete volgende stap en waarop gewacht wordt. Behoud het bestaande formaat. Zet er nooit wachtwoorden, tokens, patiëntgegevens of andere vertrouwelijke informatie in.
 
 ## Privacy
 - **Nooit** echte namen, foto's, grapjes of feiten over familieleden in code, tests, commits of documenten. Ook geen voornamen.
