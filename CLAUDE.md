@@ -12,6 +12,7 @@ Het volledige plan staat in `prive/plan.md` (alleen lokaal). Lees het bij het be
 - `bord.webp` in de hoofdmap is het plaatje van dit project op het projectenbord. Is het uiterlijk van de app zichtbaar veranderd, maak het dan opnieuw en neem het mee in dezelfde commit. Bestaat het nog niet, maak het dan bij de eerstvolgende zichtbare wijziging. Verandert er niets aan het uiterlijk, laat het dan staan.
   - Houd de kwaliteit van het huidige plaatje aan: **de getekende plattegrond van de woonboot, 1000 × 1000 px**, zonder personen, kruisjes, kamernamen of knoppen. Het beeld vult op het bord het hele vlak. Een scherpe opname van de echte tekening op dubbele resolutie, daarna verkleind. Webp, onder 100 kB, zonder browserbalk, kader, foutmelding, laadscherm of cookiemelding.
   - Nooit namen van echte mensen, persoonlijke berichten, patiëntgegevens, wachtwoorden of tokens.
+  - `bord.svg` is de bewegende versie voor als je het vlak op het projectenbord aanwijst: dezelfde woonboot, met een dobberende flamingo, een zwemmende gans, stromend water, een draaiend stuurwiel, een wiegende hangmat en damp boven het fornuis. Onder 100 kB, zonder scripts, en het begin is gelijk aan `bord.webp`. Verandert de tekening, pas dan beide aan.
   - Bekijk het nieuwe plaatje naast het oude voordat je het vastlegt. Is het niet minstens zo goed, of twijfel je over de inhoud, laat dan het oude staan en meld dat.
 
 ## Privacy
