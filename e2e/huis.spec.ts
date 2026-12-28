@@ -27,6 +27,7 @@ const ding = async (p: Page, soort: string, ...cellen: number[]) => {
 test('een huis natekenen, laten controleren en erin spelen tot het einde', async ({ page: p }, info) => {
   test.setTimeout(90_000);
   await p.goto('/');
+  await p.getByRole('button', { name: 'Stel zelf een zaak samen' }).click();
   await p.getByRole('button', { name: 'Teken je eigen huis' }).click();
   await expect(p.getByText('Meet het niet te precies')).toBeVisible();
   await p.getByRole('button', { name: 'Begin leeg' }).click();
@@ -91,9 +92,10 @@ test('een huis natekenen, laten controleren en erin spelen tot het einde', async
   await p.screenshot({ path: `e2e/beelden/huis-klaar-${info.project.name}.png`, fullPage: true });
 
   await p.getByRole('button', { name: 'Naar het album', exact: true }).click();
+  await p.getByRole('button', { name: 'Stel zelf een zaak samen' }).click();
   await p.locator('[data-huis]').click();
   await p.locator('.locaties').screenshot({ path: `e2e/beelden/huis-album-${info.project.name}.png` });
-  await p.getByRole('button', { name: 'Open de zaak' }).click();
+  await p.getByRole('button', { name: 'Maak de zaak' }).click();
   await p.getByRole('button', { name: 'Begin met zoeken' }).click({ timeout: 20_000 });
   await expect(p.getByRole('grid')).toBeVisible();
   await past(p);

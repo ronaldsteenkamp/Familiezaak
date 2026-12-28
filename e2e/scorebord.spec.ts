@@ -112,8 +112,8 @@ test('na middernacht telt niet, een andere zaak ook niet, en pas na het kiezen g
   await p.getByRole('button', { name: 'Naar het album', exact: true }).click();
   server.nu = Date.parse('2026-12-27T23:00:30Z');
   // Een oefenzaak geeft geen punten.
-  await p.getByRole('button', { name: /^Moeilijk/ }).click();
-  await p.getByRole('button', { name: 'Open de zaak' }).click();
+  await p.getByRole('button', { name: 'Open een nieuwe zaak' }).click();
+  await p.getByRole('button', { name: /^Normaal/ }).click();
   await p.getByRole('button', { name: 'Begin met zoeken' }).click({ timeout: 20_000 });
   await expect(p.getByRole('grid')).toBeVisible();
   const oefen = await p.evaluate(() => new Promise<{ id: string; zaak: { dader: string } }[]>((goed) => { const r = indexedDB.open('familiezaak', 1); r.onsuccess = () => { const q = r.result.transaction('spellen').objectStore('spellen').getAll(); q.onsuccess = () => goed(q.result); }; }));

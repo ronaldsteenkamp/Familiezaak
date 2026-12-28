@@ -1,7 +1,7 @@
 import { langeDag } from '../spel/dag.ts';
 import { tijdTekst, type Spel } from '../spel/spel.ts';
 
-export const NIVEAUNAAM: Record<number, string> = { 5: 'Makkelijk', 6: 'Normaal', 7: 'Moeilijk', 8: 'Extra moeilijk', 10: 'Hele familie' };
+export const NIVEAUNAAM: Record<number, string> = { 5: 'Makkelijk', 6: 'Makkelijk', 7: 'Normaal', 8: 'Moeilijk', 10: 'Duivels' };
 const aantal = (n: number, een: string, meer: string) => `${n} ${n === 1 ? een : meer}`;
 
 /** Om te versturen. Zonder namen, titel of wapen, want die kunnen iets over de zaak of de familie zeggen. */

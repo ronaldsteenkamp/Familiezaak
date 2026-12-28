@@ -126,7 +126,7 @@ function App() {
   );
 
   const uitleg = pad === 'uitleg';
-  if (!pad) return <Album familie={familie} bron={bron} dagbron={dagbron} versteBron={versteBron} bekend={bekend} melding={melding} bord={bordje} naarMeedoen={() => ga('/mee')} naarFamilie={() => ga('/familie')} naarMaken={() => ga('/maken')} naarHuizen={() => ga('/huizen')} open={(id) => ga(`/zaak/${encodeURIComponent(id)}`)} uitleg={() => ga('/uitleg')} instellingen={instellingen} zetInstellingen={zetInstellingen} />;
+  if (!pad) return <Album familie={familie} bron={bron} dagbron={dagbron} versteBron={versteBron} bekend={bekend} melding={melding} bord={bordje} naarMeedoen={() => ga('/mee')} naarFamilie={() => ga('/familie')} naarMaken={() => ga('/maken')} open={(id) => ga(`/zaak/${encodeURIComponent(id)}`)} uitleg={() => ga('/uitleg')} instellingen={instellingen} zetInstellingen={zetInstellingen} />;
   const familieProps = { familie, eigen, zetFamilie, bewaard };
   if (pad === 'maken') return <Maken familie={familie} open={(id) => ga(`/zaak/${encodeURIComponent(id)}`)} naarHuizen={() => ga('/huizen')} terug={() => ga('/')} />;
   const huis = pad.startsWith('huis/') && familie.locaties.find((l) => l.id === pad.slice(5));

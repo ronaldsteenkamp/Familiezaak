@@ -12,7 +12,15 @@ export const locatienamen = (f: Familie): Record<string, string> => ({
 });
 export type Plek = { locatie: string; n: number; toon: Toon };
 
-/** Niveau, locatie en soort zaak: gebruikt op het startscherm en bij een eigen zaak. */
+/** Een willekeurige plaats en soort zaak. Liever niet twee keer achter elkaar dezelfde plaats. */
+export function loot(f: Familie, n: number, vorige?: string): Plek {
+  const alle = [...Object.keys(LOCATIES).filter((l) => kanOp(f, l, n)), ...speelbaar(f).filter((l) => l.n === n).map((l) => l.id)];
+  const anders = alle.filter((l) => l !== vorige);
+  const uit = anders.length ? anders : alle;
+  return { n, locatie: uit[Math.floor(Math.random() * uit.length)]!, toon: Math.random() < 0.5 ? 'moord' : 'mild' };
+}
+
+/** Niveau, locatie en soort zaak: alleen bij een eigen zaak. Op het startscherm loot de app. */
 export function KiesZaak({ familie, plek, zet, naarHuizen }: { familie: Familie; plek: Plek; zet: (p: Plek) => void; naarHuizen: () => void }) {
   const { locatie, n, toon } = plek;
   const kan = (l: string, m = n) => kanOp(familie, l, m);
@@ -35,7 +43,7 @@ export function KiesZaak({ familie, plek, zet, naarHuizen }: { familie: Familie;
         ))}
       </div>
       <button className="link" onClick={naarHuizen}>{familie.locaties.length ? 'Eigen huizen tekenen en aanpassen' : 'Teken je eigen huis'}</button>
-      {n === 10 && <p className="klein">De hele familie past alleen op de woonboot, in de tuin, in de apotheek en in een eigen huis van 10×10.</p>}
+      {n === 10 && <p className="klein">Een bord van 10×10 is er alleen op de woonboot, in de tuin, in de apotheek en in een eigen huis van 10×10.</p>}
       <div className="toon" role="group" aria-label="Soort zaak">
         <button aria-pressed={toon === 'moord'} onClick={() => zet({ ...plek, toon: 'moord' })}>Moordzaak</button>
         <button aria-pressed={toon === 'mild'} onClick={() => zet({ ...plek, toon: 'mild' })}>Milde zaak</button>

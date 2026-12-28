@@ -10,7 +10,9 @@ import { Kaartje } from './Bord.tsx';
 import { ICOON, maakCast, Paneel, spelVerhaal, useDatum } from './hulp.tsx';
 import { Installeer, InstalleerStrook } from './Installeer.tsx';
 import { InstellingenLijst } from './Instellingen.tsx';
-import { KiesZaak, locatienamen, type Plek } from './KiesZaak.tsx';
+import { locatienamen, loot } from './KiesZaak.tsx';
+import { MATEN } from '../scenes/niveaus.ts';
+import { NIVEAUNAAM } from '../text/uitslag.ts';
 import { maakSpel, nieuweSeed } from './maakSpel.ts';
 import { Regels } from './Speelscherm.tsx';
 import { Avatar } from './tekening/Avatar.tsx';
@@ -18,10 +20,9 @@ import { isVanVandaag, Vandaag, type Dagbron } from './Vandaag.tsx';
 
 export type Bron = 'eigen' | 'pakket' | 'demo';
 /** `bekend`: iedereen die nog in de familie zit, of null bij de demofamilie. Anderen verdwijnen uit oude zaken. */
-export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bord, naarMeedoen, open, uitleg, naarFamilie, naarMaken, naarHuizen, instellingen, zetInstellingen }: { familie: Familie; bron: Bron; dagbron: Dagbron; versteBron: () => Promise<Dagbron>; bekend: ReadonlySet<string> | null; melding: string; bord: ReactNode; naarMeedoen: () => void; naarFamilie: () => void; naarMaken: () => void; naarHuizen: () => void; open: (id: string) => void; uitleg: () => void; instellingen: Instellingen; zetInstellingen: (i: Instellingen) => void }) {
+export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bord, naarMeedoen, open, uitleg, naarFamilie, naarMaken, instellingen, zetInstellingen }: { familie: Familie; bron: Bron; dagbron: Dagbron; versteBron: () => Promise<Dagbron>; bekend: ReadonlySet<string> | null; melding: string; bord: ReactNode; naarMeedoen: () => void; naarFamilie: () => void; naarMaken: () => void; open: (id: string) => void; uitleg: () => void; instellingen: Instellingen; zetInstellingen: (i: Instellingen) => void }) {
   const [spellen, setSpellen] = useState<Spel[] | null>(null);
-  const [plek, setPlek] = useState<Plek>({ locatie: 'woonboot', n: 7, toon: 'moord' });
-  const { n } = plek;
+  const [kiest, setKiest] = useState(false);
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState('');
   const [menu, setMenu] = useState(false);
@@ -35,14 +36,14 @@ export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bor
   useEffect(herlaad, [bekend]);
 
   const FOTO = locatienamen(familie);
-  const ontbreekt = watOntbreekt(familie, n);
   const titel = (s: Spel) => spelVerhaal(s, maakCast(actueel(s.bezetting, familie)).namen).titel;
-  const start = async () => {
+  const start = async (n: number) => {
     setBezig(true);
     setFout('');
     try {
+      const vorige = spellen?.reduce<Spel | null>((a, s) => (!a || s.gewijzigd > a.gewijzigd ? s : a), null)?.zaak.locatie;
       const beurt = Math.floor(Date.now() / 1000) % 100_000;
-      open(await maakSpel({ familie, ...plek, rollen: verdeelRollen(familie, n, beurt, 'los'), seed: nieuweSeed() }));
+      open(await maakSpel({ familie, ...loot(familie, n, vorige), rollen: verdeelRollen(familie, n, beurt, 'los'), seed: nieuweSeed() }));
     } catch {
       setFout('Deze zaak kon niet worden gemaakt. Probeer het nog een keer.');
       setBezig(false);
@@ -75,10 +76,7 @@ export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bor
       {lopend.length > 0 && <section><h2>Verder spelen</h2><ul className="dossiers">{lopend.map(dossier)}</ul></section>}
       <section>
         <h2>Nieuwe zaak</h2>
-        <KiesZaak familie={familie} plek={plek} zet={setPlek} naarHuizen={naarHuizen} />
-        <button className="knop groot" disabled={bezig || !!ontbreekt} onClick={start}>{bezig ? 'Even geduld…' : 'Open de zaak'}</button>
-        {ontbreekt && <p className="waarschuwing">{ontbreekt} <button className="link" onClick={naarFamilie}>Naar de familie</button></p>}
-        {fout && <p role="alert">{fout}</p>}
+        <button className="knop groot" onClick={() => { setFout(''); setKiest(true); }}>Open een nieuwe zaak</button>
         <button className="link" onClick={naarMaken}>Stel zelf een zaak samen</button>
       </section>
       <section>
@@ -87,10 +85,22 @@ export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bor
           <span className="rijtje">{familie.leden.slice(0, 6).map((l) => <Avatar key={l.id} u={l.uiterlijk} dichtbij />)}</span>
           <span>{bron === 'pakket' ? 'Bekijk de familie' : 'Gezichten en namen aanpassen'}</span>
         </button>
-        {bron === 'demo' && <button className="link" onClick={naarMeedoen}>Ik heb een familiecode</button>}
       </section>
       {dicht.length > 0 && <section><h2>Gesloten zaken</h2><ul className="dossiers">{dicht.map(dossier)}</ul></section>}
 
+      {kiest && (
+        <Paneel titel="Hoe moeilijk?" sluit={() => { if (!bezig) setKiest(false); }}>
+          <div className="niveaus">
+            {MATEN.map((n) => {
+              const ontbreekt = watOntbreekt(familie, n);
+              return <button key={n} disabled={bezig || !!ontbreekt} onClick={() => void start(n)}><strong>{NIVEAUNAAM[n]}</strong><span>{n}×{n}</span>{ontbreekt && <small>{ontbreekt}</small>}</button>;
+            })}
+          </div>
+          {MATEN.some((n) => watOntbreekt(familie, n)) && <button className="link" onClick={naarFamilie}>Naar de familie</button>}
+          <p role="status">{bezig ? 'Even geduld, de zaak wordt gemaakt…' : 'Waar het gebeurde en wat er aan de hand is, is een verrassing.'}</p>
+          {fout && <p role="alert">{fout}</p>}
+        </Paneel>
+      )}
       {menu && (
         <Paneel titel="Instellingen" sluit={() => setMenu(false)}>
           <InstellingenLijst i={instellingen} zet={zetInstellingen} />

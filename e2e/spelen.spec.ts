@@ -35,9 +35,11 @@ const pastOpScherm = async (p: Page) => {
 };
 const nieuweZaak = async (p: Page, niveau: string | RegExp, locatie: string) => {
   await p.goto('/');
+  // Op het beginscherm loot de app de plaats; hier kiezen we hem zelf.
+  await p.getByRole('button', { name: 'Stel zelf een zaak samen' }).click();
   await p.getByRole('button', { name: niveau }).click();
   await p.getByRole('button', { name: locatie }).click();
-  await p.getByRole('button', { name: 'Open de zaak' }).click();
+  await p.getByRole('button', { name: 'Maak de zaak' }).click();
   await expect(p.getByRole('heading', { name: 'De verdachten' })).toBeVisible({ timeout: 15_000 });
   await expect(p.getByRole('grid')).toHaveCount(0);
   await p.getByRole('button', { name: 'Begin met zoeken' }).click({ timeout: 20_000 });
@@ -61,7 +63,7 @@ test.beforeEach(({ page }) => {
 });
 
 test('hele zaak van 7 bij 7, met notities, sluiten, hervatten en onthulling', async ({ page: p }, info) => {
-  const z = await nieuweZaak(p, /^Moeilijk/, 'Woonboot');
+  const z = await nieuweZaak(p, /^Normaal/, 'Woonboot');
   await pastOpScherm(p);
   // Elke aanwijzing past in de strook.
   for (const id of z.ids) { await wie(p, id).click(); await pastOpScherm(p); }
@@ -106,7 +108,7 @@ test('hele zaak van 7 bij 7, met notities, sluiten, hervatten en onthulling', as
 });
 
 test('10 bij 10 zonder inzoomen: richten, schuiven en loslaten', async ({ page: p }, info) => {
-  const z = await nieuweZaak(p, 'Hele familie', 'Woonboot');
+  const z = await nieuweZaak(p, /^Duivels/, 'Woonboot');
   await pastOpScherm(p);
   const vak = (await p.locator('[data-cel="0"]').boundingBox())!;
   expect(vak.width).toBeGreaterThan(33);
@@ -147,7 +149,7 @@ test('10 bij 10 zonder inzoomen: richten, schuiven en loslaten', async ({ page: 
 });
 
 test('alleen met hints een moeilijke zaak oplossen', async ({ page: p }, info) => {
-  const z = await nieuweZaak(p, 'Extra moeilijk', 'Huis Kwast');
+  const z = await nieuweZaak(p, /^Moeilijk/, 'Huis Kwast');
   for (const id of z.ids) { await wie(p, id).click(); await pastOpScherm(p); }
   for (let i = 0; i < 8; i++) {
     await p.getByRole('button', { name: 'Hint', exact: true }).click();
@@ -167,6 +169,11 @@ test('uitleg van begin tot eind', async ({ page: p }, info) => {
   await p.getByRole('button', { name: 'Start de uitleg' }).click();
   await p.getByRole('button', { name: 'Verder' }).click();
   await p.getByRole('button', { name: 'Verder' }).click();
+  // Ook met de adresbalk in beeld blijven de gezichten groot.
+  const vol = p.viewportSize()!;
+  await p.setViewportSize({ width: vol.width, height: vol.height - 80 });
+  expect((await p.locator('.fotos .plaat').first().boundingBox())!.width).toBeGreaterThan(75);
+  await p.setViewportSize(vol);
   const naam = await p.locator('.uitlegger b').first().innerText();
   await p.locator('.foto', { hasText: naam }).click();
   const [, r, k] = /rij (\d), kolom (\d)/.exec(await p.locator('.uitlegger').innerText())!;
@@ -188,7 +195,7 @@ test('uitleg van begin tot eind', async ({ page: p }, info) => {
 });
 
 test('toetsenbord, gum, kruisje, vakje met meubel en grote tekst', async ({ page: p }) => {
-  const z = await nieuweZaak(p, /^Moeilijk/, 'Tuinfeest');
+  const z = await nieuweZaak(p, /^Normaal/, 'Tuinfeest');
   await p.locator('[data-cel="0"]').focus();
   await p.keyboard.press('Enter');
   await expect(p.getByRole('status').last()).toContainText('Hier staat de taart');
@@ -218,7 +225,7 @@ test('toetsenbord, gum, kruisje, vakje met meubel en grote tekst', async ({ page
 });
 
 test('de foto\'s houden hun grootte, wat er ook in de strook staat, en de knoppen zitten vast aan het bord', async ({ page: p }) => {
-  for (const niveau of [/^Moeilijk/, 'Hele familie']) {
+  for (const niveau of [/^Normaal/, /^Duivels/]) {
     const z = await nieuweZaak(p, niveau, 'Woonboot');
     const maten = () => p.evaluate(() => JSON.stringify([...document.querySelectorAll('.fotos .plaat, .strook, .gereedschap')].map((e) => { const v = e.getBoundingClientRect(); return [v.x, v.y, v.width, v.height].map(Math.round); })));
     const begin = await maten();
@@ -235,7 +242,12 @@ test('de foto\'s houden hun grootte, wat er ook in de strook staat, en de knoppe
 
 test('eerst het verhaal, met de klok stil, en later terug te lezen', async ({ page: p }, info) => {
   await p.goto('/');
-  await p.getByRole('button', { name: 'Open de zaak' }).click();
+  await expect(p.getByRole('button', { name: 'Woonboot' })).toHaveCount(0);
+  await p.getByRole('button', { name: 'Open een nieuwe zaak' }).click();
+  await expect(p.getByRole('dialog').getByRole('button', { name: /×/ })).toHaveText(['Normaal7×7', 'Moeilijk8×8', 'Duivels10×10']);
+  await p.waitForTimeout(300);
+  await p.screenshot({ path: `e2e/beelden/niveaus-${info.project.name}.png` });
+  await p.getByRole('button', { name: /^Normaal/ }).click();
   await expect(p.getByRole('heading', { name: 'De verdachten' })).toBeVisible({ timeout: 15_000 });
   expect((await p.locator('.verhaal').innerText()).length).toBeGreaterThan(500);
   expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -270,6 +282,8 @@ test('als app: installeren, scherm aan en geen tekst selecteren', async ({ page:
   // Nergens een vlak dat oplicht bij een tik.
   expect(await p.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).getPropertyValue('-webkit-tap-highlight-color') !== 'rgba(0, 0, 0, 0)').length)).toBe(0);
   await expect(p.getByRole('button', { name: 'Installeer de app' })).toHaveCount(0);
+  // Zonder knop van de browser staat er hoe het via het menu kan.
+  await expect(p.locator('.installeerstrook')).toContainText('drie puntjes');
   await p.evaluate(() => dispatchEvent(Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: async () => { (window as unknown as { gevraagd: number }).gevraagd++; } })));
   await p.getByRole('button', { name: 'Installeer de app' }).click();
   expect(await p.evaluate(() => (window as unknown as { gevraagd: number }).gevraagd)).toBe(1);
@@ -278,7 +292,7 @@ test('als app: installeren, scherm aan en geen tekst selecteren', async ({ page:
   expect(await p.locator('input, textarea').first().evaluate((e) => getComputedStyle(e).userSelect)).toBe('text');
 });
 
-for (const niveau of ['Moeilijk', 'Extra moeilijk', 'Hele familie'])
+for (const niveau of ['Normaal', 'Moeilijk', 'Duivels'])
   test(`de apotheek als plaats delict: ${niveau}`, async ({ page: p }, info) => {
     const z = await nieuweZaak(p, new RegExp(`^${niveau}`), 'Apotheek');
     for (const id of z.ids) { await wie(p, id).click(); await pastOpScherm(p); }

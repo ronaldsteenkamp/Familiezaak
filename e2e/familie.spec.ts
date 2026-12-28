@@ -40,12 +40,12 @@ test('eigen familie invoeren, spelen, wijzigen en verwijderen', async ({ page: p
   await p.reload();
   await expect(p.locator('[data-lid]')).toHaveCount(9);
   await p.getByRole('button', { name: 'Terug naar het album' }).click();
-  await expect(p.getByRole('button', { name: 'Huis Links' })).toBeVisible();
-  await p.getByRole('button', { name: 'Hele familie' }).click();
+  await p.getByRole('button', { name: 'Open een nieuwe zaak' }).click();
   await expect(p.getByText('Er is nog 1 persoon nodig voor 10×10.')).toBeVisible();
-  await expect(p.getByRole('button', { name: 'Open de zaak' })).toBeDisabled();
-  await p.getByRole('button', { name: /^Moeilijk/ }).click();
-  await p.getByRole('button', { name: 'Open de zaak' }).click();
+  await expect(p.getByRole('button', { name: /^Duivels/ })).toBeDisabled();
+  // Vaste loting: een moordzaak, want daar hoort de eigen bekentenis bij.
+  await p.evaluate(() => { Math.random = () => 0; });
+  await p.getByRole('button', { name: /^Normaal/ }).click();
   await p.getByRole('button', { name: 'Begin met zoeken' }).click();
   await expect(p.locator('[data-wie]')).toHaveCount(7);
   for (const naam of NAMEN) await expect(p.locator('[data-wie]', { hasText: naam })).toBeVisible();
@@ -130,7 +130,7 @@ test('huisdier, eigen voorwerp en zelf samengestelde zaak', async ({ page: p }, 
   await p.screenshot({ path: `e2e/beelden/spullen-${info.project.name}.png`, fullPage: true });
   await p.goto('/');
   await p.getByRole('button', { name: 'Stel zelf een zaak samen' }).click();
-  await p.getByRole('button', { name: /^Moeilijk/ }).click();
+  await p.getByRole('button', { name: /^Normaal/ }).click();
   await p.getByRole('button', { name: 'Huis Links' }).click();
   for (const naam of ['Testje', 'Proefje', 'Voorbeeld', 'Monster', 'Schets', 'postbode', 'buurvrouw', 'schipper']) await p.locator('[data-mee]', { hasText: naam }).click();
   await expect(p.getByRole('alert')).toContainText('maar er passen er 7');
@@ -185,7 +185,7 @@ test('een vriend toevoegen en als dader kiezen', async ({ page: p }, info) => {
   await expect(p.locator('[data-kant="vrienden"] [data-lid]')).toHaveCount(1);
   await p.screenshot({ path: `e2e/beelden/vrienden-${info.project.name}.png`, fullPage: true });
   await p.goto('/#/maken');
-  await p.getByRole('button', { name: /^Moeilijk/ }).click();
+  await p.getByRole('button', { name: /^Normaal/ }).click();
   await p.getByLabel('Dader').selectOption({ label: 'Kameraad' });
   await p.getByRole('button', { name: 'Maak de zaak' }).click();
   await p.getByRole('button', { name: 'Begin met zoeken' }).click();

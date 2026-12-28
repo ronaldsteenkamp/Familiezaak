@@ -7,7 +7,7 @@ Moordmysteries om zelf op te lossen, met je eigen familie als verdachten. Zoek u
 Zonder familiecode speel je met een verzonnen familie. Wie een uitnodiging heeft, ziet de eigen familie.
 
 <p>
-  <img src="schetsen/schermfotos/album.png" width="19%" alt="Het album met de zaak van vandaag en de plaatsen om uit te kiezen">
+  <img src="schetsen/schermfotos/album.png" width="19%" alt="Het album met de zaak van vandaag en de knop voor een nieuwe zaak">
   <img src="schetsen/schermfotos/begin.png" width="19%" alt="Het begin van een zaak: het verhaal, het slachtoffer en de verdachten">
   <img src="schetsen/schermfotos/spelen.png" width="19%" alt="Een zaak op de woonboot, met het bord, een aanwijzing en de verdachten">
   <img src="schetsen/schermfotos/onthulling.png" width="19%" alt="De onthulling: de dader op een foto met het stempel Zaak gesloten">
@@ -25,10 +25,11 @@ De mensen op deze schermfoto's zijn verzonnen.
 
 ## Wat erin zit
 
-- Zaken van 7×7, 8×8 en 10×10, op een woonboot, in twee huizen, in de tuin en in een apotheek
+- Zaken in drie niveaus: Normaal (7×7), Moeilijk (8×8) en Duivels (10×10), op een woonboot, in twee huizen, in de tuin en in een apotheek
 - Elke dag een nieuwe zaak die voor iedereen hetzelfde is, met een scorebord
 - Zet je iemand neer, dan komen er meteen kruisjes in de rest van de rij en kolom
 - Elke zaak begint met een verhaal en de verdachten op een rij
+- Eén knop voor een nieuwe zaak: je kiest alleen hoe moeilijk, de plaats en het verhaal zijn een verrassing
 - Moordzaken en milde zaken, bijvoorbeeld over de laatste oliebol
 - Eigen familie en vrienden met een getekend gezicht, huisdieren en eigen spullen
 - Feestzaken op verjaardagen, met een persoonlijke boodschap

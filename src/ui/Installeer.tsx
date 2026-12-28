@@ -13,6 +13,7 @@ export const staatOpBeginscherm = () => matchMedia('(display-mode: standalone)')
 export const isIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 const Knop = ({ v }: { v: Vraag }) => <button className="knop" onClick={() => { void v.prompt(); zetVraag(null); }}>Installeer de app</button>;
+const ANDROID = 'Tik rechtsboven op het menu met de drie puntjes en kies “App installeren” of “Toevoegen aan startscherm”. Staat dat er niet bij, kies dan eerst “Openen in Chrome”.';
 const IPHONE = 'Open deze pagina in Safari, tik op Deel en kies “Zet op beginscherm”.';
 
 export function Installeer() {
@@ -28,14 +29,14 @@ export function Installeer() {
 }
 
 const WEG = 'familiezaak.installeer';
-/** Bovenaan het album, tot de app geïnstalleerd is of je hem wegtikt. */
+/** Bovenaan het album, met een knop als de browser dat toestaat en anders met uitleg, tot de app geïnstalleerd is of je hem wegtikt. */
 export function InstalleerStrook() {
   const v = useVraag();
   const [weg, setWeg] = useState(() => { try { return localStorage.getItem(WEG) === 'nee'; } catch { return false; } });
-  if (weg || staatOpBeginscherm() || (!v && !isIphone())) return null;
+  if (weg || staatOpBeginscherm() || (!v && !isIphone() && !matchMedia('(pointer: coarse)').matches)) return null;
   return (
     <section className="welkom installeerstrook">
-      <p><b>Zet De Familiezaak op je telefoon.</b> {isIphone() ? IPHONE : 'Dan opent hij als een gewone app.'}</p>
+      <p><b>Zet De Familiezaak op je telefoon.</b> {isIphone() ? IPHONE : v ? 'Dan opent hij als een gewone app.' : ANDROID}</p>
       <div className="knoppen">
         {!isIphone() && v && <Knop v={v} />}
         <button className="link" onClick={() => { try { localStorage.setItem(WEG, 'nee'); } catch { /* dan komt hij terug */ } setWeg(true); }}>Niet nu</button>

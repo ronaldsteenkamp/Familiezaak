@@ -44,7 +44,8 @@ Het volledige plan staat in `prive/plan.md` (alleen lokaal). Lees het bij het be
 - `src/spel/` is de speltoestand (puur), `src/ui/` de schermen, `src/opslag/` IndexedDB, `src/worker/` de generator op de achtergrond.
 - `overzicht/` toont alle tekeningen en komt niet in de build. `schetsen/beelden/` zijn de ontwerpen uit fase 0.
 - Automatische kruisjes staan altijd aan, vullen de hele rij en kolom (ook meubels), worden steeds berekend uit wie er staat en nooit opgeslagen.
-- Borden om te kiezen: 7, 8 en 10 (`MATEN` in `src/scenes/niveaus.ts`). 5 en 6 bestaan alleen nog om oude zaken te kunnen openen; de uitleg blijft 4 bij 4. De dagelijkse zaak is vanaf 2026-12-29 altijd 7 bij 7 (`maatOp`).
+- Op het beginscherm kiest de speler alleen het niveau; `loot` in `src/ui/KiesZaak.tsx` kiest plaats en soort zaak. Zelf kiezen kan bij "Stel zelf een zaak samen".
+- Borden om te kiezen: 7 Normaal, 8 Moeilijk en 10 Duivels (`MATEN` in `src/scenes/niveaus.ts`). 5 en 6 bestaan alleen nog om oude zaken te kunnen openen; de uitleg blijft 4 bij 4. De dagelijkse zaak is vanaf 2026-12-29 altijd 7 bij 7 (`maatOp`).
 - Maak binnen een component geen nieuwe componenten: de klok ververst het speelscherm elke seconde.
 
 ## Commando's

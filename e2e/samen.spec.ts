@@ -18,6 +18,8 @@ test('twee toestellen zien dezelfde dagelijkse zaak, ook na een nieuw pakket', a
   await a.p.screenshot({ path: `e2e/beelden/meedoen-${info.project.name}.png`, fullPage: true });
   // Toestel b typt hem in, met kleine letters en spaties.
   await b.p.goto('/');
+  await expect(b.p.getByRole('button', { name: 'Ik heb een familiecode' })).toHaveCount(0);
+  await b.p.getByRole('button', { name: 'Gezichten en namen aanpassen' }).click();
   await b.p.getByRole('button', { name: 'Ik heb een familiecode' }).click();
   await b.p.getByLabel('Familiecode').fill(maakCode());
   await b.p.getByRole('button', { name: 'Doe mee' }).click();
