@@ -106,6 +106,7 @@ exports[`generator > dezelfde seed geeft altijd dezelfde zaak 1`] = `
       "kant": "A",
       "kenmerken": [
         "baard",
+        "hoed",
       ],
     },
     {

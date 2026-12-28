@@ -28,6 +28,20 @@ export function Installeer() {
   );
 }
 
+/** Bij de instellingen staat altijd een knop. Kan de browser het niet zelf, dan legt de knop uit hoe het wel moet. */
+export function InstalleerKnop() {
+  const v = useVraag();
+  const [toon, setToon] = useState(false);
+  if (staatOpBeginscherm()) return <p className="klein">De app is geïnstalleerd.</p>;
+  return (
+    <div className="installeer">
+      {v ? <Knop v={v} /> : <button className="knop" aria-expanded={toon} onClick={() => setToon(true)}>Installeer de app</button>}
+      {toon && !v && <p role="status">{isIphone() ? IPHONE : matchMedia('(pointer: coarse)').matches ? ANDROID : 'Kies in het menu van je browser “App installeren”. In Firefox kan dat niet, gebruik dan Chrome of Edge.'}</p>}
+      <p className="klein">Dan opent hij als een gewone app en speel je ook zonder internet.</p>
+    </div>
+  );
+}
+
 const WEG = 'familiezaak.installeer';
 /** Bovenaan het album, met een knop als de browser dat toestaat en anders met uitleg, tot de app geïnstalleerd is of je hem wegtikt. */
 export function InstalleerStrook() {

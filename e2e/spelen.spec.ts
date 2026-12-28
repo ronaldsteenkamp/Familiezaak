@@ -305,6 +305,13 @@ test('als app: installeren, scherm aan en geen tekst selecteren', async ({ page:
   await expect(p.getByRole('button', { name: 'Installeer de app' })).toHaveCount(0);
   // Zonder knop van de browser staat er hoe het via het menu kan.
   await expect(p.locator('.installeerstrook')).toContainText('drie puntjes');
+  // Bij de instellingen staat altijd een knop, die het dan uitlegt.
+  await p.getByRole('button', { name: 'Instellingen' }).click();
+  const inst = p.getByRole('dialog');
+  await inst.getByRole('button', { name: 'Installeer de app' }).click();
+  await expect(inst.locator('.installeer')).toContainText('drie puntjes');
+  await p.screenshot({ path: `e2e/beelden/instellingen-${test.info().project.name}.png` });
+  await p.keyboard.press('Escape');
   await p.evaluate(() => dispatchEvent(Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: async () => { (window as unknown as { gevraagd: number }).gevraagd++; } })));
   await p.getByRole('button', { name: 'Installeer de app' }).click();
   expect(await p.evaluate(() => (window as unknown as { gevraagd: number }).gevraagd)).toBe(1);

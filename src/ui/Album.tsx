@@ -8,7 +8,7 @@ import { alle, ruimOp, verwijder, type Instellingen } from '../opslag/opslag.ts'
 import { kaartVan, tijdTekst, type Spel } from '../spel/spel.ts';
 import { Kaartje } from './Bord.tsx';
 import { ICOON, maakCast, Paneel, spelVerhaal, useDatum } from './hulp.tsx';
-import { Installeer, InstalleerStrook } from './Installeer.tsx';
+import { InstalleerKnop, InstalleerStrook } from './Installeer.tsx';
 import { InstellingenLijst } from './Instellingen.tsx';
 import { locatienamen, loot } from './KiesZaak.tsx';
 import { MATEN } from '../scenes/niveaus.ts';
@@ -107,9 +107,9 @@ export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bor
       )}
       {menu && (
         <Paneel titel="Instellingen" sluit={() => setMenu(false)}>
+          <InstalleerKnop />
           <InstellingenLijst i={instellingen} zet={zetInstellingen} />
           <button className="knop rustig" onClick={uitleg}>Speel de uitleg</button>
-          <Installeer />
           <details><summary>De spelregels</summary><Regels /></details>
         </Paneel>
       )}
