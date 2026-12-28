@@ -24,14 +24,14 @@ function teken(tekening: string, namen: Record<string, string>): EigenLocatie {
   [...rijen.join('')].forEach((x, c) => { l = verf(l, c, id[x]!); });
   return l;
 }
-const HUIS = () => teken('WWWKKT WWWKKT WWWHHT SSHHBT SSHHBT TTTTTT', { W: 'woonkamer', K: 'keuken', H: 'hal', S: 'slaapkamer', B: 'badkamer' });
+const HUIS = () => teken('WWWKKTT WWWKKTT WWWHHTT SSHHBTT SSHHBTT TTTTTTT TTTTTTT', { W: 'woonkamer', K: 'keuken', H: 'hal', S: 'slaapkamer', B: 'badkamer' });
 
 describe('tekenen', () => {
   it('een voorwerp draait bij nog een tik en blijft binnen de kamer', () => {
     let l = zetDing(HUIS(), 0, 'bank')!;
     expect(dingOp(l, 0)!.cellen).toEqual([0, 1]);
     l = zetDing(l, 0, 'bank')!;
-    expect(dingOp(l, 0)!.cellen).toEqual([0, 6]);
+    expect(dingOp(l, 0)!.cellen).toEqual([0, 7]);
     expect(dingOp(l, 1)).toBeUndefined();
     // Naast de muur van de keuken gaat het de andere kant op.
     expect(dingOp(zetDing(l, 2, 'bank')!, 2)!.cellen).toEqual([1, 2]);
@@ -67,7 +67,7 @@ describe('tekenen', () => {
 
 describe('fouten in gewone taal', () => {
   it('noemt te weinig kamers, dubbele en lege namen, en volle rijen', () => {
-    expect(foutenIn(nieuweLocatie('eigen-a', 5)).map((f) => f.tekst)).toEqual(['Teken minstens 3 kamers. Nu is er 1.']);
+    expect(foutenIn(nieuweLocatie('eigen-a', 7)).map((f) => f.tekst)).toEqual(['Teken minstens 3 kamers. Nu is er 1.']);
     let l = teken('WWWTT WWWTT OOOTT OOOTT OOOTT', { W: 'Hal', O: 'hal' });
     expect(foutenIn(l)[0]!.tekst).toContain('twee kamers met de naam “hal”');
     l = zetKamers(l, l.kamers.map((k) => (k.id === 'k3' ? { ...k, naam: ' ' } : k)));
@@ -76,7 +76,7 @@ describe('fouten in gewone taal', () => {
     expect(foutenIn(l).some((f) => f.tekst.startsWith('In rij 1 kan niemand staan'))).toBe(true);
   });
   it('splitst een kamer die uit losse stukken bestaat', () => {
-    const l = teken('TTWWW TTWWW WWWWW OOOOO TTTTT', { W: 'woonkamer', O: 'hal' });
+    const l = teken('TTWWWWW TTWWWWW WWWWWWW WWWWWWW OOOOOOO TTTTTTT TTTTTTT', { W: 'woonkamer', O: 'hal' });
     const [f] = foutenIn(l);
     expect(f!.splits).toBe('k1');
     const heel = splits(l, 'k1');
@@ -88,12 +88,17 @@ describe('fouten in gewone taal', () => {
 /** Zet spullen zoals iemand dat zelf zou doen. */
 const ingericht = () => {
   let l = HUIS();
-  for (const [c, s] of [[0, 'bank'], [7, 'tafel'], [14, 'stoel'], [12, 'plant'], [3, 'airfryer'], [10, 'stoel'], [18, 'bed'], [28, 'wasmand'], [35, 'tuinstoel'], [31, 'plant'], [20, 'kapstok']] as const) l = zetDing(l, c, s)!;
+  for (const [c, s] of [[0, 'bank'], [8, 'tafel'], [16, 'stoel'], [14, 'plant'], [3, 'airfryer'], [11, 'stoel'], [21, 'bed'], [32, 'wasmand'], [40, 'tuinstoel'], [36, 'plant'], [23, 'kapstok']] as const) l = zetDing(l, c, s)!;
   return vanzelfOpen(l);
 };
 
 describe('keuring', () => {
-  it.each([5, 6, 7, 8, 10])('een voorbeeldhuis van %i is goed', (n) => {
+  it('een huis onder 7 bij 7 is te klein, ook als het eerder was goedgekeurd', () => {
+    const l = { ...vanVoorbeeld('eigen-v', 6), gekeurd: true };
+    expect(foutenIn(l).map((f) => f.tekst)).toEqual([expect.stringContaining('minstens 7×7')]);
+    expect(leesLocatie(JSON.parse(schrijfLocatie(l))).gekeurd).toBe(false);
+  });
+  it.each([7, 8, 10])('een voorbeeldhuis van %i is goed', (n) => {
     const l = vanVoorbeeld('eigen-v', n);
     expect(foutenIn(l)).toEqual([]);
     expect(isGoed(keur(naarKaart(l)))).toBe(true);
@@ -105,7 +110,7 @@ describe('keuring', () => {
     expect(isGoed(keur(kaart))).toBe(true);
     expect(tips(kaart)).toEqual([]);
     for (let i = 0; i < 25; i++) {
-      const z = zaakOfReserve({ seed: `eigen-${i}`, kaart, niveau: NIVEAU_VAN[6]!, ...verdeelRollen(DEMOFAMILIE, 6, i), wapen: 'handdoek' }, []);
+      const z = zaakOfReserve({ seed: `eigen-${i}`, kaart, niveau: NIVEAU_VAN[7]!, ...verdeelRollen(DEMOFAMILIE, 7, i), wapen: 'handdoek' }, []);
       const p = { kaart, spelers: z.spelers, slachtoffer: z.slachtoffer, aanwijzingen: z.aanwijzingen };
       expect(zoekOplossingen(p, 2)).toHaveLength(1);
       expect(redeneer(p).opgelost).toBe(true);
@@ -134,11 +139,11 @@ describe('bewaren en delen', () => {
   });
   it('reist mee met de familie, telt niet voor de dagelijkse zaak en kan wel een feestzaak zijn', () => {
     const l = { ...ingericht(), gekeurd: true };
-    const feest = { id: 'f-1', datum: '06-14', voor: '', titel: '', boodschap: '', locatie: l.id, n: 6, toon: 'mild' as const };
+    const feest = { id: 'f-1', datum: '06-14', voor: '', titel: '', boodschap: '', locatie: l.id, n: 7, toon: 'mild' as const };
     const f = leesFamilie(JSON.parse(schrijfFamilie({ ...DEMOFAMILIE, locaties: [l], feesten: [feest] })));
     expect(f.locaties).toEqual([l]);
     expect(feestzaak(f, f.feesten[0]!, '2027-06-14').locatie).toBe(l.id);
-    expect(kaartVoor(f, l.id, 6).naam).toBe('Eigen huis');
+    expect(kaartVoor(f, l.id, 7).naam).toBe('Eigen huis');
     for (let d = 10; d < 30; d++) expect(dagelijkseZaak(f, 'x', `2027-01-${d}`)).toMatchObject({ locatie: dagelijkseZaak(DEMOFAMILIE, 'x', `2027-01-${d}`).locatie });
     // Is het huis weg, dan gaat het feest door in de tuin. Een oud bestand zonder huizen blijft leesbaar.
     expect(leesFamilie({ ...f, locaties: undefined })).toMatchObject({ locaties: [], feesten: [{ locatie: 'tuin' }] });

@@ -37,7 +37,8 @@ Het volledige plan staat in `prive/plan.md` (alleen lokaal). Lees het bij het be
 - Aanwijzingen zijn data (soort + parameters). Solver en tekst gebruiken dezelfde bron.
 - `src/spel/` is de speltoestand (puur), `src/ui/` de schermen, `src/opslag/` IndexedDB, `src/worker/` de generator op de achtergrond.
 - `overzicht/` toont alle tekeningen en komt niet in de build. `schetsen/beelden/` zijn de ontwerpen uit fase 0.
-- Automatische kruisjes worden steeds berekend uit wie er staat en nooit opgeslagen.
+- Automatische kruisjes staan altijd aan, vullen de hele rij en kolom (ook meubels), worden steeds berekend uit wie er staat en nooit opgeslagen.
+- Borden om te kiezen: 7, 8 en 10 (`MATEN` in `src/scenes/niveaus.ts`). 5 en 6 bestaan alleen nog om oude zaken te kunnen openen; de uitleg blijft 4 bij 4. De dagelijkse zaak is vanaf 2026-12-29 altijd 7 bij 7 (`maatOp`).
 - Maak binnen een component geen nieuwe componenten: de klok ververst het speelscherm elke seconde.
 
 ## Commando's
@@ -46,7 +47,7 @@ Het volledige plan staat in `prive/plan.md` (alleen lokaal). Lees het bij het be
 | `npm run dev` | app; alle tekeningen op `/overzicht/` |
 | `npm run build` | typecheck en build |
 | `npm test` | Vitest |
-| `npm run bewijs -- 6 200` | maakt en controleert 200 zaken van 6×6 |
+| `npm run bewijs -- 7 200` | maakt en controleert 200 zaken van 7×7 |
 | `npm run reserve` | maakt de reservezaken opnieuw (na wijziging van kaarten of generator) |
 | `npm run voorbeelden` | schrijft voorbeeldzaken naar `voorbeelden/` |
 | `npm run privacy` | zoekt foto's en echte namen in repo en `dist/` |

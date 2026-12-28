@@ -138,7 +138,6 @@ type Props = {
   kaart: Kaart;
   bord: BordStand;
   gekozen: string | null;
-  autoKruis: boolean;
   licht: Licht;
   /** Vakjes die een hint of de uitleg aanwijst. */
   wijs?: Set<number>;
@@ -149,7 +148,7 @@ type Props = {
   opLang: (cel: number) => void;
 };
 
-export function Bord({ kaart, bord, gekozen, autoKruis, licht: l, wijs, richten, opRicht, opTik, opLang }: Props) {
+export function Bord({ kaart, bord, gekozen, licht: l, wijs, richten, opRicht, opTik, opLang }: Props) {
   const { lid } = useCast();
   const id = useId();
   const { n } = kaart;
@@ -157,7 +156,7 @@ export function Bord({ kaart, bord, gekozen, autoKruis, licht: l, wijs, richten,
   const druk = useRef<{ cel: number; x: number; y: number; klok: ReturnType<typeof setTimeout> | undefined; klaar: boolean } | null>(null);
   const [vinger, setVinger] = useState<number | null>(null);
   const [focus, setFocus] = useState(0);
-  const auto = useMemo(() => (autoKruis ? autoKruisjes(bord, n) : new Set<number>()), [bord, n, autoKruis]);
+  const auto = useMemo(() => autoKruisjes(bord, n), [bord, n]);
 
   const celBij = (e: PointerEvent) => {
     const v = vlak.current!.getBoundingClientRect();
@@ -248,10 +247,10 @@ export function Bord({ kaart, bord, gekozen, autoKruis, licht: l, wijs, richten,
         {[...l.cellen].map((c) => <rect key={c} x="5" y="5" width="90" height="90" transform={plekVan(c)} fill="none" stroke="#f6df6e" strokeWidth="7" />)}
         <Namen kaart={kaart} />
 
-        {[...auto].filter((c) => !bord.kruisjes.includes(c) && isBegaanbaar(kaart, c)).map((c) => (
+        {[...auto].filter((c) => !bord.kruisjes.includes(c)).map((c) => (
           <g key={c} transform={plekVan(c)} fill="none" strokeLinecap="round" data-auto={c}>
-            <path d="M39 41l22 22m0-22l-22 22" stroke="#fff" strokeWidth="10" opacity="0.65" />
-            <path d="M39 41l22 22m0-22l-22 22" stroke={INKT} strokeWidth="4.5" opacity="0.75" />
+            <path d="M31 36l38 33m1-36l-40 38" stroke="#fff" strokeWidth="14" opacity="0.65" />
+            <path d="M31 36l38 33m1-36l-40 38" stroke={INKT} strokeWidth="7.5" />
           </g>
         ))}
         {bord.kruisjes.map((c) => (

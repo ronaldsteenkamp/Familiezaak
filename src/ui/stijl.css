@@ -159,9 +159,8 @@ summary { min-height: 44px; display: flex; align-items: center; font-size: 1.312
 .thuis section + section { margin-top: 32px; }
 .thuis h2 { font-size: 1.75rem; margin-bottom: 8px; }
 .welkom { background: var(--papier); color: var(--inkt); clip-path: polygon(0 0, 99.2% 1%, 100% 99%, 0.5% 100%); padding: 16px 18px; display: grid; gap: 12px; justify-items: start; }
-.maten { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 0 10px; }
+.maten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 12px; }
 .maten button { min-height: 54px; display: grid; align-content: center; justify-items: center; line-height: 1.1; padding: 4px 0; font-size: 0.9375rem; border-bottom: 1.5px solid var(--lijn); min-width: 0; }
-.maten button b { max-width: 5.4em; }
 .toon { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
 .toon button { min-height: 48px; border-bottom: 1.5px solid var(--lijn); }
 .maten [aria-pressed='true'], .toon [aria-pressed='true'] { color: #fff; border-bottom: 4px solid var(--licht); font-weight: 700; }

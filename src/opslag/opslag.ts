@@ -31,8 +31,8 @@ export const alle = () =>
   met<Spel[]>('readonly', (o) => o.getAll()).then((l) => l.sort((a, b) => b.gewijzigd - a.gewijzigd), () => []);
 export const verwijder = (id: string) => met('readwrite', (o) => o.delete(id)).catch(() => undefined);
 
-export type Instellingen = { tikPlaatst: boolean; autoKruis: boolean; groteTekst: boolean; uitlegGezien: boolean };
-const STANDAARD: Instellingen = { tikPlaatst: false, autoKruis: true, groteTekst: false, uitlegGezien: false };
+export type Instellingen = { tikPlaatst: boolean; groteTekst: boolean; uitlegGezien: boolean };
+const STANDAARD: Instellingen = { tikPlaatst: false, groteTekst: false, uitlegGezien: false };
 export function laadInstellingen(): Instellingen {
   try {
     return { ...STANDAARD, ...JSON.parse(localStorage.getItem('familiezaak.instellingen') ?? '{}') };

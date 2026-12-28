@@ -25,8 +25,10 @@ describe('de dag', () => {
     expect(morgenVan('2026-12-31')).toBe('2027-01-01');
     expect(langeDag('2026-12-27')).toBe('zondag 27 december');
   });
-  it('is van maandag tot weekend steeds moeilijker', () =>
-    expect(reeks('2026-12-28', 7).map(maatOp)).toEqual([5, 5, 6, 6, 6, 7, 7]));
+  it('is vanaf 29 december altijd 7 bij 7, en eerdere dagen veranderen niet', () => {
+    expect(reeks('2026-12-21', 9).map(maatOp)).toEqual([5, 5, 6, 6, 6, 7, 7, 5, 7]);
+    expect(new Set(reeks('2026-12-29', 400).map(maatOp))).toEqual(new Set([7]));
+  });
 });
 
 describe('dagelijkse zaak', () => {
@@ -44,10 +46,13 @@ describe('dagelijkse zaak', () => {
     expect(new Set(jaar.map((z) => z.rollen.dader)).size).toBe(DEMOFAMILIE.leden.length);
     expect(Math.max(...jaar.map((z) => z.n))).toBe(7);
   });
-  it('wordt kleiner bij een kleine familie, en zegt het als het niet kan', () => {
-    const klein: Familie = { ...DEMOFAMILIE, leden: DEMOFAMILIE.leden.slice(3, 5) };
-    expect(dagelijkseZaak(klein, 'v', '2026-12-27').n).toBe(6);
-    expect(() => dagelijkseZaak({ ...klein, gasten: [] }, 'v', '2026-12-27')).toThrow('nodig');
+  it('wordt nooit kleiner dan 7 bij 7, en zegt het als de familie te klein is', () => {
+    const zeven: Familie = { ...DEMOFAMILIE, leden: DEMOFAMILIE.leden.slice(3, 6) };
+    expect(dagelijkseZaak(zeven, 'v', '2026-12-30').n).toBe(7);
+    const feest: Feest = { id: 'f', datum: '01-01', voor: '', titel: '', boodschap: '', locatie: 'tuin', n: 10, toon: 'mild' };
+    expect(feestzaak(zeven, feest, '2027-01-01').n).toBe(7);
+    expect(feestzaak(DEMOFAMILIE, { ...feest, n: 5 }, '2027-01-01').n).toBe(7);
+    expect(() => dagelijkseZaak({ ...zeven, leden: zeven.leden.slice(1) }, 'v', '2026-12-30')).toThrow('nodig voor 7×7');
   });
 });
 

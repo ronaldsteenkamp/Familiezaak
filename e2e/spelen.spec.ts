@@ -57,8 +57,8 @@ test.beforeEach(({ page }) => {
   page.on('pageerror', (e) => { throw e; });
 });
 
-test('hele zaak van 6 bij 6, met notities, sluiten, hervatten en onthulling', async ({ page: p }, info) => {
-  const z = await nieuweZaak(p, 'Normaal', 'Woonboot');
+test('hele zaak van 7 bij 7, met notities, sluiten, hervatten en onthulling', async ({ page: p }, info) => {
+  const z = await nieuweZaak(p, /^Moeilijk/, 'Woonboot');
   await pastOpScherm(p);
   // Elke aanwijzing past in de strook.
   for (const id of z.ids) { await wie(p, id).click(); await pastOpScherm(p); }
@@ -70,6 +70,8 @@ test('hele zaak van 6 bij 6, met notities, sluiten, hervatten en onthulling', as
   await expect(p.locator(`[data-persoon="${a}"]`)).toHaveCount(1);
   await expect(p.locator('[data-auto]').first()).toBeVisible();
   const auto = await p.locator('[data-auto]').count();
+  // De hele rij en kolom, ook de vakjes met een meubel.
+  expect(auto).toBe(12);
   await p.getByRole('button', { name: 'Terug', exact: true }).click();
   await expect(p.locator('[data-auto]')).toHaveCount(0);
   await expect(p.locator(`[data-notitie="${a}"]`)).toHaveCount(1);
@@ -77,7 +79,7 @@ test('hele zaak van 6 bij 6, met notities, sluiten, hervatten en onthulling', as
   await expect(p.locator('[data-auto]')).toHaveCount(auto);
   await wie(p, b).click();
   await houd(p, z.plek[b]!);
-  await p.screenshot({ path: `e2e/beelden/spel-6-${info.project.name}.png` });
+  await p.screenshot({ path: `e2e/beelden/spel-7-${info.project.name}.png` });
 
   // App sluiten en opnieuw openen.
   await p.reload();
@@ -90,7 +92,7 @@ test('hele zaak van 6 bij 6, met notities, sluiten, hervatten en onthulling', as
   await p.getByRole('button', { name: 'Controleer' }).click();
   await expect(p.getByRole('status').last()).toHaveText('Tot nu toe klopt alles.');
   for (const id of z.ids.slice(2)) { await wie(p, id).click(); await houd(p, z.plek[id]!); }
-  await expect(p.locator('[data-persoon]')).toHaveCount(6);
+  await expect(p.locator('[data-persoon]')).toHaveCount(7);
   await pastOpScherm(p);
   void c;
   await rondAf(p, z);
@@ -183,15 +185,15 @@ test('uitleg van begin tot eind', async ({ page: p }, info) => {
 });
 
 test('toetsenbord, gum, kruisje, vakje met meubel en grote tekst', async ({ page: p }) => {
-  const z = await nieuweZaak(p, 'Makkelijk', 'Tuinfeest');
+  const z = await nieuweZaak(p, /^Moeilijk/, 'Tuinfeest');
   await p.locator('[data-cel="0"]').focus();
   await p.keyboard.press('Enter');
   await expect(p.getByRole('status').last()).toContainText('Hier staat de taart');
   await wie(p, z.ids[0]!).click();
   await p.locator('[data-cel="0"]').focus();
   const doel = z.plek[z.ids[0]!]!;
-  for (let i = 0; i < Math.floor(doel / 5); i++) await p.keyboard.press('ArrowDown');
-  for (let i = 0; i < doel % 5; i++) await p.keyboard.press('ArrowRight');
+  for (let i = 0; i < Math.floor(doel / 7); i++) await p.keyboard.press('ArrowDown');
+  for (let i = 0; i < doel % 7; i++) await p.keyboard.press('ArrowRight');
   await p.keyboard.press('Shift+Enter');
   await expect(p.locator('[data-persoon]')).toHaveCount(1);
   await p.getByRole('button', { name: 'Kruisje' }).click();
@@ -212,7 +214,7 @@ test('toetsenbord, gum, kruisje, vakje met meubel en grote tekst', async ({ page
   await expect(p.getByRole('button', { name: 'Controleer' })).toBeInViewport();
 });
 
-for (const niveau of ['Makkelijk', 'Normaal', 'Moeilijk', 'Extra moeilijk', 'Hele familie'])
+for (const niveau of ['Moeilijk', 'Extra moeilijk', 'Hele familie'])
   test(`de apotheek als plaats delict: ${niveau}`, async ({ page: p }, info) => {
     const z = await nieuweZaak(p, new RegExp(`^${niveau}`), 'Apotheek');
     for (const id of z.ids) { await wie(p, id).click(); await pastOpScherm(p); }

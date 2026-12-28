@@ -9,6 +9,7 @@ export const familie = (voor: string): Familie => ({
   ...DEMOFAMILIE,
   kanten: { A: 'de familie Links', B: 'de familie Rechts' },
   leden: DEMOFAMILIE.leden.map((l, i) => ({ ...l, id: `p-${i}`, naam: `${voor}${'abcdefghij'[i]}` })),
+  // Een feestzaak van 5 bij 5 uit een ouder pakket: die wordt nu 7 bij 7.
   feesten: [{ id: 'f-1', datum: '12-27', voor: 'p-3', titel: 'Hoera', boodschap: 'Van ons allemaal.', locatie: 'tuin', n: 5, toon: 'mild' }],
 });
 export const ZONDAG = new Date('2026-12-27T10:00:00Z');

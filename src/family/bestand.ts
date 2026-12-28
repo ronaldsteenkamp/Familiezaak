@@ -1,6 +1,6 @@
 import type { Kant } from '../engine/model.ts';
 import { foutenIn, GRENS, kanOp, pastGat, VLOEREN, voegLocaties, type EigenKamer, type EigenLocatie } from '../scenes/eigen.ts';
-import { NIVEAU_VAN } from '../scenes/niveaus.ts';
+import { KLEINSTE, NIVEAU_VAN } from '../scenes/niveaus.ts';
 import { HUISDIEREN, VOORWERPEN, voorwerpSoort } from '../scenes/voorwerpen.ts';
 import { LEEG_PROFIEL, type EigenVoorwerp, type Familie, type Familielid, type Feest, type Huisdier } from './model.ts';
 import { kenmerkenVan, ONDERDELEN, type Uiterlijk } from './uiterlijk.ts';
@@ -117,12 +117,13 @@ export const schrijfLocatie = (l: EigenLocatie) => JSON.stringify({ soort: 'fami
 const leesFeesten = (x: unknown, ids: readonly string[], locaties: EigenLocatie[]): Feest[] =>
   lijst(x, MAX.feesten).flatMap((f, i) => {
     if (typeof f.datum !== 'string' || !/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(f.datum) || typeof f.n !== 'number' || !Object.hasOwn(NIVEAU_VAN, f.n) || typeof f.locatie !== 'string') return [];
+    const n = Math.max(KLEINSTE, f.n);
     // Een huis dat verbouwd wordt of weg is, mag de feestzaak niet laten verdwijnen: dan is het feest in de tuin.
-    const locatie = kanOp({ locaties }, f.locatie, f.n) || locaties.some((l) => l.id === f.locatie && l.n === f.n) ? f.locatie : 'tuin';
+    const locatie = kanOp({ locaties }, f.locatie, n) || locaties.some((l) => l.id === f.locatie && l.n === n) ? f.locatie : 'tuin';
     const id = typeof f.id === 'string' && /^[\w-]{1,40}$/.test(f.id) ? f.id : `f-${i}`;
     return [{
       id, datum: f.datum, voor: ids.find((l) => l === f.voor) ?? '', titel: tekst(f.titel, MAX.titel), boodschap: tekst(f.boodschap, MAX.boodschap),
-      locatie, n: f.n, toon: f.toon === 'mild' ? 'mild' : 'moord',
+      locatie, n, toon: f.toon === 'mild' ? 'mild' : 'moord',
     }];
   });
 

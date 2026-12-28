@@ -4,6 +4,7 @@ import type { Familie, Feest } from '../family/model.ts';
 import { verdeelRollen, verdeelZelf, watOntbreekt, type Rolverdeling } from '../family/rolverdeling.ts';
 import { kanOp } from '../scenes/eigen.ts';
 import { LOCATIES } from '../scenes/kaarten.ts';
+import { KLEINSTE } from '../scenes/niveaus.ts';
 import { dagnummer, maatOp } from './datum.ts';
 import type { EigenTekst, Toon } from './spel.ts';
 
@@ -13,10 +14,10 @@ export type Dagzaak = { familie: Familie; locatie: string; n: number; toon: Toon
 
 export * from './datum.ts';
 
-/** Is de familie te klein, dan wordt het bord kleiner. */
+/** Is de familie te klein, dan wordt het bord kleiner, maar nooit kleiner dan 7 bij 7. */
 function maatVoor(familie: Familie, n: number, locatie?: string): number {
-  const m = [10, 8, 7, 6, 5].find((x) => x <= n && !watOntbreekt(familie, x) && (!locatie || kanOp(familie, locatie, x)));
-  if (!m) throw new Error(watOntbreekt(familie, 5) ?? watOntbreekt(familie, n) ?? 'Deze zaak past niet bij de familie.');
+  const m = (n < KLEINSTE ? [6, 5] : [10, 8, 7]).find((x) => x <= n && !watOntbreekt(familie, x) && (!locatie || kanOp(familie, locatie, x)));
+  if (!m) throw new Error(watOntbreekt(familie, Math.min(n, KLEINSTE)) ?? watOntbreekt(familie, n) ?? 'Deze zaak past niet bij de familie.');
   return m;
 }
 
@@ -41,7 +42,7 @@ export const feestenOp = (familie: Familie, datum: string) =>
 
 export function feestzaak(familie: Familie, feest: Feest, datum: string): Dagzaak {
   const seed = `feest-${feest.id}-${datum}-g${GENERATOR_VERSIE}`;
-  const n = maatVoor(familie, feest.n, feest.locatie);
+  const n = maatVoor(familie, Math.max(KLEINSTE, feest.n), feest.locatie);
   return {
     familie, n, locatie: feest.locatie, toon: feest.toon, seed,
     rollen: verdeelZelf(familie, n, { mee: feest.voor ? [feest.voor] : [] }, seed),

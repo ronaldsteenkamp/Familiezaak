@@ -10,7 +10,7 @@ import { maakSpel, nieuweSeed } from './maakSpel.ts';
 import { Avatar } from './tekening/Avatar.tsx';
 
 export function Maken({ familie: f, open, naarHuizen, terug }: { familie: Familie; open: (id: string) => void; naarHuizen: () => void; terug: () => void }) {
-  const [plek, setPlek] = useState<Plek>({ locatie: 'woonboot', n: 6, toon: 'moord' });
+  const [plek, setPlek] = useState<Plek>({ locatie: 'woonboot', n: 7, toon: 'moord' });
   const [mee, setMee] = useState<string[]>([]);
   const [slachtoffer, setSlachtoffer] = useState('');
   const [dader, setDader] = useState('');

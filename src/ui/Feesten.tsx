@@ -2,6 +2,7 @@ import { MAX, schoon } from '../family/bestand.ts';
 import type { Familie, Feest } from '../family/model.ts';
 import { kanOp } from '../scenes/eigen.ts';
 import { dagTekst } from '../spel/dag.ts';
+import { MATEN } from '../scenes/niveaus.ts';
 import { NIVEAUNAAM } from '../text/uitslag.ts';
 import { ICOON } from './hulp.tsx';
 import { locatienamen } from './KiesZaak.tsx';
@@ -37,7 +38,7 @@ export function Feesten({ familie: f, zetFamilie, terug }: { familie: Familie; z
                     <label className="veld"><span>Titel</span><input value={x.titel} maxLength={MAX.titel} onChange={(e) => pas(x.id, { titel: schoon(e.target.value) })} /></label>
                     <label className="veld"><span>Boodschap</span><small>Te lezen na het oplossen.</small><textarea rows={4} value={x.boodschap} maxLength={MAX.boodschap} onChange={(e) => pas(x.id, { boodschap: schoon(e.target.value) })} /></label>
                     <div className="tweeling">
-                      <label className="veld"><span>Niveau</span><select value={x.n} onChange={(e) => { const n = Number(e.target.value); pas(x.id, { n, locatie: kanOp(f, x.locatie, n) ? x.locatie : 'tuin' }); }}>{Object.entries(NIVEAUNAAM).map(([n, t]) => <option key={n} value={n}>{t}, {n}×{n}</option>)}</select></label>
+                      <label className="veld"><span>Niveau</span><select value={x.n} onChange={(e) => { const n = Number(e.target.value); pas(x.id, { n, locatie: kanOp(f, x.locatie, n) ? x.locatie : 'tuin' }); }}>{MATEN.map((n) => <option key={n} value={n}>{NIVEAUNAAM[n]}, {n}×{n}</option>)}</select></label>
                       <label className="veld"><span>Locatie</span><select value={x.locatie} onChange={(e) => pas(x.id, { locatie: e.target.value })}>{Object.entries(locatienamen(f)).filter(([l]) => l === x.locatie || kanOp(f, l, x.n)).map(([l, t]) => <option key={l} value={l}>{t}</option>)}</select></label>
                     </div>
                     <div className="keuzes" role="group" aria-label="Soort zaak">{(['moord', 'mild'] as const).map((t) => <button key={t} aria-pressed={x.toon === t} onClick={() => pas(x.id, { toon: t })}>{t === 'moord' ? 'Moordzaak' : 'Milde zaak'}</button>)}</div>
@@ -48,7 +49,7 @@ export function Feesten({ familie: f, zetFamilie, terug }: { familie: Familie; z
             );
           })}
         </ul>
-        {f.feesten.length < MAX.feesten && <button className="knop" onClick={() => zetFamilie({ ...f, feesten: [...f.feesten, { id: `f-${nieuweSeed()}`, datum: '01-01', voor: '', titel: '', boodschap: '', locatie: 'tuin', n: 6, toon: 'mild' }] })}>Voeg een feestzaak toe</button>}
+        {f.feesten.length < MAX.feesten && <button className="knop" onClick={() => zetFamilie({ ...f, feesten: [...f.feesten, { id: `f-${nieuweSeed()}`, datum: '01-01', voor: '', titel: '', boodschap: '', locatie: 'tuin', n: 7, toon: 'mild' }] })}>Voeg een feestzaak toe</button>}
       </section>
     </main>
   );

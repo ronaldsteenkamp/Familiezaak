@@ -24,8 +24,9 @@ De mensen op deze schermfoto's zijn verzonnen.
 
 ## Wat erin zit
 
-- Zaken van 5×5 tot 10×10, op een woonboot, in twee huizen, in de tuin en in een apotheek
+- Zaken van 7×7, 8×8 en 10×10, op een woonboot, in twee huizen, in de tuin en in een apotheek
 - Elke dag een nieuwe zaak die voor iedereen hetzelfde is, met een scorebord
+- Zet je iemand neer, dan komen er meteen kruisjes in de rest van de rij en kolom
 - Moordzaken en milde zaken, bijvoorbeeld over de laatste oliebol
 - Eigen familie en vrienden met een getekend gezicht, huisdieren en eigen spullen
 - Feestzaken op verjaardagen, met een persoonlijke boodschap

@@ -1,6 +1,7 @@
 import type { Kaart, Kamer, Opening } from '../engine/model.ts';
 import { isBegaanbaar } from '../engine/rules.ts';
 import { KAARTEN, zoekKaart } from './kaarten.ts';
+import { KLEINSTE } from './niveaus.ts';
 import { maakOpeningen } from './maakKaart.ts';
 import { HUISDIEREN, VOORWERPEN, voorwerpSoort, type VoorwerpSoort } from './voorwerpen.ts';
 
@@ -170,6 +171,7 @@ export function foutenIn(l: EigenLocatie): Fout[] {
   const lijn = Array.from({ length: l.n }, (_, i) => i);
   for (const [wat, cel] of [['rij', (i: number, j: number) => i * l.n + j], ['kolom', (i: number, j: number) => j * l.n + i]] as const)
     for (const i of lijn) if (!lijn.some((j) => isBegaanbaar(kaart, cel(i, j)))) uit.push({ tekst: `In ${wat} ${i + 1} kan niemand staan, want elk vakje is bezet. In elke ${wat} hoort precies één persoon, dus haal daar een voorwerp weg.` });
+  if (l.n < KLEINSTE) uit.push({ tekst: `Dit huis is ${l.n}×${l.n}, en dat is te klein om in te spelen. Teken het opnieuw op minstens ${KLEINSTE}×${KLEINSTE}.` });
   return uit;
 }
 

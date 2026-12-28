@@ -33,10 +33,10 @@ test('een huis natekenen, laten controleren en erin spelen tot het einde', async
   await expect(p.getByText('Teken minstens 3 kamers.')).toBeVisible();
   await expect(p.getByRole('button', { name: 'Controleer dit huis' })).toBeDisabled();
 
-  await kamer(p, 'woonkamer', [0, 2], [8, 6], [12, 14]);
-  await kamer(p, 'keuken', [3, 4], [10, 9]);
-  await kamer(p, 'hal', [15, 16], [20, 21], [26, 27]);
-  await kamer(p, 'slaapkamer', [18, 19], [25, 24]);
+  await kamer(p, 'woonkamer', [0, 2], [9, 7], [14, 16]);
+  await kamer(p, 'keuken', [3, 4], [11, 10]);
+  await kamer(p, 'hal', [17, 18], [23, 24], [30, 31]);
+  await kamer(p, 'slaapkamer', [21, 22], [29, 28]);
   // Een eigen naam, en één veeg te veel ongedaan maken.
   await p.getByRole('button', { name: 'Kamer toevoegen' }).click();
   await p.getByRole('dialog').getByRole('button', { name: 'Iets anders' }).click();
@@ -46,7 +46,7 @@ test('een huis natekenen, laten controleren en erin spelen tot het einde', async
   await p.screenshot({ path: `e2e/beelden/huis-kamer-${info.project.name}.png` });
   await p.getByRole('button', { name: 'Klaar', exact: true }).click();
   await p.evaluate(() => scrollTo(0, 0));
-  await veeg(p, 22, 28);
+  await veeg(p, 25, 32);
   await veeg(p, 0, 2);
   await expect(p.locator('[data-cel="1"]')).toHaveAttribute('aria-label', 'rij 1, kolom 2, hobbyhok');
   await p.getByRole('button', { name: 'Ongedaan maken' }).click();
@@ -56,26 +56,26 @@ test('een huis natekenen, laten controleren en erin spelen tot het einde', async
 
   await p.getByRole('button', { name: 'Spullen' }).click();
   await ding(p, 'bank', 0);
-  await ding(p, 'stoel', 14, 10);
-  await ding(p, 'tafel', 7);
-  await ding(p, 'plant', 12, 31);
+  await ding(p, 'stoel', 16, 11);
+  await ding(p, 'tafel', 8);
+  await ding(p, 'plant', 14, 36);
   await ding(p, 'airfryer', 3);
-  await ding(p, 'bed', 18);
-  await ding(p, 'kapstok', 20);
-  await ding(p, 'wasmand', 28);
-  await ding(p, 'tuinstoel', 35, 11);
+  await ding(p, 'bed', 21);
+  await ding(p, 'kapstok', 23);
+  await ding(p, 'wasmand', 32);
+  await ding(p, 'tuinstoel', 40, 12);
   await expect(p.locator('[data-cel="1"]')).toHaveAttribute('aria-label', /bank$/);
   await p.getByRole('button', { name: 'Gum' }).click();
   expect((await p.locator('.tekenplek').boundingBox())!.y).toBeGreaterThanOrEqual(0);
-  await tik(p, 11);
-  await expect(p.locator('[data-cel="11"]')).toHaveAttribute('aria-label', 'rij 2, kolom 6, tuin');
+  await tik(p, 12);
+  await expect(p.locator('[data-cel="12"]')).toHaveAttribute('aria-label', 'rij 2, kolom 6, tuin');
 
   // Eerst een deur in de muur tussen woonkamer en keuken, dan de rest vanzelf.
   await p.getByRole('button', { name: 'Deuren', exact: true }).click();
-  const b = (await p.locator('[data-cel="8"]').boundingBox())!;
+  const b = (await p.locator('[data-cel="9"]').boundingBox())!;
   await p.mouse.click(b.x + b.width - 5, b.y + b.height / 2);
   await expect(p.getByRole('button', { name: 'Zet alle deuren en ramen opnieuw' })).toBeVisible();
-  await p.mouse.click((await p.locator('[data-cel="7"]').boundingBox())!.x + 8, b.y + b.height / 2);
+  await p.mouse.click((await p.locator('[data-cel="8"]').boundingBox())!.x + 8, b.y + b.height / 2);
   await expect(p.getByText('Een deur past alleen in een muur.')).toBeVisible();
   await p.getByRole('button', { name: 'Zet alle deuren en ramen opnieuw' }).click();
   await p.getByLabel('Naam van het huis').fill('Huis van toen');
@@ -106,10 +106,10 @@ test('een huis natekenen, laten controleren en erin spelen tot het einde', async
   await p.getByRole('button', { name: 'Verwijder dit huis' }).click();
   await expect(p.locator('[data-huis]')).toHaveCount(0);
   await p.goto(zaak);
-  await losOp(p, 6, z!.zaak.dader);
+  await losOp(p, 7, z!.zaak.dader);
   await expect(p.getByText('was het!')).toBeVisible();
   await p.getByRole('button', { name: 'Naar het album', exact: true }).click();
-  await expect(p.locator('.dossier', { hasText: 'Huis van toen, 6×6' })).toBeVisible();
+  await expect(p.locator('.dossier', { hasText: 'Huis van toen, 7×7' })).toBeVisible();
 });
 
 test('afgekeurd met uitleg, en als bestand naar een ander toestel', async ({ page: p, browser }) => {

@@ -86,7 +86,7 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
       return zet(plaats(bord, gekozen, cel));
     }
     if (bord.plaatsen[gekozen] !== undefined) return zeg(`${hoofdletter(namen.persoon(gekozen))} staat al op het bord.`);
-    if (instellingen.autoKruis && autoKruisjes(bord, n).has(cel)) return zeg('In deze rij of kolom staat al iemand.');
+    if (autoKruisjes(bord, n).has(cel)) return zeg('In deze rij of kolom staat al iemand.');
     zet(notitie(bord, gekozen, cel));
   };
   const tikPlaatst = richten ? gereedschap === 'plaatsen' : instellingen.tikPlaatst;
@@ -187,7 +187,7 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
       </header>
 
       <Bord
-        kaart={kaart} bord={bord} gekozen={persoon} autoKruis={instellingen.autoKruis} licht={l} wijs={wijs} richten={richten}
+        kaart={kaart} bord={bord} gekozen={persoon} licht={l} wijs={wijs} richten={richten}
         opRicht={setDoel} opTik={(c) => opVakje(c, tikPlaatst)} opLang={(c) => opVakje(c, !tikPlaatst)}
       />
 

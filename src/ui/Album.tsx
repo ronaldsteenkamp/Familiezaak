@@ -20,7 +20,7 @@ export type Bron = 'eigen' | 'pakket' | 'demo';
 /** `bekend`: iedereen die nog in de familie zit, of null bij de demofamilie. Anderen verdwijnen uit oude zaken. */
 export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bord, naarMeedoen, open, uitleg, naarFamilie, naarMaken, naarHuizen, instellingen, zetInstellingen }: { familie: Familie; bron: Bron; dagbron: Dagbron; versteBron: () => Promise<Dagbron>; bekend: ReadonlySet<string> | null; melding: string; bord: ReactNode; naarMeedoen: () => void; naarFamilie: () => void; naarMaken: () => void; naarHuizen: () => void; open: (id: string) => void; uitleg: () => void; instellingen: Instellingen; zetInstellingen: (i: Instellingen) => void }) {
   const [spellen, setSpellen] = useState<Spel[] | null>(null);
-  const [plek, setPlek] = useState<Plek>({ locatie: 'woonboot', n: 5, toon: 'moord' });
+  const [plek, setPlek] = useState<Plek>({ locatie: 'woonboot', n: 7, toon: 'moord' });
   const { n } = plek;
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState('');

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { leesLocatie } from '../family/bestand.ts';
 import type { Familie } from '../family/model.ts';
 import { GRENS, naarKaart, nieuweLocatie, vanVoorbeeld, type EigenLocatie } from '../scenes/eigen.ts';
+import { KLEINSTE, MATEN } from '../scenes/niveaus.ts';
 import { NIVEAUNAAM } from '../text/uitslag.ts';
 import { Kaartje } from './Bord.tsx';
 import { ICOON, Paneel } from './hulp.tsx';
@@ -9,7 +10,7 @@ import { nieuweSeed } from './maakSpel.ts';
 
 export function Huizen({ familie: f, magWeg, zet, wis, open, terug }: { familie: Familie; magWeg: (id: string) => boolean; zet: (l: EigenLocatie) => void; wis: (id: string) => void; open: (id: string) => void; terug: () => void }) {
   const kiezer = useRef<HTMLInputElement>(null);
-  const [n, setN] = useState(6);
+  const [n, setN] = useState(7);
   const [weg, setWeg] = useState<EigenLocatie | null>(null);
   const [fout, setFout] = useState('');
   const vol = f.locaties.length >= GRENS.locaties;
@@ -42,7 +43,7 @@ export function Huizen({ familie: f, magWeg, zet, wis, open, terug }: { familie:
               <li key={l.id} data-huis={l.id}>
                 <button className="dossier" onClick={() => open(l.id)}>
                   <span className="plaat"><Kaartje kaart={naarKaart(l)} /></span>
-                  <span><strong>{l.naam.trim() || 'Eigen huis'}</strong><small>{l.n}×{l.n} · {l.gekeurd ? 'klaar om in te spelen' : 'nog niet gecontroleerd'}</small></span>
+                  <span><strong>{l.naam.trim() || 'Eigen huis'}</strong><small>{l.n}×{l.n} · {l.n < KLEINSTE ? 'te klein om in te spelen' : l.gekeurd ? 'klaar om in te spelen' : 'nog niet gecontroleerd'}</small></span>
                 </button>
                 {magWeg(l.id) && <button className="weg" aria-label={`Verwijder ${l.naam}`} onClick={() => setWeg(l)}>{ICOON.kruis}</button>}
               </li>
@@ -54,7 +55,7 @@ export function Huizen({ familie: f, magWeg, zet, wis, open, terug }: { familie:
         <h2>Nieuw huis</h2>
         <p>Teken de kamers op een raster en zet er spullen, deuren en ramen in. Meet het niet te precies: elk vakje is een plek waar iemand kan staan.</p>
         <label className="veld"><span>Grootte</span><small>Er doen net zo veel mensen mee als er rijen zijn.</small>
-          <select value={n} onChange={(e) => setN(Number(e.target.value))}>{Object.entries(NIVEAUNAAM).map(([m, t]) => <option key={m} value={m}>{m}×{m}, {t.toLowerCase()}</option>)}</select>
+          <select value={n} onChange={(e) => setN(Number(e.target.value))}>{MATEN.map((m) => <option key={m} value={m}>{m}×{m}, {NIVEAUNAAM[m]!.toLowerCase()}</option>)}</select>
         </label>
         <div className="knoppen">
           <button className="knop" disabled={vol} onClick={() => begin(nieuweLocatie)}>Begin leeg</button>

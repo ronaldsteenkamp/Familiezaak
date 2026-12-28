@@ -112,11 +112,11 @@ test('na middernacht telt niet, een andere zaak ook niet, en pas na het kiezen g
   await p.getByRole('button', { name: 'Naar het album', exact: true }).click();
   server.nu = Date.parse('2026-12-27T23:00:30Z');
   // Een oefenzaak geeft geen punten.
-  await p.getByRole('button', { name: 'Makkelijk' }).click();
+  await p.getByRole('button', { name: /^Moeilijk/ }).click();
   await p.getByRole('button', { name: 'Open de zaak' }).click();
   await expect(p.getByRole('grid')).toBeVisible();
   const oefen = await p.evaluate(() => new Promise<{ id: string; zaak: { dader: string } }[]>((goed) => { const r = indexedDB.open('familiezaak', 1); r.onsuccess = () => { const q = r.result.transaction('spellen').objectStore('spellen').getAll(); q.onsuccess = () => goed(q.result); }; }));
-  await losOp(p, 5, oefen.find((x) => p.url().includes(encodeURIComponent(x.id)))!.zaak.dader);
+  await losOp(p, 7, oefen.find((x) => p.url().includes(encodeURIComponent(x.id)))!.zaak.dader);
   await expect(p.getByText('was het!')).toBeVisible();
   await expect(p.locator('.dagscore')).toHaveCount(0);
   // De zaak van maandag telt, maar gaat pas weg als bekend is wie er speelt.

@@ -15,7 +15,8 @@ const weekdag = (datum: string) => (((dagnummer(datum) + 4) % 7) + 7) % 7;
 export const dagTekst = (datum: string) => `${Number(datum.slice(-2))} ${MAAND[Number(datum.slice(-5, -3)) - 1]}`;
 export const langeDag = (datum: string) => `${WEEKDAG[weekdag(datum)]} ${dagTekst(datum)}`;
 
-/** Maandag en dinsdag makkelijk, tot en met vrijdag normaal, in het weekend moeilijk. */
-export const maatOp = (datum: string) => [7, 5, 5, 6, 6, 6, 7][weekdag(datum)]!;
+/** Vanaf deze dag is de dagelijkse zaak altijd 7 bij 7. Daarvoor was hij doordeweeks kleiner; die scores blijven gelden. */
+const ALTIJD_ZEVEN = '2026-12-29';
+export const maatOp = (datum: string) => (datum >= ALTIJD_ZEVEN ? 7 : [7, 5, 5, 6, 6, 6, 7][weekdag(datum)]!);
 /** De week loopt van maandag tot en met zondag. */
 export const maandagVan = (datum: string) => dagErbij(datum, -((weekdag(datum) + 6) % 7));

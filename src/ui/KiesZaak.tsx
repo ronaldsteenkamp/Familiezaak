@@ -1,11 +1,11 @@
 import { korteKant, type Familie } from '../family/model.ts';
 import { kaartVoor, kanOp, naarKaart, speelbaar } from '../scenes/eigen.ts';
 import { LOCATIES } from '../scenes/kaarten.ts';
+import { MATEN } from '../scenes/niveaus.ts';
 import type { Toon } from '../spel/spel.ts';
 import { NIVEAUNAAM } from '../text/uitslag.ts';
 import { Kaartje } from './Bord.tsx';
 
-const MATEN = Object.entries(NIVEAUNAAM).map(([n, titel]) => [Number(n), titel] as const);
 export const locatienamen = (f: Familie): Record<string, string> => ({
   woonboot: 'Woonboot', huisA: `Huis ${korteKant(f.kanten.A)}`, huisB: `Huis ${korteKant(f.kanten.B)}`, tuin: 'Tuinfeest', apotheek: 'Apotheek',
   ...Object.fromEntries(f.locaties.map((l) => [l.id, l.naam.trim() || 'Eigen huis'])),
@@ -20,7 +20,7 @@ export function KiesZaak({ familie, plek, zet, naarHuizen }: { familie: Familie;
   return (
     <>
       <div className="maten" role="group" aria-label="Niveau">
-        {MATEN.map(([m, titel]) => <button key={m} aria-pressed={m === n} onClick={() => zet({ ...plek, n: m, locatie: kan(locatie, m) ? locatie : 'woonboot' })}><b>{titel}</b><small>{m}×{m}</small></button>)}
+        {MATEN.map((m) => <button key={m} aria-pressed={m === n} onClick={() => zet({ ...plek, n: m, locatie: kan(locatie, m) ? locatie : 'woonboot' })}><b>{NIVEAUNAAM[m]}</b><small>{m}×{m}</small></button>)}
       </div>
       <div className="locaties" role="group" aria-label="Locatie">
         {Object.keys(LOCATIES).map((l) => (
