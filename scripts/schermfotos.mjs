@@ -1,12 +1,12 @@
 // Maakt de schermfoto's voor de README, altijd met de verzonnen demofamilie: node scripts/schermfotos.mjs (na npm run build)
 import { chromium } from '@playwright/test';
-import { mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync } from 'node:fs';
 import { preview } from 'vite';
 
 const URL = 'http://localhost:4199';
 const server = await preview({ preview: { port: 4199, strictPort: true }, logLevel: 'error' });
 const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM_PAD });
-const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.5, serviceWorkers: 'block' });
+const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
 // Zonder pakket en scorebord, zodat er nooit iets echts op de foto staat.
 await p.route('**/pakket.json', (r) => r.fulfill({ status: 404, body: '' }));
 await p.route('**/api/**', (r) => r.fulfill({ status: 503, body: '{}' }));
@@ -25,6 +25,9 @@ await p.goto(URL);
 await knop('Speel de zaak van vandaag').waitFor();
 await foto('album');
 await knop('Speel de zaak van vandaag').click();
+await knop('Begin met zoeken').waitFor();
+await foto('begin');
+await knop('Begin met zoeken').click();
 await p.getByRole('grid').waitFor();
 for (let i = 0; i < 3; i++) await zet();
 await p.locator('.fotos .foto').nth(1).click();
@@ -42,6 +45,8 @@ await foto('onthulling');
 await p.goto(`${URL}/#/huizen`);
 await knop('Verbouw een voorbeeld').click();
 await foto('huis');
+// Deze drie staan ook in het installatievenster van Android.
+for (const naam of ['album', 'begin', 'spelen']) copyFileSync(`schetsen/schermfotos/${naam}.png`, `public/scherm-${naam}.png`);
 await b.close();
 await server.close();
 process.exit();

@@ -64,7 +64,8 @@ test('dagelijkse zaak en feestzaak uitspelen en het resultaat delen', async ({ b
   await past(p);
   await p.screenshot({ path: `e2e/beelden/vandaag-${info.project.name}.png`, fullPage: true });
   await p.getByRole('button', { name: 'Speel de feestzaak' }).click();
-  await expect(p.locator('[data-wie="p-3"]')).toBeVisible({ timeout: 20_000 });
+  await p.getByRole('button', { name: 'Begin met zoeken' }).click({ timeout: 20_000 });
+  await expect(p.locator('[data-wie="p-3"]')).toBeVisible();
   const [z] = await zaken(p);
   await losOp(p, 7, z!.zaak.dader);
   await expect(p.getByText('Van ons allemaal.')).toBeVisible();

@@ -3,9 +3,14 @@ import { maakRng } from '../engine/rng.ts';
 import type { Toon } from '../spel/spel.ts';
 import { WAPENS } from '../scenes/voorwerpen.ts';
 import type { Familielid } from '../family/model.ts';
-import { hoofdletter, type Namen } from './aanwijzingen.ts';
+import { hoofdletter, TELWOORD, type Namen } from './aanwijzingen.ts';
+import { DECOR, FEEST, MILDE_VONDST, SLOT, TIJDEN, VONDST, VOORAF } from './vertelling.ts';
 
-export type Verhaal = { titel: string; inleiding: string; motief: string; bekentenis: string; stempel: string; vraag: string; laatsteWoorden: string };
+export type Verhaal = { titel: string; inleiding: string; motief: string; bekentenis: string; stempel: string; vraag: string; laatsteWoorden: string;
+  /** Het hele verhaal, voor het beginscherm. */
+  alineas: string[];
+  /** Hoe laat het gebeurde en hoe het afliep, voor de onthulling. */
+  tijd: string; afloop: string };
 /** Zelf ingevulde teksten gaan voor de standaardteksten. */
 export type Profielen = (id: string) => Partial<Pick<Familielid, 'motief' | 'bekentenis' | 'laatsteWoorden'>>;
 
@@ -50,13 +55,26 @@ const MILD = [
   { titel: 'Het ontbrekende puzzelstukje', wat: 'het laatste puzzelstukje in een broekzak stak', gemist: 'puzzelde er drie weken aan', motief: 'Wie het laatste stukje heeft, mag hem afmaken.' },
 ];
 
-export function verhaal(zaak: Pick<Zaak, 'seed' | 'wapen' | 'slachtoffer' | 'dader'>, toon: Toon, namen: Namen, profiel: Profielen = () => ({})): Verhaal {
+function vertel(zaak: Pick<Zaak, 'seed' | 'slachtoffer' | 'n' | 'locatie'>, namen: Namen, feest: boolean, vondst: readonly [string, string] | undefined, vooraf: boolean) {
+  // Een eigen reeks, zodat motief en bekentenis van oude zaken niet veranderen.
+  const rng = maakRng(`vertelling|${zaak.seed}`);
+  const huis = zaak.locatie === 'huisA' ? 'A' : zaak.locatie === 'huisB' ? 'B' : null;
+  const tijd = rng.kies(TIJDEN);
+  const [n, rest] = [TELWOORD[zaak.n]!, TELWOORD[zaak.n - 1]!];
+  const vul = (t: string) => t.replace(/\{(\w+)\}/g, (_, k: string) => ({ S: namen.persoon(zaak.slachtoffer), n, N: hoofdletter(n), rest, Rest: hoofdletter(rest), tijd, bij: huis ? namen.kant(huis) : '' })[k]!);
+  const decor = feest ? FEEST : rng.kies(DECOR[huis ? 'huis' : zaak.locatie] ?? DECOR.eigen!);
+  const alineas = [decor, vooraf ? rng.kies(VOORAF) : '', vondst?.[0] ?? '', rng.kies(SLOT)].filter(Boolean).map((t) => hoofdletter(vul(t)));
+  return { alineas, tijd, afloop: hoofdletter(vul(vondst?.[1] ?? '')) };
+}
+
+export function verhaal(zaak: Pick<Zaak, 'seed' | 'wapen' | 'slachtoffer' | 'dader' | 'n' | 'locatie'>, toon: Toon, namen: Namen, profiel: Profielen = () => ({}), feest = false): Verhaal {
   const rng = maakRng(`verhaal|${zaak.seed}`);
   const slachtoffer = hoofdletter(namen.persoon(zaak.slachtoffer));
   const { motief, bekentenis } = profiel(zaak.dader);
   if (toon === 'mild') {
     const m = rng.kies(MILD);
     return {
+      ...vertel(zaak, namen, feest, MILDE_VONDST[m.titel], false),
       titel: m.titel,
       inleiding: `${slachtoffer} ${m.gemist}. Eén ander was op dat moment in dezelfde kamer.`,
       motief: m.motief,
@@ -68,6 +86,7 @@ export function verhaal(zaak: Pick<Zaak, 'seed' | 'wapen' | 'slachtoffer' | 'dad
   }
   const wapen = WAPENS.find((w) => w.id === zaak.wapen)?.naam ?? zaak.wapen;
   return {
+    ...vertel(zaak, namen, feest, VONDST[zaak.wapen], true),
     titel: TITELS[zaak.wapen] ?? 'Een onbekend voorwerp',
     inleiding: `${slachtoffer} is gevonden naast ${wapen}. Eén ander was op dat moment in dezelfde kamer.`,
     motief: motief || rng.kies(MOTIEVEN),

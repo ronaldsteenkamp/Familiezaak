@@ -1,7 +1,7 @@
-import { tijdTekst, type Spel } from '../spel/spel.ts';
-import { hoofdletter } from '../text/aanwijzingen.ts';
+import { kaartVan, tijdTekst, type Spel } from '../spel/spel.ts';
+import { hoofdletter, inKamer } from '../text/aanwijzingen.ts';
 import type { Verhaal } from '../text/verhaal.ts';
-import { DeelUitslag, useCast } from './hulp.tsx';
+import { DeelUitslag, useCast, Vet } from './hulp.tsx';
 import { DagScore } from './Scorebord.tsx';
 import { Avatar } from './tekening/Avatar.tsx';
 
@@ -12,6 +12,10 @@ export function Onthulling({ spel, verhaal: v, terug, bekijk, naarScorebord }: {
   const over = [p.bijnaam && `“${p.bijnaam}”`, p.beroep].filter(Boolean).join(', ');
   const wie = p.aanspreekvorm === 'naam' ? namen.persoon(dader) : p.aanspreekvorm;
   const u = lid(dader).uiterlijk;
+  // De uitleg heeft een eigen kaart en geen verhaal.
+  const [r, k] = spel.zaak.oplossing[slachtoffer]!;
+  const kaart = spel.id === 'uitleg' ? null : kaartVan(spel);
+  const plek = kaart && inKamer(kaart.kamers[kaart.kamerVan[r * kaart.n + k]!]!);
   return (
     <main className="scherm onthulling">
       <p className="kopje">{v.titel}</p>
@@ -25,6 +29,7 @@ export function Onthulling({ spel, verhaal: v, terug, bekijk, naarScorebord }: {
         <p>{hoofdletter(wie)} zegt:</p>
         <blockquote>{v.bekentenis}</blockquote>
         <p><b>Motief:</b> {v.motief}</p>
+        {plek && <p><b>Zo ging het:</b> <Vet t={`rond ${v.tijd} was ${namen.persoon(slachtoffer)} ${plek}, met alleen ${namen.persoon(dader)} erbij. ${v.afloop}`} /></p>}
         {v.laatsteWoorden && <p><b>Laatste woorden van {namen.persoon(slachtoffer)}:</b> {v.laatsteWoorden}</p>}
         {spel.eigen?.slot && <p className={spel.dag ? 'boodschap' : undefined}>{spel.eigen.slot}</p>}
         <p className="uitslag">

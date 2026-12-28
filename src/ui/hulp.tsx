@@ -18,8 +18,9 @@ export function maakCast({ kanten, personen }: Bezetting): Cast {
 }
 /** De teksten bij een zaak. Wat iemand zelf bij een eigen zaak invulde, gaat voor. */
 export function spelVerhaal(s: Spel, namen: Namen, profiel?: Profielen): Verhaal {
-  const v = verhaal(s.zaak, s.toon, namen, profiel);
-  return { ...v, titel: s.eigen?.titel || v.titel, inleiding: s.eigen?.inleiding || v.inleiding };
+  const v = verhaal(s.zaak, s.toon, namen, profiel, s.dag?.soort === 'feest');
+  const eigen = s.eigen?.inleiding;
+  return { ...v, alineas: eigen ? [eigen, v.alineas.at(-1)!] : v.alineas, titel: s.eigen?.titel || v.titel, inleiding: s.eigen?.inleiding || v.inleiding };
 }
 const CastContext = createContext<Cast>(maakCast(actueel(undefined, DEMOFAMILIE)));
 export const CastGever = CastContext.Provider;

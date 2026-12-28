@@ -8,7 +8,7 @@ export type Namen = {
   kant: (kant: Kant) => string;
 };
 
-const TELWOORD = ['nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien'];
+export const TELWOORD = ['nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien'];
 const RANGTELWOORD = ['eerste', 'tweede', 'derde', 'vierde', 'vijfde', 'zesde', 'zevende', 'achtste', 'negende', 'tiende'];
 const OPENING: Record<OpeningSoort, [string, string]> = { raam: ['het', 'raam'], deur: ['de', 'deur'], hekje: ['het', 'hekje'] };
 const KENMERK: Record<string, string> = { bril: 'een bril', baard: 'een baard', hoed: 'een hoed, pet of helm' };

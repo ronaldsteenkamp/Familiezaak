@@ -8,7 +8,7 @@ import { alle, ruimOp, verwijder, type Instellingen } from '../opslag/opslag.ts'
 import { kaartVan, tijdTekst, type Spel } from '../spel/spel.ts';
 import { Kaartje } from './Bord.tsx';
 import { ICOON, maakCast, Paneel, spelVerhaal, useDatum } from './hulp.tsx';
-import { Installeer } from './Installeer.tsx';
+import { Installeer, InstalleerStrook } from './Installeer.tsx';
 import { InstellingenLijst } from './Instellingen.tsx';
 import { KiesZaak, locatienamen, type Plek } from './KiesZaak.tsx';
 import { maakSpel, nieuweSeed } from './maakSpel.ts';
@@ -68,6 +68,7 @@ export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bor
       {!instellingen.uitlegGezien && (
         <section className="welkom"><p><b>Nog nooit gespeeld?</b> Begin met een klein bord.</p><button className="knop" onClick={uitleg}>Start de uitleg</button></section>
       )}
+      <InstalleerStrook />
       {melding && <p role="status" className="waarschuwing">{melding} <button className="link" onClick={naarMeedoen}>Vul de nieuwe code in</button></p>}
       {spellen && <Vandaag familie={familie} bron={dagbron} versteBron={versteBron} datum={datum} spellen={spellen} open={open} naarFamilie={naarFamilie} />}
       {bord}

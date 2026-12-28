@@ -27,6 +27,7 @@ import { datumVan } from './spel/datum.ts';
 import { noteer, stuur, useBord, ververs, wisBord } from './opslag/scorebord.ts';
 import type { Dagbron } from './ui/Vandaag.tsx';
 import { werkBijAlsHetKan } from './bijwerken.ts';
+import { blijfWakker } from './wakker.ts';
 import './ui/stijl.css';
 
 const ga = (hash: string) => { location.hash = hash; };
@@ -149,4 +150,5 @@ function App() {
     /></CastGever>
   );
 }
+blijfWakker();
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);

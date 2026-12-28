@@ -114,6 +114,7 @@ test('na middernacht telt niet, een andere zaak ook niet, en pas na het kiezen g
   // Een oefenzaak geeft geen punten.
   await p.getByRole('button', { name: /^Moeilijk/ }).click();
   await p.getByRole('button', { name: 'Open de zaak' }).click();
+  await p.getByRole('button', { name: 'Begin met zoeken' }).click({ timeout: 20_000 });
   await expect(p.getByRole('grid')).toBeVisible();
   const oefen = await p.evaluate(() => new Promise<{ id: string; zaak: { dader: string } }[]>((goed) => { const r = indexedDB.open('familiezaak', 1); r.onsuccess = () => { const q = r.result.transaction('spellen').objectStore('spellen').getAll(); q.onsuccess = () => goed(q.result); }; }));
   await losOp(p, 7, oefen.find((x) => p.url().includes(encodeURIComponent(x.id)))!.zaak.dader);

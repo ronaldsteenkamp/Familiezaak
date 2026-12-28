@@ -9,6 +9,7 @@ import {
 import { benoem, hoofdletter, kenmerkTekst, SLACHTOFFERZIN, zin } from '../text/aanwijzingen.ts';
 import { hintWaar, hintWaarom, hintZet } from '../text/hints.ts';
 import { soortOp } from '../engine/rules.ts';
+import { Begin } from './Begin.tsx';
 import { Bord, licht } from './Bord.tsx';
 import { ICOON, Paneel, spelVerhaal, useCast, Vet } from './hulp.tsx';
 import { InstellingenLijst } from './Instellingen.tsx';
@@ -32,6 +33,10 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
   const [doel, setDoel] = useState<number | null>(null);
   const [bewaren, setBewaren] = useState(true);
   const [onthul, setOnthul] = useState(begin.klaar);
+  // Het verhaal komt eerst, en staat daarna in het menu.
+  const [leest, setLeest] = useState(!uitleg && !begin.klaar && !begin.seconden && !begin.vorige.length);
+  const staatStil = useRef(leest);
+  staatStil.current = leest;
 
   const { zaak, bord } = spel;
   const n = kaart.n;
@@ -47,10 +52,10 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
   const nu = useRef(spel);
   nu.current = spel;
   const sla = useCallback(() => void bewaar(nu.current).then(setBewaren), []);
-  useEffect(sla, [sla, spel.bord, spel.afgevinkt, spel.hints, spel.fouten, spel.klaar]);
+  useEffect(sla, [sla, spel.bord, spel.afgevinkt, spel.hints, spel.fouten, spel.klaar, leest]);
   useEffect(() => {
     const tik = setInterval(() => {
-      if (document.visibilityState !== 'visible' || nu.current.klaar) return;
+      if (document.visibilityState !== 'visible' || nu.current.klaar || staatStil.current) return;
       setSpel((s) => ({ ...s, seconden: s.seconden + 1 }));
       if (nu.current.seconden % 5 === 4) sla();
     }, 1000);
@@ -126,6 +131,8 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
     setSpel((s) => ({ ...s, klaar: true }));
     setOnthul(true);
   };
+  // Eén seconde telt als begonnen: daarna opent de zaak meteen op het bord.
+  const opHetBord = () => { setSpel((s) => ({ ...s, seconden: Math.max(1, s.seconden) })); setLeest(false); };
   const vink = (i: number) => setSpel((s) => ({ ...s, afgevinkt: s.afgevinkt.includes(i) ? s.afgevinkt.filter((x) => x !== i) : [...s.afgevinkt, i] }));
 
   const vanPersoon = (id: string) => zaak.aanwijzingen.flatMap((a, i) => (a.wie === id ? [i] : []));
@@ -156,11 +163,14 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
       </span>
     );
   };
+  const vanVel = spel.klaar ? 'dicht' : allesStaat ? 'compleet' : gekozen ?? 'zaak';
+  const vel = (id: string, inhoud: ReactNode, klasse = '') => <div key={id} className={`vel ${klasse} ${id === vanVel ? 'aan' : ''}`}>{inhoud}</div>;
   const persoon = gekozen && gekozen !== 'algemeen' ? gekozen : null;
   const tegels = personen.length + (algemeen.length ? 1 : 0);
   const kolommen = tegels === 4 ? 4 : tegels <= 6 ? 3 : tegels <= 8 ? 4 : tegels <= 10 ? 5 : 6;
 
   if (onthul) return <Onthulling spel={spel} verhaal={v} terug={terug} naarScorebord={naarScorebord} bekijk={() => setOnthul(false)} />;
+  if (leest) return <Begin spel={spel} verhaal={v} terug={terug} start={opHetBord} alBezig={spel.seconden > 0} />;
 
   const knop = ({ naam, icoon, aan, doe: actie, uit }: { naam: string; icoon: ReactNode; aan?: boolean; doe: () => void; uit?: boolean }) => (
     <button key={naam} onClick={actie} aria-pressed={aan} disabled={uit}>{icoon}<span>{naam}</span></button>
@@ -191,23 +201,29 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
         opRicht={setDoel} opTik={(c) => opVakje(c, tikPlaatst)} opLang={(c) => opVakje(c, !tikPlaatst)}
       />
 
+      <nav className="gereedschap" aria-label="Gereedschap">
+        {richten && knop({ naam: gereedschap === 'plaatsen' ? 'Plaatsen' : 'Potlood', icoon: gereedschap === 'plaatsen' ? ICOON.persoon : ICOON.potlood, aan: gereedschap === 'potlood' || gereedschap === 'plaatsen', doe: () => setGereedschap((g) => (g === 'potlood' ? 'plaatsen' : 'potlood')) })}
+        {knop({ naam: 'Kruisje', icoon: ICOON.kruis, aan: gereedschap === 'kruis', doe: () => wissel('kruis') })}
+        {knop({ naam: 'Gum', icoon: ICOON.gum, aan: gereedschap === 'gum', doe: () => wissel('gum') })}
+        {knop({ naam: 'Terug', icoon: ICOON.ongedaan, uit: !spel.vorige.length || spel.klaar, doe: () => setSpel(ongedaan) })}
+        {knop({ naam: 'Hint', icoon: ICOON.hint, uit: spel.klaar, doe: vraagHint })}
+        {knop({ naam: 'Controleer', icoon: ICOON.vink, uit: spel.klaar, doe: controleer })}
+      </nav>
+
       <section className="blad">
         {uitleg && !spel.klaar && <Uitlegger spel={spel} gekozen={persoon} puzzel={puzzel} tikPlaatst={instellingen.tikPlaatst} />}
-        {spel.klaar ? (
-          <div className="strook klaarstrook"><p>Deze zaak is gesloten.</p><button className="knop" onClick={() => setOnthul(true)}>Bekijk de onthulling</button></div>
-        ) : allesStaat ? (
-          <div className="strook klaarstrook"><p>Iedereen staat op het bord.</p><button className="knop" onClick={() => setOpen('beschuldig')}>Beschuldig de dader</button></div>
-        ) : (
-          <div className="strook">
-            {persoon && <div className="wie"><strong>{hoofdletter(namen.persoon(persoon))}</strong>{over(persoon)}</div>}
-            {gekozen === 'algemeen' && <div className="wie"><strong>Voor iedereen</strong></div>}
-            {!gekozen && !uitleg && <><div className="wie"><strong>De zaak</strong></div><p>{v.inleiding}</p></>}
-            {!gekozen && uitleg && <p>Kies iemand uit het album.</p>}
-            {persoon === zaak.slachtoffer && <p><Vet t={SLACHTOFFERZIN} /></p>}
-            {nrs.map(zinKnop)}
-            <button className="alle" onClick={() => setOpen('alle')}>Alle</button>
-          </div>
-        )}
+        <div className="strook">
+          {vel('dicht', <><p>Deze zaak is gesloten.</p><button className="knop" onClick={() => setOnthul(true)}>Bekijk de onthulling</button></>, 'klaarstrook')}
+          {vel('compleet', <><p>Iedereen staat op het bord.</p><button className="knop" onClick={() => setOpen('beschuldig')}>Beschuldig de dader</button></>, 'klaarstrook')}
+          {vel('zaak', uitleg ? <p>Kies iemand uit het album.</p> : <><div className="wie"><strong>De zaak</strong></div><p>{v.inleiding}</p></>)}
+          {personen.map((p) => vel(p.id, <>
+            <div className="wie"><strong>{hoofdletter(namen.persoon(p.id))}</strong>{over(p.id)}</div>
+            {p.id === zaak.slachtoffer && <p><Vet t={SLACHTOFFERZIN} /></p>}
+            {vanPersoon(p.id).map(zinKnop)}
+          </>))}
+          {algemeen.length > 0 && vel('algemeen', <><div className="wie"><strong>Voor iedereen</strong></div>{algemeen.map(zinKnop)}</>)}
+          {!spel.klaar && !allesStaat && <button className="alle" onClick={() => setOpen('alle')}>Alle</button>}
+        </div>
         <div className="fotos" style={{ gridTemplateColumns: `repeat(${kolommen}, 1fr)` }}>
           {personen.map((p) => (
             <button key={p.id} className="foto" data-wie={p.id} aria-pressed={p.id === gekozen} onClick={() => kies(p.id === gekozen ? null : p.id)}>
@@ -226,15 +242,6 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
           )}
         </div>
       </section>
-
-      <nav className="gereedschap" aria-label="Gereedschap">
-        {richten && knop({ naam: gereedschap === 'plaatsen' ? 'Plaatsen' : 'Potlood', icoon: gereedschap === 'plaatsen' ? ICOON.persoon : ICOON.potlood, aan: gereedschap === 'potlood' || gereedschap === 'plaatsen', doe: () => setGereedschap((g) => (g === 'potlood' ? 'plaatsen' : 'potlood')) })}
-        {knop({ naam: 'Kruisje', icoon: ICOON.kruis, aan: gereedschap === 'kruis', doe: () => wissel('kruis') })}
-        {knop({ naam: 'Gum', icoon: ICOON.gum, aan: gereedschap === 'gum', doe: () => wissel('gum') })}
-        {knop({ naam: 'Terug', icoon: ICOON.ongedaan, uit: !spel.vorige.length || spel.klaar, doe: () => setSpel(ongedaan) })}
-        {knop({ naam: 'Hint', icoon: ICOON.hint, uit: spel.klaar, doe: vraagHint })}
-        {knop({ naam: 'Controleer', icoon: ICOON.vink, uit: spel.klaar, doe: controleer })}
-      </nav>
 
       <div className="melding" role="status">{melding ? <span key={melding.nr}>{melding.tekst}</span> : !bewaren && <span>Bewaren lukt niet op dit toestel. Sluit de app niet af.</span>}</div>
 
@@ -277,8 +284,7 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
       )}
       {open === 'menu' && (
         <Paneel titel="Menu" sluit={() => setOpen(null)}>
-          <p>{v.inleiding}</p>
-          {v.laatsteWoorden && <p>Laatste woorden: “{v.laatsteWoorden}”</p>}
+          {!uitleg && <button className="knop rustig" onClick={() => { setOpen(null); setLeest(true); }}>Lees het verhaal</button>}
           <InstellingenLijst i={instellingen} zet={zetInstellingen} />
           {!spel.klaar && <button className="knop rustig" onClick={() => setOpen('opnieuw')}>Begin deze zaak opnieuw</button>}
           <details><summary>De spelregels</summary><Regels /></details>

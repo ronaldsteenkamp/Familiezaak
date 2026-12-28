@@ -16,7 +16,9 @@ export default defineConfig({
       manifest: {
         name: 'De Familiezaak',
         short_name: 'Familiezaak',
-        description: 'Logicapuzzels met je eigen familie.',
+        description: 'Moordmysteries met je eigen familie als verdachten.',
+        id: '/',
+        categories: ['games', 'entertainment'],
         lang: 'nl',
         start_url: './',
         scope: './',
@@ -24,6 +26,8 @@ export default defineConfig({
         orientation: 'portrait',
         background_color: '#3b3330',
         theme_color: '#3b3330',
+        // Te zien in het installatievenster van Android. Altijd met de demofamilie.
+        screenshots: ['album', 'begin', 'spelen'].map((naam) => ({ src: `scherm-${naam}.png`, sizes: '780x1688', type: 'image/png', form_factor: 'narrow' as const })),
         icons: [
           { src: 'icoon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icoon-512.png', sizes: '512x512', type: 'image/png' },
@@ -31,7 +35,7 @@ export default defineConfig({
         ],
       },
       // pakket.json staat hier bewust niet bij: dat haalt de app zelf op, zodat het nooit verouderd is.
-      workbox: { navigateFallbackDenylist: [/^\/api\//], globPatterns: ['**/*.{js,css,html,png,webmanifest,woff2}'], cleanupOutdatedCaches: true, maximumFileSizeToCacheInBytes: 5_000_000 },
+      workbox: { navigateFallbackDenylist: [/^\/api\//], globPatterns: ['**/*.{js,css,html,png,webmanifest,woff2}'], globIgnores: ['scherm-*.png'], cleanupOutdatedCaches: true, maximumFileSizeToCacheInBytes: 5_000_000 },
     }),
   ],
   preview: { headers: koppen },

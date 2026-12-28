@@ -38,7 +38,8 @@ export const zaken = (p: Page) => p.evaluate(() => new Promise<{ id: string; zaa
 export const speelVandaag = async (p: Page) => {
   await p.goto('/#/');
   await p.getByRole('button', { name: 'Speel de zaak van vandaag' }).click();
-  await expect(p.getByRole('grid')).toBeVisible({ timeout: 20_000 });
+  await p.getByRole('button', { name: 'Begin met zoeken' }).click({ timeout: 20_000 });
+  await expect(p.getByRole('grid')).toBeVisible();
   return (await zaken(p)).find((z) => z.id === decodeURIComponent(p.url().split('#/zaak/')[1]!))!;
 };
 export const losOp = async (p: Page, n: number, dader: string) => {

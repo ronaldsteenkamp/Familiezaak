@@ -38,7 +38,10 @@ const nieuweZaak = async (p: Page, niveau: string | RegExp, locatie: string) => 
   await p.getByRole('button', { name: niveau }).click();
   await p.getByRole('button', { name: locatie }).click();
   await p.getByRole('button', { name: 'Open de zaak' }).click();
-  await expect(p.getByRole('grid')).toBeVisible({ timeout: 15_000 });
+  await expect(p.getByRole('heading', { name: 'De verdachten' })).toBeVisible({ timeout: 15_000 });
+  await expect(p.getByRole('grid')).toHaveCount(0);
+  await p.getByRole('button', { name: 'Begin met zoeken' }).click({ timeout: 20_000 });
+  await expect(p.getByRole('grid')).toBeVisible();
   const [s] = await spellen(p);
   const plek = Object.fromEntries(Object.entries(s!.zaak.oplossing).map(([id, [r, k]]) => [id, r * s!.zaak.n + k]));
   return { ...s!.zaak, plek, ids: Object.keys(plek) };
@@ -212,6 +215,67 @@ test('toetsenbord, gum, kruisje, vakje met meubel en grote tekst', async ({ page
   expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await p.getByRole('button', { name: 'Controleer' }).scrollIntoViewIfNeeded();
   await expect(p.getByRole('button', { name: 'Controleer' })).toBeInViewport();
+});
+
+test('de foto\'s houden hun grootte, wat er ook in de strook staat, en de knoppen zitten vast aan het bord', async ({ page: p }) => {
+  for (const niveau of [/^Moeilijk/, 'Hele familie']) {
+    const z = await nieuweZaak(p, niveau, 'Woonboot');
+    const maten = () => p.evaluate(() => JSON.stringify([...document.querySelectorAll('.fotos .plaat, .strook, .gereedschap')].map((e) => { const v = e.getBoundingClientRect(); return [v.x, v.y, v.width, v.height].map(Math.round); })));
+    const begin = await maten();
+    for (const id of z.ids) { await wie(p, id).click(); expect(await maten()).toBe(begin); }
+    const onder = await p.evaluate(() => document.querySelector('.gereedschap')!.getBoundingClientRect().top - document.querySelector('.bordvak')!.getBoundingClientRect().bottom);
+    expect(Math.abs(onder)).toBeLessThan(2);
+    expect((await p.locator('.fotos .plaat').first().boundingBox())!.width).toBeGreaterThan(44);
+    await p.goto('/');
+    await p.getByRole('button', { name: 'Zaak verwijderen' }).click();
+    await p.getByRole('button', { name: 'Verwijder deze zaak' }).click();
+    await expect(p.locator('.dossier')).toHaveCount(0);
+  }
+});
+
+test('eerst het verhaal, met de klok stil, en later terug te lezen', async ({ page: p }, info) => {
+  await p.goto('/');
+  await p.getByRole('button', { name: 'Open de zaak' }).click();
+  await expect(p.getByRole('heading', { name: 'De verdachten' })).toBeVisible({ timeout: 15_000 });
+  expect((await p.locator('.verhaal').innerText()).length).toBeGreaterThan(500);
+  expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect(p.getByRole('button', { name: 'Begin met zoeken' })).toBeInViewport();
+  await p.screenshot({ path: `e2e/beelden/begin-${info.project.name}.png` });
+  await p.waitForTimeout(1500);
+  expect((await spellen(p))[0]).toMatchObject({ seconden: 0 });
+  await p.getByRole('button', { name: 'Begin met zoeken' }).click();
+  await p.getByRole('button', { name: 'Menu' }).click();
+  await p.getByRole('button', { name: 'Lees het verhaal' }).click();
+  await p.getByRole('button', { name: 'Terug naar het bord' }).click();
+  await expect(p.getByRole('grid')).toBeVisible();
+  await p.reload();
+  await expect(p.getByRole('grid')).toBeVisible();
+});
+
+test('als app: installeren, scherm aan en geen tekst selecteren', async ({ page: p }) => {
+  await p.addInitScript(() => {
+    const w = window as unknown as { sloten: number; gevraagd: number };
+    w.sloten = 0; w.gevraagd = 0;
+    Object.defineProperty(navigator, 'wakeLock', { value: { request: async () => { w.sloten++; return { released: true }; } } });
+  });
+  await p.goto('/');
+  await expect(p.getByRole('button', { name: 'Start de uitleg' })).toBeVisible();
+  const sloten = () => p.evaluate(() => (window as unknown as { sloten: number }).sloten);
+  expect(await sloten()).toBeGreaterThan(0);
+  const eerst = await sloten();
+  // De telefoon liet het slot los: de volgende tik vraagt het opnieuw.
+  await p.getByRole('heading', { name: 'De Familiezaak' }).click();
+  expect(await sloten()).toBeGreaterThan(eerst);
+  expect(await p.evaluate(() => getComputedStyle(document.querySelector('h1')!).userSelect)).toBe('none');
+  // Nergens een vlak dat oplicht bij een tik.
+  expect(await p.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).getPropertyValue('-webkit-tap-highlight-color') !== 'rgba(0, 0, 0, 0)').length)).toBe(0);
+  await expect(p.getByRole('button', { name: 'Installeer de app' })).toHaveCount(0);
+  await p.evaluate(() => dispatchEvent(Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: async () => { (window as unknown as { gevraagd: number }).gevraagd++; } })));
+  await p.getByRole('button', { name: 'Installeer de app' }).click();
+  expect(await p.evaluate(() => (window as unknown as { gevraagd: number }).gevraagd)).toBe(1);
+  await expect(p.getByRole('button', { name: 'Installeer de app' })).toHaveCount(0);
+  await p.goto('/#/mee');
+  expect(await p.locator('input, textarea').first().evaluate((e) => getComputedStyle(e).userSelect)).toBe('text');
 });
 
 for (const niveau of ['Moeilijk', 'Extra moeilijk', 'Hele familie'])

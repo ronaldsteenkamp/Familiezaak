@@ -46,10 +46,11 @@ test('eigen familie invoeren, spelen, wijzigen en verwijderen', async ({ page: p
   await expect(p.getByRole('button', { name: 'Open de zaak' })).toBeDisabled();
   await p.getByRole('button', { name: /^Moeilijk/ }).click();
   await p.getByRole('button', { name: 'Open de zaak' }).click();
+  await p.getByRole('button', { name: 'Begin met zoeken' }).click();
   await expect(p.locator('[data-wie]')).toHaveCount(7);
   for (const naam of NAMEN) await expect(p.locator('[data-wie]', { hasText: naam })).toBeVisible();
   await p.locator('[data-wie]', { hasText: 'Testje' }).click();
-  await expect(p.locator('.over')).toHaveText('Links · een bril');
+  await expect(p.locator('.vel.aan .over')).toHaveText('Links · een bril');
   const zaak = p.url();
 
   // Bril af, andere naam en iemand weg: de lopende zaak blijft kloppen.
@@ -66,7 +67,7 @@ test('eigen familie invoeren, spelen, wijzigen en verwijderen', async ({ page: p
   await p.goto(zaak);
   await expect(p.locator('[data-wie]')).toHaveCount(7);
   await p.locator('[data-wie]', { hasText: 'Testje' }).click();
-  await expect(p.locator('.over')).toHaveText('Links · een bril');
+  await expect(p.locator('.vel.aan .over')).toHaveText('Links · een bril');
   for (let i = 0; i < 7; i++)
     for (const naam of ['Hint', 'Leg uit waarom', 'Toon de zet', 'Zet neer']) await p.getByRole('button', { name: naam, exact: true }).click();
   await p.getByRole('button', { name: 'Beschuldig de dader' }).click();
@@ -143,6 +144,7 @@ test('huisdier, eigen voorwerp en zelf samengestelde zaak', async ({ page: p }, 
   await past(p);
   await p.screenshot({ path: `e2e/beelden/maken-${info.project.name}.png`, fullPage: true });
   await p.getByRole('button', { name: 'Maak de zaak' }).click();
+  await p.getByRole('button', { name: 'Begin met zoeken' }).click();
   await expect(p.locator('[data-wie]')).toHaveCount(7);
   await expect(p.getByRole('heading', { name: 'Een heel lange proeftitel erbij' })).toBeVisible();
   await expect(p.getByRole('gridcell', { name: /Pluis de kat/ })).toHaveCount(1);
@@ -186,6 +188,7 @@ test('een vriend toevoegen en als dader kiezen', async ({ page: p }, info) => {
   await p.getByRole('button', { name: /^Moeilijk/ }).click();
   await p.getByLabel('Dader').selectOption({ label: 'Kameraad' });
   await p.getByRole('button', { name: 'Maak de zaak' }).click();
+  await p.getByRole('button', { name: 'Begin met zoeken' }).click();
   await expect(p.locator('[data-wie]')).toHaveCount(7);
   await expect(p.locator('[data-wie]', { hasText: 'Kameraad' })).toBeVisible();
 });

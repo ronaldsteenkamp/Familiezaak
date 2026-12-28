@@ -94,7 +94,8 @@ test('een huis natekenen, laten controleren en erin spelen tot het einde', async
   await p.locator('[data-huis]').click();
   await p.locator('.locaties').screenshot({ path: `e2e/beelden/huis-album-${info.project.name}.png` });
   await p.getByRole('button', { name: 'Open de zaak' }).click();
-  await expect(p.getByRole('grid')).toBeVisible({ timeout: 20_000 });
+  await p.getByRole('button', { name: 'Begin met zoeken' }).click({ timeout: 20_000 });
+  await expect(p.getByRole('grid')).toBeVisible();
   await past(p);
   await p.screenshot({ path: `e2e/beelden/huis-spel-${info.project.name}.png` });
   const [z] = await zaken(p);

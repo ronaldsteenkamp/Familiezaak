@@ -1,22 +1,45 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 
 type Vraag = Event & { prompt: () => Promise<unknown> };
 let vraag: Vraag | null = null;
-addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); vraag = e as Vraag; });
+const luisteraars = new Set<() => void>();
+const zetVraag = (v: Vraag | null) => { vraag = v; luisteraars.forEach((f) => f()); };
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); zetVraag(e as Vraag); });
+addEventListener('appinstalled', () => zetVraag(null));
+/** De browser meldt soms pas na een paar tellen dat de app te installeren is. */
+const useVraag = () => useSyncExternalStore((f) => { luisteraars.add(f); return () => luisteraars.delete(f); }, () => vraag);
 
 export const staatOpBeginscherm = () => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
 export const isIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
+const Knop = ({ v }: { v: Vraag }) => <button className="knop" onClick={() => { void v.prompt(); zetVraag(null); }}>Installeer de app</button>;
+const IPHONE = 'Open deze pagina in Safari, tik op Deel en kies “Zet op beginscherm”.';
+
 export function Installeer() {
-  const [gevraagd, setGevraagd] = useState(false);
+  const v = useVraag();
   if (staatOpBeginscherm()) return null;
   return (
     <div className="installeer">
       <h2>Op je beginscherm</h2>
-      {isIphone() ? <p>Open deze pagina in Safari, tik op Deel en kies “Zet op beginscherm”.</p>
-        : vraag && !gevraagd ? <button className="knop rustig" onClick={() => { void vraag!.prompt(); vraag = null; setGevraagd(true); }}>Zet op je beginscherm</button>
-        : <p>Kies in het menu van je browser “App installeren” of “Toevoegen aan startscherm”.</p>}
+      {isIphone() ? <p>{IPHONE}</p> : v ? <Knop v={v} /> : <p>Kies in het menu van je browser “App installeren” of “Toevoegen aan startscherm”.</p>}
       <p className="klein">Daarna speel je ook zonder internet.</p>
     </div>
+  );
+}
+
+const WEG = 'familiezaak.installeer';
+/** Bovenaan het album, tot de app geïnstalleerd is of je hem wegtikt. */
+export function InstalleerStrook() {
+  const v = useVraag();
+  const [weg, setWeg] = useState(() => { try { return localStorage.getItem(WEG) === 'nee'; } catch { return false; } });
+  if (weg || staatOpBeginscherm() || (!v && !isIphone())) return null;
+  return (
+    <section className="welkom installeerstrook">
+      <p><b>Zet De Familiezaak op je telefoon.</b> {isIphone() ? IPHONE : 'Dan opent hij als een gewone app.'}</p>
+      <div className="knoppen">
+        {!isIphone() && v && <Knop v={v} />}
+        <button className="link" onClick={() => { try { localStorage.setItem(WEG, 'nee'); } catch { /* dan komt hij terug */ } setWeg(true); }}>Niet nu</button>
+      </div>
+    </section>
   );
 }

@@ -7,10 +7,11 @@ Moordmysteries om zelf op te lossen, met je eigen familie als verdachten. Zoek u
 Zonder familiecode speel je met een verzonnen familie. Wie een uitnodiging heeft, ziet de eigen familie.
 
 <p>
-  <img src="schetsen/schermfotos/album.png" width="24%" alt="Het album met de zaak van vandaag en de plaatsen om uit te kiezen">
-  <img src="schetsen/schermfotos/spelen.png" width="24%" alt="Een zaak op de woonboot, met het bord, een aanwijzing en de verdachten">
-  <img src="schetsen/schermfotos/onthulling.png" width="24%" alt="De onthulling: de dader op een foto met het stempel Zaak gesloten">
-  <img src="schetsen/schermfotos/huis.png" width="24%" alt="Het tekenscherm voor een eigen huis">
+  <img src="schetsen/schermfotos/album.png" width="19%" alt="Het album met de zaak van vandaag en de plaatsen om uit te kiezen">
+  <img src="schetsen/schermfotos/begin.png" width="19%" alt="Het begin van een zaak: het verhaal, het slachtoffer en de verdachten">
+  <img src="schetsen/schermfotos/spelen.png" width="19%" alt="Een zaak op de woonboot, met het bord, een aanwijzing en de verdachten">
+  <img src="schetsen/schermfotos/onthulling.png" width="19%" alt="De onthulling: de dader op een foto met het stempel Zaak gesloten">
+  <img src="schetsen/schermfotos/huis.png" width="19%" alt="Het tekenscherm voor een eigen huis">
 </p>
 
 De mensen op deze schermfoto's zijn verzonnen.
@@ -27,11 +28,12 @@ De mensen op deze schermfoto's zijn verzonnen.
 - Zaken van 7×7, 8×8 en 10×10, op een woonboot, in twee huizen, in de tuin en in een apotheek
 - Elke dag een nieuwe zaak die voor iedereen hetzelfde is, met een scorebord
 - Zet je iemand neer, dan komen er meteen kruisjes in de rest van de rij en kolom
+- Elke zaak begint met een verhaal en de verdachten op een rij
 - Moordzaken en milde zaken, bijvoorbeeld over de laatste oliebol
 - Eigen familie en vrienden met een getekend gezicht, huisdieren en eigen spullen
 - Feestzaken op verjaardagen, met een persoonlijke boodschap
 - Je eigen huis natekenen en daarin spelen
-- Te installeren op het beginscherm; daarna werkt spelen ook zonder internet
+- Te installeren als app; daarna werkt spelen ook zonder internet en blijft het scherm aan
 
 ## Privacy
 
@@ -52,7 +54,7 @@ npm run dev
 | `npm run e2e` | speelt hele zaken na in de browser |
 | `npm run build` | controleert de types en bouwt de app |
 | `npm run privacy` | zoekt naar echte namen en foto's |
-| `node scripts/schermfotos.mjs` | maakt de schermfoto's hierboven opnieuw (na een build) |
+| `node scripts/schermfotos.mjs` | maakt de schermfoto's hierboven en in het installatievenster opnieuw (na een build) |
 
 Gemaakt met TypeScript, React en Vite. De site en het scorebord draaien op Cloudflare Workers met D1. Afspraken voor de bouw staan in [CLAUDE.md](CLAUDE.md).
 

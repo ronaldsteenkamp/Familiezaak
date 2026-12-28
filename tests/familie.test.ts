@@ -90,7 +90,7 @@ describe('lopende zaken', () => {
 });
 
 it('eigen teksten gaan voor, lege velden krijgen een standaardtekst', () => {
-  const zaak = { seed: 'x', wapen: 'handdoek', dader: 'siep', slachtoffer: 'hilde' };
+  const zaak = { seed: 'x', wapen: 'handdoek', dader: 'siep', slachtoffer: 'hilde', n: 7, locatie: 'huisA' };
   const namen = { persoon: (id: string) => id, kant: () => '' };
   const eigen = verhaal(zaak, 'moord', namen, (id) => (id === 'siep' ? { motief: 'M', bekentenis: 'B' } : { laatsteWoorden: 'L' }));
   expect(eigen).toMatchObject({ motief: 'M', bekentenis: 'B', laatsteWoorden: 'L' });
