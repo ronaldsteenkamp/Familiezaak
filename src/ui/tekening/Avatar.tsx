@@ -1,36 +1,13 @@
-import { createContext, memo, useContext, type ReactNode } from 'react';
+import { memo, useContext, type ReactNode } from 'react';
 import type { Uiterlijk, Uitdrukking } from '../../family/uiterlijk.ts';
-import { haal, omtrek, vlak, type Punten } from './penseel.ts';
+import { CREME, Klein, L, licht, meng, OPEN as open, PEN, rek, ROMP, rond, schuif, spiegel, V } from './inkt.tsx';
+import { haarRand, HOEDEN, type NieuweHoed } from './hoeden.tsx';
+import { KAPSELS, type Haar } from './kapsels.ts';
+import { EXTRAS, VERSIERING } from './opsmuk.tsx';
+import { PAKKEN, type NieuwPak } from './pakken.tsx';
+import { omtrek, vlak, type Punten } from './penseel.ts';
 
-/** Inkt van het bord en de meubels. */
-export const INKT = '#2a2320';
-/** Inkt van de gezichten: iets warmer. */
-const PEN = '#2b2430';
-
-/** Op kleine maten vallen de dunste lijnen weg en worden de andere dikker. */
-const Klein = createContext(false);
-
-function V({ p, k, d = 2.7 }: { p: Punten; k: string; d?: number }) {
-  const klein = useContext(Klein);
-  return <><path d={vlak(p)} fill={k} />{d > 0 && <path d={omtrek(p, klein ? d * 1.2 : d * 0.75)} fill={PEN} fillRule="evenodd" />}</>;
-}
-function L({ p, d = 2.6, k = PEN }: { p: Punten; d?: number; k?: string }) {
-  const klein = useContext(Klein);
-  return klein && d < 2 ? null : <path d={haal(p, klein ? d * 1.25 : d * 0.82)} fill={k} />;
-}
-const spiegel = (p: Punten): Punten => p.map(([a, b]) => [100 - a, b]);
-const schuif = (p: Punten, x: number, y = 0): Punten => p.map(([a, b]) => [a + x, b + y]);
-/** Maakt een vorm breder of smaller rond het midden. */
-const rek = (p: Punten, f: number): Punten => p.map(([a, b]) => [50 + (a - 50) * f, b]);
-const rond = (x: number, y: number, rx: number, ry: number, n = 10): Punten =>
-  Array.from({ length: n }, (_, i) => [x + rx * Math.cos((i * 2 * Math.PI) / n + 0.2), y + ry * Math.sin((i * 2 * Math.PI) / n)] as const);
-
-const getal = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-const meng = (a: string, b: string, t: number) => {
-  const [x, y] = [getal(a), getal(b)];
-  return `#${x.map((v, i) => Math.round(v + (y[i]! - v) * t).toString(16).padStart(2, '0')).join('')}`;
-};
-const licht = (h: string) => { const [r, g, b] = getal(h); return (r! * 3 + g! * 6 + b!) / 10; };
+export { INKT } from './inkt.tsx';
 
 const HOOFD: Record<Uiterlijk['hoofd'], { p: Punten; f: number }> = {
   breed: { p: [[27, 32], [50, 28], [73, 32], [77, 50], [72, 68], [50, 79], [28, 68], [23, 50]], f: 1.13 },
@@ -38,13 +15,16 @@ const HOOFD: Record<Uiterlijk['hoofd'], { p: Punten; f: number }> = {
   lang: { p: [[33, 32], [50, 25], [67, 32], [69, 48], [66, 64], [59, 77], [50, 81], [42, 77], [34, 64], [31, 48]], f: 0.88 },
   rond: { p: [[27, 42], [50, 27], [73, 42], [75, 55], [68, 69], [58, 78], [50, 80], [41, 77], [32, 69], [25, 55]], f: 1.05 },
   ovaal: { p: [[29, 38], [50, 26], [71, 38], [73, 52], [69, 65], [60, 77], [50, 81], [40, 77], [31, 65], [27, 52]], f: 0.98 },
+  smal: { p: [[35, 32], [50, 25], [65, 32], [67, 48], [64, 64], [57, 77], [50, 81], [43, 77], [36, 64], [33, 48]], f: 0.84 },
+  vierkant: { p: [[28, 32], [50, 27], [72, 32], [75, 48], [74, 66], [67, 77], [50, 80], [33, 77], [26, 66], [25, 48]], f: 1.07 },
+  peer: { p: [[32, 35], [50, 27], [68, 35], [73, 50], [76, 64], [67, 76], [50, 81], [33, 76], [24, 64], [27, 50]], f: 1.03 },
   hoekig: { p: [[31, 34], [50, 27], [69, 33], [73, 47], [71, 63], [62, 76], [50, 79], [38, 76], [29, 63], [27, 47]], f: 1 },
 };
 const OOR: Punten = [[33, 45], [24, 40], [20, 47], [25, 57], [34, 59]];
-const OREN_BEDEKT = new Set<Uiterlijk['kapsel']>(['krullen', 'warrig', 'bob', 'schouder', 'lang', 'steil', 'knot']);
+const OREN_BEDEKT = new Set<Uiterlijk['kapsel']>(['krullen', 'warrig', 'bob', 'schouder', 'lang', 'steil', 'knot', 'monnik', 'bloempot', 'pony', 'afro', 'langekrullen', 'tweestaart', 'tweevlechten', 'dreads']);
 
 /** Kapsels waarbij anders een kier tussen hoofd en haar kan zitten. */
-const HOGE_HAARLIJN = new Set<Uiterlijk['kapsel']>(['dun', 'kort', 'achterover', 'knotje', 'golven', 'staart', 'vlecht']);
+const HOGE_HAARLIJN = new Set<Uiterlijk['kapsel']>(['dun', 'kort', 'achterover', 'knotje', 'golven', 'staart', 'vlecht', 'millimeter', 'opgeschoren', 'vetkuif', 'dreads', 'hogestaart']);
 /** Trekt het voorhoofd door; de rand valt bij al die kapsels onder het haar. */
 const VOORHOOFD: Punten = [[30, 43], [31, 35], [35, 27], [42, 20], [50, 18], [59, 19], [66, 26], [70, 35], [70.5, 43], [50, 46]];
 
@@ -66,8 +46,8 @@ const VLECHT: Punten[] = Array.from({ length: 11 }, (_, i) => {
   return rond(0, 0, 6.4, 4.1, 8).map(([a, b]) => [x + a * Math.cos(h) - b * Math.sin(h), y + a * Math.sin(h) + b * Math.cos(h)] as const);
 });
 
-type Haar = { achter?: Punten[]; /** Over de kleding, maar achter het gezicht. */ schouder?: Punten[]; voor: Punten[]; strepen?: Punten[] };
 const HAAR: Record<Uiterlijk['kapsel'], Haar> = {
+  ...KAPSELS,
   kaal: {
     voor: [[[27, 54], [22, 49], [21, 39], [26, 33], [30, 39], [30, 50]], [[73, 54], [78, 49], [79, 39], [74, 33], [70, 39], [70, 50]]],
     strepen: [[[42, 34], [50, 32], [59, 34]]],
@@ -167,14 +147,12 @@ const Strepen = ({ p, haar, d = 1.8 }: { p?: Punten[]; haar: string; d?: number 
 };
 /** Haar onder een hoed: alles boven de rand valt weg. */
 const OnderHoed = ({ hoed, children }: { hoed: Uiterlijk['hoed']; children: ReactNode }) =>
-  hoed ? <svg x="-10" y={hoed === 'vilthoed' ? 34 : 28} width="120" height="90" viewBox={`-10 ${hoed === 'vilthoed' ? 34 : 28} 120 90`}>{children}</svg> : <>{children}</>;
+  haarRand(hoed) ? haarRand(hoed) > 100 ? null : <svg x="-10" y={haarRand(hoed)} width="120" height="90" viewBox={`-10 ${haarRand(hoed)} 120 90`}>{children}</svg> : <>{children}</>;
 
-const ROMP: Punten = [[4, 112], [10, 95], [28, 87], [38, 84], [50, 86], [63, 84], [74, 87], [91, 95], [97, 112]];
-const CREME = '#f1e8d6';
 function Kleding({ u }: { u: Uiterlijk }) {
   const huid2 = meng(u.huid, '#7a3b2a', 0.14);
   const nek = <V k={huid2} p={[[41, 66], [41, 66], [42, 82], [36, 90], [50, 98], [65, 90], [60, 82], [61, 66], [61, 66]]} />;
-  const open: Punten = [[4, 112], [10, 95], [28, 87], [37, 84], [37, 84], [50, 96], [64, 84], [64, 84], [74, 87], [91, 95], [97, 112]];
+  if (u.kleding in PAKKEN) return PAKKEN[u.kleding as NieuwPak].t(u.kleur, nek);
   switch (u.kleding) {
     case 'trui':
       return <>{nek}<V k={u.kleur} p={ROMP} /><V k={meng(u.kleur, '#000000', 0.12)} d={2.2} p={[[37, 82], [50, 86], [64, 81], [67, 88], [50, 94], [34, 89]]} /><L d={1.8} p={[[26, 97], [22, 105]]} /><L d={1.8} p={[[77, 97], [80, 105]]} /></>;
@@ -289,6 +267,9 @@ function Kleding({ u }: { u: Uiterlijk }) {
   }
 }
 
+const BAKKEBAARD: Punten = [[27.5, 46], [27.5, 46], [32, 48], [34, 60], [41, 69], [38, 74], [31, 69], [26, 59]];
+const RING: Punten = [[51, 63.5], [42, 64.5], [38.5, 70], [40, 78], [45, 85], [51, 87], [57, 85], [62, 78], [63.5, 69.5], [60, 64]];
+const LANGEBAARD: Punten = [[27, 49], [27, 49], [33, 60], [42, 64], [58, 64], [68, 59], [73, 48], [73, 48], [77, 64], [76, 84], [68, 98], [58, 110], [51, 116], [44, 110], [33, 99], [25, 84], [23, 64]];
 const BAARD: Punten = [[27, 50], [27, 50], [32, 62], [41, 65], [50, 63], [60, 65], [69, 61], [74, 50], [74, 50], [74, 66], [65, 80], [51, 87], [37, 81], [28, 67]];
 const OGEN_X = [40, 61] as const;
 
@@ -298,6 +279,8 @@ function Oog({ u, i, stand }: { u: Uiterlijk; i: 0 | 1; stand: Uitdrukking }) {
   const y = i ? 50.4 : 51.4;
   if (stand === 'slachtoffer') return <><L d={3} p={[[x - 3.6, y - 3.2], [x + 3.4, y + 3.6]]} /><L d={3} p={[[x + 3.6, y - 3.4], [x - 3.4, y + 3.4]]} /></>;
   if (stand === 'betrapt') return <><V d={1.9} k="#fffaf0" p={rond(x, y, 4.6, 5.2, 8)} /><circle cx={x + 0.3} cy={y} r={2.1} fill={PEN} /></>;
+  // Wie knipoogt, blijft knipogen.
+  if (u.ogen === 'knipoog' && i === 1) return <L d={2.9} p={[[x - 6, y - 0.5], [x, y + 2], [x + 6, y - 1]]} />;
   if (stand === 'verdacht')
     return (
       <>
@@ -309,7 +292,17 @@ function Oog({ u, i, stand }: { u: Uiterlijk; i: 0 | 1; stand: Uitdrukking }) {
   if (klein) return u.ogen === 'smal' ? <L d={3} p={[[x - 5, y + 1.5], [x, y - 2.5], [x + 5, y + 1]]} /> : <ellipse cx={x} cy={y} rx="3.7" ry="4.3" fill={PEN} />;
   switch (u.ogen) {
     case 'punt': return <circle cx={x} cy={y} r="2.8" fill={PEN} />;
+    case 'knipoog':
     case 'open': return <><ellipse cx={x} cy={y} rx="2.9" ry="3.7" fill={PEN} /><circle cx={x + 0.8} cy={y - 1.4} r="0.9" fill="#fff" /></>;
+    case 'kraal': return <><circle cx={x} cy={y} r="3.8" fill={PEN} /><circle cx={x + 1.2} cy={y - 1.4} r="1.3" fill="#fff" /><circle cx={x - 1.2} cy={y + 1.4} r="0.7" fill="#fff" /></>;
+    case 'groot': return <><V d={1.7} k="#fffaf0" p={rond(x, y, 5.6, 6, 10)} /><circle cx={x} cy={y + 0.3} r="3.2" fill={PEN} /><circle cx={x + 1.2} cy={y - 1.2} r="1.1" fill="#fff" /></>;
+    case 'slaperig':
+      return (
+        <>
+          <path d={vlak([[x - 6, y], [x - 6, y], [x + 6, y - 0.5], [x + 6, y - 0.5], [x + 3, y + 3.8], [x - 3, y + 3.8]])} fill="#fffaf0" /><circle cx={x} cy={y + 1.4} r="2.2" fill={PEN} />
+          <L d={3} p={[[x - 7, y + 0.4], [x, y - 0.8], [x + 7, y]]} /><L d={1.4} p={[[x - 4, y + 5.6], [x, y + 6.4], [x + 4, y + 5.4]]} />
+        </>
+      );
     case 'smal': return <><L d={2.8} p={[[x - 5.5, y + 1.5], [x, y - 2.5], [x + 5.5, y + 1]]} /><L d={1.4} p={i ? [[x + 8, y - 1], [x + 11, y - 2.5]] : [[x - 8, y - 1], [x - 11, y - 2]]} /></>;
     case 'amandel':
       return (
@@ -332,7 +325,7 @@ function Oog({ u, i, stand }: { u: Uiterlijk; i: 0 | 1; stand: Uitdrukking }) {
 
 const LACH = (y: number): Punten => [[43, y - 2.6], [43, y - 2.6], [51, y - 1.2], [59.5, y - 3.4], [59.5, y - 3.4], [57, y + 0.8], [51.5, y + 2.6], [46, y + 1.2]];
 function Mond({ u, stand }: { u: Uiterlijk; stand: Uitdrukking }) {
-  const y = u.baard === 'vol' ? 74 : u.baard === 'snorretje' ? (u.mond === 'tanden' && stand === 'neutraal' ? 73 : 74) : 71;
+  const y = u.baard === 'vol' || u.baard === 'lang' || u.baard === 'vlechtbaard' || u.baard === 'walrus' ? 74 : u.baard === 'snorretje' ? (u.mond === 'tanden' && stand === 'neutraal' ? 73 : 74) : 71;
   // Een duckface blijft een duckface, wat er ook gebeurt.
   if (u.mond === 'duckface')
     return (
@@ -349,6 +342,11 @@ function Mond({ u, stand }: { u: Uiterlijk; stand: Uitdrukking }) {
     case 'lach': return <><L d={2.6} p={[[42, y - 2], [50, y + 2], [60, y - 3]]} /><L d={1.5} p={[[60, y - 5], [61.5, y - 2]]} /></>;
     case 'tanden':
       return <><path d={vlak(LACH(y))} fill="#fffaf0" /><path d={omtrek(LACH(y), 1.5)} fill={PEN} fillRule="evenodd" /></>;
+    case 'tong': return <><V d={1.7} k="#d9716a" p={[[47, y], [47, y], [56, y - 0.5], [56, y - 0.5], [55.5, y + 5], [51.5, y + 7.5], [47.8, y + 5]]} /><L d={1.2} p={[[51.5, y + 1], [51.6, y + 4.5]]} /><L d={2.7} p={[[42, y - 2], [51, y + 1.2], [60, y - 3]]} /></>;
+    case 'spleetje': return <><path d={vlak(LACH(y))} fill="#fffaf0" /><path d={omtrek(LACH(y), 1.5)} fill={PEN} fillRule="evenodd" /><L d={1.9} p={[[51.3, y - 1.4], [51.3, y + 1.6]]} /></>;
+    case 'scheef': return <><L d={2.7} p={[[43, y + 1], [51, y + 1.4], [60, y - 4]]} /><L d={1.5} p={[[60, y - 6.4], [62.5, y - 3]]} /></>;
+    case 'pruil': return <><L d={2.7} p={[[43, y + 1.6], [51, y - 1.6], [59, y + 1.2]]} /><L d={1.6} p={[[47.5, y + 4], [51, y + 3], [54.5, y + 3.8]]} /></>;
+    case 'zoen': return <V d={1.8} k={meng(u.huid, '#b0303f', 0.6)} p={[[51, y - 3.4], [54.4, y - 2.4], [53.4, y], [54.6, y + 2.4], [51, y + 3.6], [48.6, y + 2], [49.4, y], [48.4, y - 2]]} />;
     case 'klein': return <L d={2.6} p={[[45, y - 1], [50, y + 1], [56, y - 1.5]]} />;
     case 'recht': return <><L d={2.6} p={[[43, y], [51, y + 0.6], [59, y - 1]]} /><L d={1.5} p={[[48, y + 4.5], [54, y + 4.3]]} /></>;
     case 'grijns':
@@ -364,25 +362,44 @@ function Neus({ u }: { u: Uiterlijk }) {
     case 'breed': return <L d={2.5} p={[[44.5, 60.5], [46.5, 64], [51, 65], [55.5, 63.5], [57.5, 60]]} />;
     case 'recht': return <L d={2.5} p={[[50, 48], [46, 57], [45, 62], [51, 63.5]]} />;
     case 'rechtrond': return <><L d={1.5} p={[[48, 51], [46.8, 54.5], [46.5, 57]]} /><L d={2.1} p={[[45, 58], [44.5, 61], [48, 61.6], [51, 63.2], [54.5, 61.4], [57.5, 60.5], [57, 57.5]]} /></>;
+    case 'haak': return <L d={2.5} p={[[49, 47], [53.5, 52], [56, 59], [54, 64], [48.5, 63.5]]} />;
+    case 'wip': return <><L d={2.3} p={[[51, 51], [49, 56], [44.5, 58.5], [46.5, 62], [52, 62.5]]} /></>;
+    case 'lang': return <L d={2.5} p={[[49, 46], [46, 57], [43.5, 64], [48, 67], [53.5, 65.5]]} />;
+    case 'knobbel': return <><path d={vlak(rond(51, 60.5, 6.4, 5.8, 9))} fill={meng(u.huid, '#c4553f', 0.4)} /><L d={2.5} p={[[47.5, 55], [44.6, 60], [47, 65.5], [53, 66.2], [57.4, 62.5], [56.5, 57]]} /></>;
     case 'spits': return <L d={2.3} p={[[51, 53], [53, 60], [55, 63], [51, 65]]} />;
     case 'dop':
       return <><path d={vlak([[47, 47], [42, 56], [43, 63], [51, 66], [60, 63], [60, 56], [55, 47]])} fill={meng(u.huid, '#c4553f', 0.25)} /><L d={2.7} p={[[45, 52], [41, 58], [44, 64], [51, 66], [59, 64], [62, 58], [58, 53]]} /></>;
   }
 }
 
-function Bril({ u, deel }: { u: Uiterlijk; deel: 'glas' | 'montuur' }) {
+/** Grote glazen en feestbrillen. */
+const HART: Punten = [[40, 47], [40, 47], [35, 41.5], [29.5, 45], [31, 52], [40, 60], [40, 60], [49, 52], [50, 45], [45, 41.5]];
+const STER: Punten = Array.from({ length: 10 }, (_, i) => { const h = (i * Math.PI) / 5 - Math.PI / 2; const s = i % 2 ? 6.6 : 11; const q = [40 + Math.cos(h) * s, 51.5 + Math.sin(h) * s] as const; return [q, q]; }).flat();
+const ZES: Punten = [[30, 51], [30, 51], [35, 43], [35, 43], [45, 43], [45, 43], [49.5, 51], [49.5, 51], [45, 59], [45, 59], [35, 59], [35, 59]];
+const PILOOT: Punten = [[30, 44.5], [40, 43.5], [49, 45.5], [48.5, 54], [43, 60.5], [35, 60], [30, 53]];
+const BLOK: Punten = [[29, 43], [29, 43], [49, 43.5], [49, 43.5], [48, 58], [48, 58], [30, 58], [30, 58]];
+const LEES: Punten = [[31, 54], [31, 54], [49, 54], [49, 54], [46, 60.5], [40, 62], [34, 60.5]];
+const SKI: Punten = [[24, 42], [37, 38.5], [50.5, 40.5], [50.5, 40.5], [50.5, 57], [50.5, 57], [44, 61.5], [31, 61], [25, 55]];
+const twee = (p: Punten, y = -0.6): [Punten, Punten] => [p, schuif(spiegel(p), 1, y)];
+const GLAZEN = { groot: [rond(39, 51.5, 11, 11), rond(62, 50.8, 11, 11)], zeshoek: twee(ZES), lees: twee(LEES), piloot: twee(PILOOT), zon: [rond(39.5, 51, 10, 9), rond(61.5, 50.3, 10, 9)], hartjes: twee(HART), sterren: twee(STER), driedee: twee(BLOK), ski: twee(SKI, 0) };
+/** Kleur links, kleur rechts en hoe dicht het glas is. */
+const GETINT: Partial<Record<string, [string, string, number]>> = { piloot: ['#5b6b58', '#5b6b58', 0.72], zon: ['#2a222c', '#2a222c', 0.9], hartjes: ['#e8657f', '#e8657f', 0.55], sterren: ['#f0cf5a', '#f0cf5a', 0.5], driedee: ['#cf3f33', '#3f7fc4', 0.6], ski: ['#d98441', '#d98441', 0.72] };
+const BRILKLEUR: Partial<Record<string, string>> = { piloot: '#a5803f', lees: '#8c2f45', hartjes: '#b03050', sterren: '#a5803f', driedee: '#8d8690', groot: '#5b3a28' };
+function Bril({ u, deel, stand }: { u: Uiterlijk; deel: 'glas' | 'montuur'; stand: Uitdrukking }) {
   if (!u.bril) return null;
   const kat: Punten = [[27, 41], [27, 41], [40, 43], [49.5, 46], [48, 56], [40, 60], [32, 56]];
   const recht = (x: number): Punten => [[x - 9.5, 44], [x - 9.5, 44], [x + 9.5, 44], [x + 9.5, 44], [x + 9, 54], [x + 5, 58.5], [x - 5, 58.5], [x - 9, 54]];
   const zacht: Punten = [[30, 45.5], [34, 43.8], [45, 44], [48.8, 46], [48.2, 53], [44.5, 58], [37, 58.4], [32, 54.5]];
-  const [l, r] = { metaal: [rond(40, 51, 8.8, 8.4), rond(61, 50.2, 8.7, 8.5)], zacht: [zacht, schuif(spiegel(zacht), 1.5, -0.6)], rond: [rond(40, 51, 9.7, 9.2), rond(61, 50.2, 9.5, 9.3)], kat: [kat, schuif(spiegel(kat), 1, -0.5)], recht: [recht(39.5), schuif(recht(61.5), 0, -0.6)] }[u.bril] as [Punten, Punten];
-  const k = u.bril === 'kat' ? '#8c2c3a' : u.bril === 'zacht' ? '#5b3a28' : u.bril === 'metaal' ? '#6f5a3a' : PEN;
-  const d = u.bril === 'metaal' ? 1.5 : u.bril === 'zacht' ? 1.9 : u.bril === 'rond' ? 2.5 : 3;
+  const [l, r] = { ...GLAZEN, metaal: [rond(40, 51, 8.8, 8.4), rond(61, 50.2, 8.7, 8.5)], zacht: [zacht, schuif(spiegel(zacht), 1.5, -0.6)], rond: [rond(40, 51, 9.7, 9.2), rond(61, 50.2, 9.5, 9.3)], kat: [kat, schuif(spiegel(kat), 1, -0.5)], recht: [recht(39.5), schuif(recht(61.5), 0, -0.6)] }[u.bril] as [Punten, Punten];
+  const tint = GETINT[u.bril];
+  const k = BRILKLEUR[u.bril] ?? (u.bril === 'kat' ? '#8c2c3a' : u.bril === 'zacht' ? '#5b3a28' : u.bril === 'metaal' ? '#6f5a3a' : PEN);
+  const d = u.bril === 'metaal' || u.bril === 'piloot' || u.bril === 'lees' ? 1.5 : u.bril === 'zacht' ? 1.9 : u.bril === 'rond' ? 2.5 : 3;
   const w = HOOFD[u.hoofd].f;
   // Het glas gaat onder de ogen, zodat die helder blijven.
   if (deel === 'glas') return <path d={vlak(l) + vlak(r)} fill="#fff" opacity="0.32" />;
   return (
     <>
+      {tint && [l, r].map((g, i) => <path key={i} d={vlak(g)} fill={tint[i] as string} opacity={stand === 'neutraal' ? tint[2] : 0.4} />)}
       <path d={omtrek(l, d)} fill={k} fillRule="evenodd" /><path d={omtrek(r, d)} fill={k} fillRule="evenodd" />
       <L d={2.4} k={k} p={[[48.5, 50], [50.5, 48], [52.5, 49]]} />
       <L d={2} k={k} p={[[31, 49], [50 - 24 * w, 47.5]]} /><L d={2} k={k} p={[[70, 48.5], [50 + 24 * w, 46.5]]} />
@@ -391,8 +408,12 @@ function Bril({ u, deel }: { u: Uiterlijk; deel: 'glas' | 'montuur' }) {
 }
 
 function Wenkbrauwen({ u, stand }: { u: Uiterlijk; stand: Uitdrukking }) {
-  if (u.hoed) return null;
+  if (haarRand(u.hoed) >= 28 && haarRand(u.hoed) < 100) return null;
   const p: [Punten, Punten] = {
+    borstel: [[[32, 45], [39, 40.5], [47, 43]], [[54, 43], [61, 39.5], [69, 43]]] as [Punten, Punten],
+    boos: [[[33, 40.5], [40, 42], [47, 45]], [[54, 45], [61, 41.5], [68, 39.5]]] as [Punten, Punten],
+    bezorgd: [[[33, 45], [40, 42], [46, 39.5]], [[55, 39.5], [61, 41.5], [68, 44.5]]] as [Punten, Punten],
+    door: [[[33, 44], [41, 41], [51, 43.4]], [[50, 43.4], [60, 40.3], [68, 42.5]]] as [Punten, Punten],
     dun: [[[34, 43], [40, 41], [46, 43]], [[56, 42], [62, 39.5], [67, 41.5]]] as [Punten, Punten],
     dik: [[[33, 44.5], [40, 41], [46, 43]], [[55, 43], [61, 40], [68, 42.5]]] as [Punten, Punten],
     recht: [[[33, 43.5], [40, 42], [46.5, 43]], [[55, 42.5], [61, 41], [68, 42]]] as [Punten, Punten],
@@ -400,7 +421,7 @@ function Wenkbrauwen({ u, stand }: { u: Uiterlijk; stand: Uitdrukking }) {
   }[u.wenkbrauwen];
   const op = { neutraal: [0, 0], verdacht: [2, -1.5], betrapt: [-2.5, -2.5], slachtoffer: [-1, -1] }[stand];
   const hoek = { neutraal: 0, verdacht: 6, betrapt: 0, slachtoffer: -6 }[stand];
-  const d = { dun: 2.2, dik: 3.8, recht: 2.8, boog: 2.8 }[u.wenkbrauwen];
+  const d = { dun: 2.2, dik: 3.8, recht: 2.8, boog: 2.8, borstel: 5.6, boos: 3.2, bezorgd: 2.6, door: 3.6 }[u.wenkbrauwen];
   const k = licht(u.haar) > 120 ? meng(u.haar, PEN, 0.6) : PEN;
   return (
     <>
@@ -439,6 +460,7 @@ function Ketting({ k, vorm }: { k: string; vorm: NonNullable<Uiterlijk['kettingv
 }
 
 function Hoed({ u }: { u: Uiterlijk }) {
+  if (u.hoed && u.hoed in HOEDEN) { const h = HOEDEN[u.hoed as NieuweHoed]; return <>{h.t(u.hoedkleur ?? h.k)}</>; }
   if (u.hoed === 'kapitein')
     return (
       <>
@@ -496,6 +518,7 @@ function Hoed({ u }: { u: Uiterlijk }) {
   return null;
 }
 
+export const VERSIERINGKLEUR: Partial<Record<string, string>> = { tiara: '#e3b32f', aureool: '#f0cf5a', gewei: '#a9784f', kattenoren: '#34303a', muizenoren: '#8d8690', konijnenoren: '#f4f1ea', bloem: '#d79a96', bloemenkrans: '#d79a96' };
 export const AvatarTekening = memo(function AvatarTekening({ u, stand = 'neutraal', klein = false }: { u: Uiterlijk; stand?: Uitdrukking; klein?: boolean }) {
   const { p: hoofd, f } = HOOFD[u.hoofd];
   const haar = HAAR[u.kapsel];
@@ -513,8 +536,8 @@ export const AvatarTekening = memo(function AvatarTekening({ u, stand = 'neutraa
       {u.rugzak && [[[25, 87], [32, 84.5], [30, 97], [31, 112], [23, 112], [22, 98]], [[69, 84.5], [76, 87], [79, 98], [78, 112], [70, 112], [71, 97]]].map((p, i) => <V key={i} k="#d98441" d={2.2} p={p as unknown as Punten} />)}
       {u.ketting && !klein && <Ketting k={u.ketting} vorm={u.kettingvorm ?? 'hanger'} />}
       <g transform={u.scheef ? `rotate(${u.scheef} 50 70)` : undefined}>
-        {haar.schouder?.map((p, i) => <V key={i} k={u.haar} d={2.2} p={p} />)}
-        {!OREN_BEDEKT.has(u.kapsel) && [oor, spiegel(oor)].map((p, i) => <V key={i} k={meng(u.huid, '#7a3b2a', 0.1)} p={p} />)}
+        {haarRand(u.hoed) < 100 && haar.schouder?.map((p, i) => <V key={i} k={u.haar} d={2.2} p={p} />)}
+        {!OREN_BEDEKT.has(u.kapsel) && haarRand(u.hoed) < 100 && [oor, spiegel(oor)].map((p, i) => <V key={i} k={meng(u.huid, '#7a3b2a', 0.1)} p={p} />)}
         <V k={u.huid} p={hoofd} />
         {HOGE_HAARLIJN.has(u.kapsel) && <path d={vlak(rek(VOORHOOFD, 1 + (f - 1) * 0.6))} fill={u.huid} />}
         {u.blos && [35, 66].map((x) => <ellipse key={x} cx={50 + (x - 50) * Math.min(1, f * 0.97) + (f < 1 ? (x < 50 ? 3 : -3) : 0)} cy={x < 50 ? 61.5 : 61} rx="6" ry="4" fill={wang} opacity="0.28" />)}
@@ -527,7 +550,21 @@ export const AvatarTekening = memo(function AvatarTekening({ u, stand = 'neutraa
             <Strepen haar={u.haar} p={[[[30, 70], [31, 78], [36, 83]], [[71, 68], [70, 77], [65, 81]], [[50, 82], [51, 87]]]} />
           </>
         )}
+        {u.baard === 'bakkebaarden' && [1, -1].map((s) => <V key={s} k={u.haar} d={2} p={(s > 0 ? BAKKEBAARD : spiegel(BAKKEBAARD)).map(([x, y]) => [50 + (x - 50) * f, y] as const)} />)}
+        {u.baard === 'sik' && <V k={u.haar} d={2.2} p={[[44, 78], [50, 76], [57, 77.5], [56, 86], [51, 94], [51, 94], [45, 87]]} />}
+        {u.baard === 'ring' && <><path d={vlak(RING) + vlak([[43, 69.5], [51, 67.5], [59, 69], [58.5, 75.5], [51, 77.5], [44, 76]])} fill={u.haar} fillRule="evenodd" /><path d={omtrek(RING, 2)} fill={PEN} fillRule="evenodd" /></>}
+        {(u.baard === 'lang' || u.baard === 'vlechtbaard') && (
+          <>
+            {u.baard === 'vlechtbaard' && [0, 1, 2].map((i) => <V key={i} k={u.haar} d={2} p={rond(51, 105 - i * 6, 5 + i, 4.4, 8)} />)}
+            <V k={u.haar} p={rek(u.baard === 'lang' ? LANGEBAARD : [[27, 49], [27, 49], [33, 60], [42, 64], [58, 64], [68, 59], [73, 48], [73, 48], [76, 63], [70, 79], [58, 91], [51, 97], [43, 91], [30, 80], [24, 64]], f)} />
+            <Strepen haar={u.haar} p={[[[31, 70], [34, 80], [39, 88]], [[70, 69], [67, 80], [62, 88]], [[50, 84], [51, 93]]]} />
+            <path d={vlak([[42, 72], [51, 69], [60, 71], [58, 77.5], [51, 79.5], [44, 78]])} fill={u.huid} />
+          </>
+        )}
         <Mond u={u} stand={stand} />
+        {(u.baard === 'lang' || u.baard === 'vlechtbaard') && <V k={meng(u.haar, '#ffffff', 0.15)} d={2} p={[[51, 65], [43, 63.5], [35, 67], [32, 73], [32, 73], [42, 72], [51, 69.5], [60, 71.5], [70, 72], [70, 72], [67, 66], [59, 63]]} />}
+        {u.baard === 'krulsnor' && <><L d={6} k={PEN} p={[[51, 67.5], [42, 69], [33, 68.5], [28, 63.5], [31.5, 60.5]]} /><L d={6} k={PEN} p={[[51, 67.5], [60, 68.5], [69, 67.5], [74, 62.5], [70.5, 59.5]]} /><L d={3.4} k={u.haar} p={[[51, 67.5], [42, 69], [33, 68.5], [28, 63.5], [31.5, 60.5]]} /><L d={3.4} k={u.haar} p={[[51, 67.5], [60, 68.5], [69, 67.5], [74, 62.5], [70.5, 59.5]]} /></>}
+        {u.baard === 'walrus' && <><V k={u.haar} d={2.4} p={[[51, 63], [40, 62], [32, 69], [31, 82], [31, 82], [40, 80], [45, 74], [51, 72.5], [57, 74], [62, 79], [71, 81], [71, 81], [70, 68], [62, 61.5]]} /><Strepen haar={u.haar} p={[[[42, 66], [38, 70], [36, 76]], [[60, 65.5], [65, 70], [66, 76]]]} /></>}
         {u.baard === 'vol' && <V k={meng(u.haar, '#ffffff', 0.35)} d={2.2} p={[[51, 63], [42, 60], [32, 63], [26, 72], [26, 72], [38, 72], [50, 68], [62, 72], [75, 70], [75, 70], [69, 62], [60, 60]]} />}
         {u.baard === 'snorretje' && <V k={meng(u.haar, u.huid, 0.28)} d={1} p={[[51, 66], [46.5, 65.5], [43, 67.4], [41, 70.4], [41, 70.4], [46, 69.7], [51, 68.7], [56, 69.3], [60.5, 69.4], [60.5, 69.4], [59, 66.6], [55.5, 65]]} />}
         {u.baard === 'snor' && <V k={u.haar} d={2.2} p={[[51, 65], [43, 63], [35, 67], [31, 73], [31, 73], [41, 73], [51, 69], [61, 73], [71, 71], [71, 71], [67, 66], [59, 63]]} />}
@@ -535,11 +572,13 @@ export const AvatarTekening = memo(function AvatarTekening({ u, stand = 'neutraa
           {haar.voor.map((p, i) => <V key={i} k={u.haar} p={u.kapsel === 'kaal' ? rek(p, f) : rek(p, 1 + (f - 1) * 0.6)} />)}
           <Strepen p={haar.strepen} haar={u.kapsel === 'kaal' ? u.huid : u.haar} />
         </OnderHoed>
-        <Bril u={u} deel="glas" />
+        <Bril u={u} deel="glas" stand={stand} />
         <Oog u={u} i={0} stand={stand} /><Oog u={u} i={1} stand={stand} />
-        <Bril u={u} deel="montuur" />
+        <Bril u={u} deel="montuur" stand={stand} />
         <Wenkbrauwen u={u} stand={stand} />
         <Neus u={u} />
+        {u.extra && EXTRAS[u.extra]()}
+        {u.versiering && !u.hoed && VERSIERING[u.versiering](u.versieringkleur ?? VERSIERINGKLEUR[u.versiering] ?? '#b9503f')}
         {u.oorbel && [50 - 25 * f, 50 + 25 * f].map((x) => <V key={x} d={1.7} k={u.oorbel!} p={[[x, 62], [x + 2.8, 65.6], [x, 69.6], [x - 2.8, 65.6]]} />)}
         {u.headset && <Headset u={u} f={f} klein={klein} />}
         <Hoed u={u} />

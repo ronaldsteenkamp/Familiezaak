@@ -98,18 +98,18 @@ test('familie overzetten met een bestand', async ({ page: p, browser }) => {
 test('avatarmaker: elk onderdeel past op het scherm', async ({ page: p }, info) => {
   await voerIn(p);
   await p.locator('[data-lid]', { hasText: 'Proefje' }).click();
-  for (const groep of ['Hoofd', 'Haar', 'Ogen', 'Neus en mond', 'Bril en baard', 'Kleding', 'Hoed', 'Achtergrond']) {
+  for (const groep of ['Hoofd', 'Haar', 'Ogen', 'Neus en mond', 'Bril en baard', 'Kleding', 'Hoed', 'Versiering', 'Verkleden', 'Achtergrond']) {
     await p.getByRole('button', { name: groep, exact: true }).click();
     await past(p);
-    if (groep === 'Haar' || groep === 'Achtergrond') await p.screenshot({ path: `e2e/beelden/maker-${groep}-${info.project.name}.png`, fullPage: true });
+    if (groep === 'Haar' || groep === 'Verkleden' || groep === 'Hoed' || groep === 'Achtergrond') await p.screenshot({ path: `e2e/beelden/maker-${groep}-${info.project.name}.png`, fullPage: true });
   }
   await p.getByRole('button', { name: 'Hoed', exact: true }).click();
-  await p.getByRole('button', { name: 'Pet' }).click();
+  await p.getByRole('button', { name: 'Pet', exact: true }).click();
   await p.getByRole('button', { name: 'Verras me' }).click();
   await p.getByRole('button', { name: 'Zet terug' }).click();
-  await expect(p.getByRole('button', { name: 'Pet' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(p.getByRole('button', { name: 'Pet', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await p.getByRole('button', { name: 'Gegevens' }).click();
-  await expect(p.getByText('In aanwijzingen: een hoed, pet of helm.')).toBeVisible();
+  await expect(p.getByText('In aanwijzingen: een hoofddeksel.')).toBeVisible();
   await past(p);
   await p.screenshot({ path: `e2e/beelden/gegevens-${info.project.name}.png`, fullPage: true });
 });

@@ -1,23 +1,29 @@
 import { useState, type ReactNode } from 'react';
-import { GROND, HAAR, HUID, OOG, SIERAAD, STOF, willekeurigUiterlijk } from '../family/keuzes.ts';
+import { GROND, HAAR, HUID, KOSTUUMS, OOG, SIERAAD, STOF, willekeurigUiterlijk } from '../family/keuzes.ts';
 import type { Familie } from '../family/model.ts';
 import { ONDERDELEN, type Uiterlijk } from '../family/uiterlijk.ts';
 import { Avatar } from './tekening/Avatar.tsx';
+import { haarRand } from './tekening/hoeden.tsx';
 
 const NAAM: Record<string, Record<string, string>> = {
-  hoofd: { rond: 'Rond', ovaal: 'Ovaal', lang: 'Lang', breed: 'Breed', hart: 'Hartvormig', hoekig: 'Hoekig' },
-  kapsel: { kaal: 'Kaal', dun: 'Dun, opzij', kort: 'Kort', scheiding: 'Scheiding', achterover: 'Achterover', knotje: 'Klein knotje', kuif: 'Kuif', slordig: 'Slordig', stekels: 'Stekels', golven: 'Golvend', krullen: 'Krullen', warrig: 'Warrig halflang', bob: 'Halflang', schouder: 'Schuine pony', lang: 'Lang', steil: 'Lang en steil', staart: 'Staart', vlecht: 'Vlecht', knot: 'Knot' },
+  hoofd: { rond: 'Rond', ovaal: 'Ovaal', lang: 'Lang', breed: 'Breed', hart: 'Hartvormig', hoekig: 'Hoekig', smal: 'Smal', vierkant: 'Vierkant', peer: 'Peervormig' },
+  kapsel: { kaal: 'Kaal', dun: 'Dun, opzij', kort: 'Kort', scheiding: 'Scheiding', achterover: 'Achterover', knotje: 'Klein knotje', kuif: 'Kuif', slordig: 'Slordig', stekels: 'Stekels', golven: 'Golvend', krullen: 'Krullen', warrig: 'Warrig halflang', bob: 'Halflang', schouder: 'Schuine pony', lang: 'Lang', steil: 'Lang en steil', staart: 'Staart', vlecht: 'Vlecht', knot: 'Knot', millimeter: 'Millimeters', monnik: 'Kale kruin', opgeschoren: 'Opgeschoren', vetkuif: 'Vetkuif', hanenkam: 'Hanenkam', matje: 'Matje', emo: 'Voor één oog', bloempot: 'Bloempot', pony: 'Rechte pony', afro: 'Afro', dreads: 'Dreadlocks', langekrullen: 'Lange krullen', hogestaart: 'Hoge staart', tweestaart: 'Twee staartjes', tweeknotjes: 'Twee knotjes', tweevlechten: 'Twee vlechten' },
   kettingvorm: { hanger: 'Hanger', fijn: 'Fijn', parels: 'Parels' },
-  wenkbrauwen: { dun: 'Dun', dik: 'Dik', recht: 'Recht', boog: 'Gebogen' },
-  ogen: { punt: 'Klein', open: 'Open', amandel: 'Met oogkleur', zwaar: 'Met wimpers', smal: 'Lachend' },
-  neus: { klein: 'Klein', dop: 'Rond', recht: 'Recht', rechtrond: 'Recht en rond', breed: 'Breed', spits: 'Spits' },
-  mond: { lach: 'Glimlach', tanden: 'Brede lach', grijns: 'Grijns', lippen: 'Volle lippen', klein: 'Klein', recht: 'Neutraal', duckface: 'Duckface' },
-  bril: { rond: 'Rond', kat: 'Vlinder', recht: 'Recht', zacht: 'Zachte hoeken', metaal: 'Dun metaal' },
-  baard: { snorretje: 'Snorretje', snor: 'Snor', stoppels: 'Stoppels', baard: 'Kort', vol: 'Vol' },
-  kleding: { trui: 'Trui', noors: 'Wintertrui', rits: 'Trui met rits', sport: 'Sportshirt', overhemd: 'Overhemd', streep: 'Streepshirt', vest: 'Vest', jasje: 'Jasje', jas: 'Witte jas', boswachter: 'Boswachter', brandweer: 'Brandweer', verpleging: 'Verpleging', hoodie: 'Hoodie', training: 'Trainingsjack', spencer: 'Spencer', jurk: 'Ronde hals' },
-  hoed: { kapitein: 'Kapitein', strohoed: 'Strohoed', vilthoed: 'Vilthoed', pet: 'Pet', helm: 'Brandweerhelm' },
+  wenkbrauwen: { dun: 'Dun', dik: 'Dik', recht: 'Recht', boog: 'Gebogen', borstel: 'Borstels', boos: 'Boos', bezorgd: 'Bezorgd', door: 'Doorlopend' },
+  ogen: { punt: 'Klein', open: 'Open', amandel: 'Met oogkleur', zwaar: 'Met wimpers', smal: 'Lachend', groot: 'Groot', slaperig: 'Slaperig', knipoog: 'Knipoog', kraal: 'Kraalogen' },
+  neus: { klein: 'Klein', dop: 'Rond', recht: 'Recht', rechtrond: 'Recht en rond', breed: 'Breed', spits: 'Spits', haak: 'Haakneus', wip: 'Wipneus', lang: 'Lang', knobbel: 'Knobbel' },
+  mond: { lach: 'Glimlach', tanden: 'Brede lach', grijns: 'Grijns', lippen: 'Volle lippen', klein: 'Klein', recht: 'Neutraal', duckface: 'Duckface', tong: 'Tong uit', spleetje: 'Spleetje', scheef: 'Scheef', pruil: 'Pruilend', zoen: 'Zoen' },
+  bril: { rond: 'Rond', kat: 'Vlinder', recht: 'Recht', zacht: 'Zachte hoeken', metaal: 'Dun metaal', groot: 'Groot', zeshoek: 'Zeshoek', lees: 'Leesbril', piloot: 'Pilotenbril', zon: 'Zonnebril', hartjes: 'Hartjes', sterren: 'Sterren', driedee: '3D-bril', ski: 'Skibril' },
+  baard: { snorretje: 'Snorretje', snor: 'Snor', stoppels: 'Stoppels', baard: 'Kort', vol: 'Vol', sik: 'Sik', ring: 'Ringbaard', lang: 'Lange baard', vlechtbaard: 'Gevlochten', krulsnor: 'Krulsnor', walrus: 'Walrussnor', bakkebaarden: 'Bakkebaarden' },
+  kleding: { trui: 'Trui', noors: 'Wintertrui', rits: 'Trui met rits', sport: 'Sportshirt', overhemd: 'Overhemd', streep: 'Streepshirt', vest: 'Vest', jasje: 'Jasje', jas: 'Witte jas', boswachter: 'Boswachter', brandweer: 'Brandweer', verpleging: 'Verpleging', hoodie: 'Hoodie', training: 'Trainingsjack', spencer: 'Spencer', jurk: 'Ronde hals', tshirt: 'T-shirt', polo: 'Polo', coltrui: 'Coltrui', ruit: 'Geruit', hawaii: 'Hawaï', bloemetjes: 'Bloemetjes', tuinbroek: 'Tuinbroek', leer: 'Leren jack', regenjas: 'Regenjas', trenchcoat: 'Trenchcoat', badjas: 'Badjas', tuniek: 'Tuniek', voetbal: 'Voetbal', wielrenner: 'Wielrenner', judo: 'Judo', kok: 'Kok', politie: 'Politie', bouwvakker: 'Bouwvakker', piloot: 'Piloot', smoking: 'Smoking', piraat: 'Piraat', tovenaar: 'Tovenaar', superheld: 'Superheld', vampier: 'Vampier', astronaut: 'Astronaut', ridder: 'Harnas', koninklijk: 'Mantel', prinses: 'Prinses', kerst: 'Kerst', cowboy: 'Cowboy', clown: 'Clown', skelet: 'Skelet', mummie: 'Mummie', dierenpak: 'Dierenpak' },
+  hoed: { kapitein: 'Kapitein', strohoed: 'Strohoed', vilthoed: 'Vilthoed', pet: 'Pet', helm: 'Brandweerhelm', petachter: 'Pet achterstevoren', zonneklep: 'Zonneklep', muts: 'Muts', bontmuts: 'Bontmuts', baret: 'Baret', bolhoed: 'Bolhoed', hogehoed: 'Hoge hoed', vissershoed: 'Vissershoedje', zuidwester: 'Zuidwester', cowboy: 'Cowboyhoed', sombrero: 'Sombrero', detective: 'Detective', fez: 'Fez', tulband: 'Tulband', hoofddoek: 'Hoofddoek', bandana: 'Bandana', badmuts: 'Badmuts', koksmuts: 'Koksmuts', politie: 'Politiepet', bouwhelm: 'Bouwhelm', fietshelm: 'Fietshelm', afgestudeerd: 'Geslaagd', feesthoed: 'Feesthoedje', kerstmuts: 'Kerstmuts', propeller: 'Propellerpet', kroon: 'Kroon', piraat: 'Piraat', tovenaar: 'Tovenaar', heks: 'Heks', viking: 'Viking', ridder: 'Ridder', astronaut: 'Astronaut', nar: 'Nar', beer: 'Beer', kat: 'Kat', konijn: 'Konijn', kikker: 'Kikker', haai: 'Haai', dino: 'Dino', eenhoorn: 'Eenhoorn', koe: 'Koe', pinguin: 'Pinguïn' },
+  versiering: { strik: 'Strik', haarband: 'Haarband', zweetband: 'Zweetband', speldje: 'Speldje', bloem: 'Bloem', bloemenkrans: 'Bloemenkrans', tiara: 'Tiara', zonnebril: 'Zonnebril in het haar', oorwarmers: 'Oorwarmers', veer: 'Band met veer', kattenoren: 'Kattenoren', konijnenoren: 'Konijnenoren', muizenoren: 'Muizenoren', duivelshoorns: 'Hoorntjes', gewei: 'Gewei', aureool: 'Aureool', antennes: 'Antennes' },
+  extra: { pleister: 'Pleister', moedervlek: 'Moedervlek', litteken: 'Litteken', ooglapje: 'Ooglapje', monocle: 'Monocle', heldenmasker: 'Heldenmasker', mondkapje: 'Mondkapje', clownsneus: 'Clownsneus', snorharen: 'Snorharen', tijger: 'Tijger', strepen: 'Strepen', sterren: 'Sterren', vampiertanden: 'Vampiertanden', pijp: 'Pijp', lolly: 'Lolly', roos: 'Roos', snorkel: 'Snorkel' },
 };
-const GROEPEN = ['Hoofd', 'Haar', 'Ogen', 'Neus en mond', 'Bril en baard', 'Kleding', 'Hoed', 'Achtergrond'] as const;
+const HOED: readonly string[] = ONDERDELEN.hoed;
+/** Wat een kostuum vervangt. */
+const KAAL: Partial<Uiterlijk> = { hoed: undefined, hoedkleur: undefined, versiering: undefined, versieringkleur: undefined, extra: undefined, rugzak: undefined, headset: undefined };
+const GROEPEN = ['Hoofd', 'Haar', 'Ogen', 'Neus en mond', 'Bril en baard', 'Kleding', 'Hoed', 'Versiering', 'Verkleden', 'Achtergrond'] as const;
 
 export function Avatarmaker({ u, zet, familie, id }: { u: Uiterlijk; zet: (u: Uiterlijk) => void; familie: Familie; id: string }) {
   const [groep, setGroep] = useState<(typeof GROEPEN)[number]>('Hoofd');
@@ -25,8 +31,8 @@ export function Avatarmaker({ u, zet, familie, id }: { u: Uiterlijk; zet: (u: Ui
   const pas = (d: Partial<Uiterlijk>) => { setVorige(null); zet({ ...u, ...d }); };
 
   /** Elke keuze laat het eigen gezicht zien met alleen dat onderdeel veranderd. */
-  const vorm = (titel: string, k: keyof typeof ONDERDELEN, geen?: string) => {
-    const opties: (string | undefined)[] = [...(geen ? [undefined] : []), ...ONDERDELEN[k]];
+  const vorm = (titel: string, k: keyof typeof ONDERDELEN, geen?: string, alleen?: readonly string[]) => {
+    const opties: (string | undefined)[] = [...(geen ? [undefined] : []), ...(alleen ?? ONDERDELEN[k])];
     return (
       <Blok titel={titel}>
         <div className="vormen">
@@ -39,7 +45,7 @@ export function Avatarmaker({ u, zet, familie, id }: { u: Uiterlijk; zet: (u: Ui
       </Blok>
     );
   };
-  const kleur = (titel: string, k: 'huid' | 'haar' | 'kleur' | 'hoedkleur' | 'oogkleur' | 'oorbel' | 'ketting' | 'achtergrond', lijst: readonly (readonly [string, string])[], geen?: string) => {
+  const kleur = (titel: string, k: 'huid' | 'haar' | 'kleur' | 'hoedkleur' | 'versieringkleur' | 'oogkleur' | 'oorbel' | 'ketting' | 'achtergrond', lijst: readonly (readonly [string, string])[], geen?: string) => {
     const nu = u[k];
     // Een kleur uit een ingelezen bestand hoeft niet in de lijst te staan.
     const alle = nu && !lijst.some(([h]) => h === nu) ? [...lijst, [nu, 'eigen kleur'] as const] : lijst;
@@ -67,12 +73,21 @@ export function Avatarmaker({ u, zet, familie, id }: { u: Uiterlijk; zet: (u: Ui
       {groep === 'Hoofd' && <>{vorm('Vorm', 'hoofd')}{kleur('Huid', 'huid', HUID)}
         <Blok titel="Houding"><div className="keuzes">{[[-1, 'Naar links'], [0, 'Rechtop'], [1, 'Naar rechts']].map(([s, t]) => <button key={t} aria-pressed={s === scheef} onClick={() => pas({ scheef: (s as number) * 4 })}>{t}</button>)}</div></Blok>
         <div className="instellingen">{schakel('blos', 'Blosjes')}{schakel('sproeten', 'Sproeten')}</div></>}
-      {groep === 'Haar' && <>{vorm('Kapsel', 'kapsel')}{kleur('Haarkleur, ook voor de baard', 'haar', HAAR)}</>}
-      {groep === 'Ogen' && <>{vorm('Ogen', 'ogen')}{u.ogen === 'amandel' && kleur('Oogkleur', 'oogkleur', OOG)}{u.hoed ? <p className="klein">De wenkbrauwen zitten nu onder de hoed.</p> : vorm('Wenkbrauwen', 'wenkbrauwen')}</>}
+      {groep === 'Haar' && <>{u.hoed && haarRand(u.hoed) > 100 && <p className="klein">Het haar zit nu helemaal onder de {NAAM.hoed![u.hoed]!.toLowerCase()}.</p>}{vorm('Kapsel', 'kapsel')}{kleur('Haarkleur, ook voor de baard', 'haar', HAAR)}</>}
+      {groep === 'Ogen' && <>{vorm('Ogen', 'ogen')}{u.ogen === 'amandel' && kleur('Oogkleur', 'oogkleur', OOG)}{u.hoed && haarRand(u.hoed) >= 28 && haarRand(u.hoed) < 100 ? <p className="klein">De wenkbrauwen zitten nu onder de hoed.</p> : vorm('Wenkbrauwen', 'wenkbrauwen')}</>}
       {groep === 'Neus en mond' && <>{vorm('Neus', 'neus')}{vorm('Mond', 'mond')}{u.baard === 'vol' && <p className="klein">Achter een volle baard zie je weinig van de mond.</p>}</>}
       {groep === 'Bril en baard' && <>{vorm('Bril', 'bril', 'Geen')}{vorm('Baard', 'baard', 'Geen')}</>}
       {groep === 'Kleding' && <>{vorm('Kleding', 'kleding')}{kleur('Kleur', 'kleur', STOF)}{kleur('Oorbellen', 'oorbel', STOF, 'Geen')}{kleur('Ketting', 'ketting', SIERAAD, 'Geen')}{u.ketting && vorm('Soort ketting', 'kettingvorm')}</>}
-      {groep === 'Hoed' && <>{vorm('Hoed', 'hoed', 'Geen')}{u.hoed && kleur('Kleur', 'hoedkleur', STOF)}<div className="instellingen">{schakel('headset', 'Headset')}{schakel('rugzak', 'Rugzak')}</div></>}
+      {groep === 'Hoed' && <>{u.hoed && kleur('Kleur', 'hoedkleur', STOF)}{vorm('Hoeden, petten en mutsen', 'hoed', 'Geen', HOED.slice(0, HOED.indexOf('koksmuts')))}{vorm('Beroepen en verkleden', 'hoed', undefined, HOED.slice(HOED.indexOf('koksmuts'), HOED.indexOf('beer')))}{vorm('Dieren', 'hoed', undefined, HOED.slice(HOED.indexOf('beer')))}<div className="instellingen">{schakel('headset', 'Headset')}{schakel('rugzak', 'Rugzak')}</div></>}
+      {groep === 'Versiering' && <>{vorm('Op het gezicht', 'extra', 'Niets')}{u.hoed ? <p className="klein">Versiering in het haar zie je alleen zonder hoed.</p> : <>{vorm('In het haar', 'versiering', 'Niets')}{u.versiering && u.versiering !== 'zonnebril' && kleur('Kleur', 'versieringkleur', STOF)}</>}</>}
+      {groep === 'Verkleden' && (
+        <Blok titel="Een heel kostuum in één keer">
+          <div className="vormen">
+            {KOSTUUMS.map((c) => <button key={c.naam} onClick={() => { setVorige(vorige ?? u); zet({ ...u, ...KAAL, ...c.u }); }}><Avatar u={{ ...u, ...KAAL, ...c.u }} /><span>{c.naam}</span></button>)}
+          </div>
+          <p className="klein">Het gezicht en het haar blijven hetzelfde. Spijt? Tik onderaan op “Zet terug”.</p>
+        </Blok>
+      )}
       {groep === 'Achtergrond' && <>{kleur('Eigen kleur', 'achtergrond', GROND)}<p className="klein">Op het grote bord zijn notities stippen in deze kleur. Kies er een die nog niemand heeft.</p></>}
       <div className="knoppen onderaan">
         <button className="knop rustig" onClick={() => { setVorige(vorige ?? u); zet(willekeurigUiterlijk(`${Date.now()}`, u.achtergrond)); }}>Verras me</button>

@@ -14,7 +14,7 @@ const kleur = (x: unknown): x is string => typeof x === 'string' && /^#[0-9a-f]{
 
 export const MAX = { leden: 40, naam: 16, kant: 30, bijnaam: 24, beroep: 30, tekst: 160, dier: 12, dieren: 8, voorwerp: 24, voorwerpen: 20, titel: 32, boodschap: 300, feesten: 60 };
 const VERPLICHT = ['hoofd', 'kapsel', 'wenkbrauwen', 'ogen', 'neus', 'mond', 'kleding'] as const;
-const VRIJ = ['bril', 'baard', 'hoed', 'kettingvorm'] as const;
+const VRIJ = ['bril', 'baard', 'hoed', 'kettingvorm', 'versiering', 'extra'] as const;
 
 export function leesUiterlijk(x: unknown): Uiterlijk {
   if (!isLos(x)) throw new Error('Een avatar ontbreekt.');
@@ -23,7 +23,7 @@ export function leesUiterlijk(x: unknown): Uiterlijk {
     if (!kleur(x[k])) throw new Error('Een avatar heeft een onbekende kleur.');
     uit[k] = x[k];
   }
-  for (const k of ['hoedkleur', 'oorbel', 'oogkleur', 'ketting']) if (kleur(x[k])) uit[k] = x[k];
+  for (const k of ['hoedkleur', 'versieringkleur', 'oorbel', 'oogkleur', 'ketting']) if (kleur(x[k])) uit[k] = x[k];
   for (const k of VERPLICHT) {
     if (!(ONDERDELEN[k] as readonly unknown[]).includes(x[k])) throw new Error('Een avatar heeft een onbekend onderdeel.');
     uit[k] = x[k];
