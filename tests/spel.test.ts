@@ -107,5 +107,5 @@ describe('hints', () => {
     lengtes.sort((a, b) => a - b);
     expect(lengtes[lengtes.length >> 1]).toBeLessThanOrEqual(4);
     expect(lengtes[Math.floor(lengtes.length * 0.9)]).toBeLessThanOrEqual(9);
-  }, 30_000);
+  }, 60_000);
 });

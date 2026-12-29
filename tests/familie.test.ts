@@ -44,8 +44,8 @@ describe('kleine en grote families', () => {
   it('zegt wat er ontbreekt en verdeelt anders altijd', () => {
     expect(watOntbreekt(met(0, 0), 5)).toContain('dader');
     expect(watOntbreekt(met(1, 0), 5)).toContain('slachtoffer');
-    expect(watOntbreekt(met(1, 1), 8)).toBe('Er zijn nog 2 personen nodig voor 8×8.');
-    expect(watOntbreekt(met(2, 1), 8)).toBe('Er is nog 1 persoon nodig voor 8×8.');
+    expect(watOntbreekt(met(1, 1), 10)).toBe('Er zijn nog 3 personen nodig voor 10×10.');
+    expect(watOntbreekt(met(1, 1), 8)).toBe('Er is nog 1 persoon nodig voor 8×8.');
     for (const [a, b] of [[1, 0], [1, 1], [2, 1], [3, 2], [6, 6], [9, 1]] as const)
       for (const n of [5, 6, 7, 8, 10])
         for (let beurt = 0; beurt < 30; beurt++) {
@@ -65,7 +65,7 @@ describe('kleine en grote families', () => {
     }
   });
   it('geeft nieuwe mensen een eigen kleur zolang die er is', () => {
-    const f = met(6, 6);
+    const f = met(6, 5);
     expect(new Set([...f.leden, ...f.gasten].map((l) => l.uiterlijk.achtergrond)).size).toBe(GROND.length);
     expect(GROND.map(([k]) => k)).toContain(vrijeGrond(f));
   });
@@ -85,7 +85,7 @@ describe('lopende zaken', () => {
   it('blijven speelbaar als iemand of de hele familie weg is', () => {
     const leeg: Familie = { kanten: { A: 'x', B: 'y' }, leden: [], gasten: [], huisdieren: [], voorwerpen: [], feesten: [], locaties: [] };
     expect(actueel(b, leeg)).toEqual(b);
-    expect(actueel(undefined, leeg).personen).toHaveLength(14);
+    expect(actueel(undefined, leeg).personen).toHaveLength(15);
   });
 });
 

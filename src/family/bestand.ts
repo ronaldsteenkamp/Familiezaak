@@ -2,7 +2,9 @@ import type { Kant } from '../engine/model.ts';
 import { foutenIn, GRENS, kanOp, pastGat, VLOEREN, voegLocaties, type EigenKamer, type EigenLocatie } from '../scenes/eigen.ts';
 import { KLEINSTE, NIVEAU_VAN } from '../scenes/niveaus.ts';
 import { HUISDIEREN, VOORWERPEN, voorwerpSoort } from '../scenes/voorwerpen.ts';
+import { DEMOFAMILIE } from './demo.ts';
 import { LEEG_PROFIEL, type EigenVoorwerp, type Familie, type Familielid, type Feest, type Huisdier } from './model.ts';
+import { DUIKER } from './rolverdeling.ts';
 import { kenmerkenVan, ONDERDELEN, type Uiterlijk } from './uiterlijk.ts';
 
 type Los = Record<string, unknown>;
@@ -133,6 +135,9 @@ export function leesFamilie(x: unknown): Familie {
   if (x.leden.length > MAX.leden || x.gasten.length > 12) throw new Error('Er staan te veel mensen in dit bestand.');
   const leden = x.leden.map((l) => leesLid(l, false));
   const gasten = x.gasten.map((l) => leesLid(l, true));
+  // Families van voor de duiker krijgen hem er vanzelf bij.
+  const duiker = DEMOFAMILIE.gasten.find((l) => l.id === DUIKER)!;
+  if (gasten.length && gasten.length < 12 && ![...leden, ...gasten].some((l) => l.id === DUIKER)) gasten.push(structuredClone(duiker));
   const ids = [...leden, ...gasten].map((l) => l.id);
   if (new Set(ids).size !== ids.length) throw new Error('Iemand staat dubbel in dit bestand.');
   const locaties = leesLocaties(x.locaties);

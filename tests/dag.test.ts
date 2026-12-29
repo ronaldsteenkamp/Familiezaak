@@ -48,12 +48,12 @@ describe('dagelijkse zaak', () => {
     expect(Math.max(...jaar.map((z) => z.n))).toBe(7);
   });
   it('wordt nooit kleiner dan 7 bij 7, en zegt het als de familie te klein is', () => {
-    const zeven: Familie = { ...DEMOFAMILIE, leden: DEMOFAMILIE.leden.slice(3, 6) };
+    const zeven: Familie = { ...DEMOFAMILIE, leden: DEMOFAMILIE.leden.slice(3, 5) };
     expect(dagelijkseZaak(zeven, 'v', '2026-12-30').n).toBe(7);
     const feest: Feest = { id: 'f', datum: '01-01', voor: '', titel: '', boodschap: '', locatie: 'tuin', n: 10, toon: 'mild' };
     expect(feestzaak(zeven, feest, '2027-01-01').n).toBe(7);
     expect(feestzaak(DEMOFAMILIE, { ...feest, n: 5 }, '2027-01-01').n).toBe(7);
-    expect(() => dagelijkseZaak({ ...zeven, leden: zeven.leden.slice(1) }, 'v', '2026-12-30')).toThrow('nodig voor 7×7');
+    expect(() => dagelijkseZaak({ ...zeven, gasten: zeven.gasten.slice(1) }, 'v', '2026-12-30')).toThrow('nodig voor 7×7');
   });
 });
 

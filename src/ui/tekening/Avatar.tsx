@@ -152,7 +152,7 @@ const OnderHoed = ({ hoed, children }: { hoed: Uiterlijk['hoed']; children: Reac
 function Kleding({ u }: { u: Uiterlijk }) {
   const huid2 = meng(u.huid, '#7a3b2a', 0.14);
   const nek = <V k={huid2} p={[[41, 66], [41, 66], [42, 82], [36, 90], [50, 98], [65, 90], [60, 82], [61, 66], [61, 66]]} />;
-  if (u.kleding in PAKKEN) return PAKKEN[u.kleding as NieuwPak].t(u.kleur, nek);
+  if (u.kleding in PAKKEN) return PAKKEN[u.kleding as NieuwPak].t(u.kleur, nek, huid2);
   switch (u.kleding) {
     case 'trui':
       return <>{nek}<V k={u.kleur} p={ROMP} /><V k={meng(u.kleur, '#000000', 0.12)} d={2.2} p={[[37, 82], [50, 86], [64, 81], [67, 88], [50, 94], [34, 89]]} /><L d={1.8} p={[[26, 97], [22, 105]]} /><L d={1.8} p={[[77, 97], [80, 105]]} /></>;
@@ -381,10 +381,10 @@ const BLOK: Punten = [[29, 43], [29, 43], [49, 43.5], [49, 43.5], [48, 58], [48,
 const LEES: Punten = [[31, 54], [31, 54], [49, 54], [49, 54], [46, 60.5], [40, 62], [34, 60.5]];
 const SKI: Punten = [[24, 42], [37, 38.5], [50.5, 40.5], [50.5, 40.5], [50.5, 57], [50.5, 57], [44, 61.5], [31, 61], [25, 55]];
 const twee = (p: Punten, y = -0.6): [Punten, Punten] => [p, schuif(spiegel(p), 1, y)];
-const GLAZEN = { groot: [rond(39, 51.5, 11, 11), rond(62, 50.8, 11, 11)], zeshoek: twee(ZES), lees: twee(LEES), piloot: twee(PILOOT), zon: [rond(39.5, 51, 10, 9), rond(61.5, 50.3, 10, 9)], hartjes: twee(HART), sterren: twee(STER), driedee: twee(BLOK), ski: twee(SKI, 0) };
+const GLAZEN = { groot: [rond(39, 51.5, 11, 11), rond(62, 50.8, 11, 11)], zeshoek: twee(ZES), lees: twee(LEES), piloot: twee(PILOOT), zon: [rond(39.5, 51, 10, 9), rond(61.5, 50.3, 10, 9)], hartjes: twee(HART), sterren: twee(STER), driedee: twee(BLOK), ski: twee(SKI, 0), duikbril: twee(SKI, 0), zwembril: [rond(40, 51, 8.6, 6.6), rond(61, 50.2, 8.5, 6.6)] };
 /** Kleur links, kleur rechts en hoe dicht het glas is. */
-const GETINT: Partial<Record<string, [string, string, number]>> = { piloot: ['#5b6b58', '#5b6b58', 0.72], zon: ['#2a222c', '#2a222c', 0.9], hartjes: ['#e8657f', '#e8657f', 0.55], sterren: ['#f0cf5a', '#f0cf5a', 0.5], driedee: ['#cf3f33', '#3f7fc4', 0.6], ski: ['#d98441', '#d98441', 0.72] };
-const BRILKLEUR: Partial<Record<string, string>> = { piloot: '#a5803f', lees: '#8c2f45', hartjes: '#b03050', sterren: '#a5803f', driedee: '#8d8690', groot: '#5b3a28' };
+const GETINT: Partial<Record<string, [string, string, number]>> = { piloot: ['#5b6b58', '#5b6b58', 0.72], zon: ['#2a222c', '#2a222c', 0.9], hartjes: ['#e8657f', '#e8657f', 0.55], sterren: ['#f0cf5a', '#f0cf5a', 0.5], driedee: ['#cf3f33', '#3f7fc4', 0.6], ski: ['#d98441', '#d98441', 0.72], duikbril: ['#9fd0dc', '#9fd0dc', 0.42], zwembril: ['#5f8fb0', '#5f8fb0', 0.5] };
+const BRILKLEUR: Partial<Record<string, string>> = { piloot: '#a5803f', lees: '#8c2f45', hartjes: '#b03050', sterren: '#a5803f', driedee: '#8d8690', groot: '#5b3a28', duikbril: '#2f4668', zwembril: '#b9503f' };
 function Bril({ u, deel, stand }: { u: Uiterlijk; deel: 'glas' | 'montuur'; stand: Uitdrukking }) {
   if (!u.bril) return null;
   const kat: Punten = [[27, 41], [27, 41], [40, 43], [49.5, 46], [48, 56], [40, 60], [32, 56]];
@@ -538,6 +538,8 @@ export const AvatarTekening = memo(function AvatarTekening({ u, stand = 'neutraa
       <g transform={u.scheef ? `rotate(${u.scheef} 50 70)` : undefined}>
         {haarRand(u.hoed) < 100 && haar.schouder?.map((p, i) => <V key={i} k={u.haar} d={2.2} p={p} />)}
         {!OREN_BEDEKT.has(u.kapsel) && haarRand(u.hoed) < 100 && [oor, spiegel(oor)].map((p, i) => <V key={i} k={meng(u.huid, '#7a3b2a', 0.1)} p={p} />)}
+        {/* Voering van een capuchon: anders zie je naast een smal gezicht de achtergrond. */}
+        {haarRand(u.hoed) > 100 && <path d={vlak(rond(50, 56, 27, 30, 12))} fill={meng(u.hoedkleur ?? '#8d8690', '#000000', 0.55)} />}
         <V k={u.huid} p={hoofd} />
         {HOGE_HAARLIJN.has(u.kapsel) && <path d={vlak(rek(VOORHOOFD, 1 + (f - 1) * 0.6))} fill={u.huid} />}
         {u.blos && [35, 66].map((x) => <ellipse key={x} cx={50 + (x - 50) * Math.min(1, f * 0.97) + (f < 1 ? (x < 50 ? 3 : -3) : 0)} cy={x < 50 ? 61.5 : 61} rx="6" ry="4" fill={wang} opacity="0.28" />)}

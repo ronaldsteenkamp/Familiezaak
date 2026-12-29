@@ -19,7 +19,7 @@ export const LOCATIES = {
       L: k('logeerhut', 'de'),
       M: k('machinekamer', 'de'),
       D: k('dek', 'het', 'op', true),
-      W: k('water', 'het', 'in', true),
+      W: { ...k('water', 'het', 'in', true), water: true },
     },
   },
   huisA: {
@@ -75,7 +75,7 @@ export const LOCATIES = {
       K: k('kerker', 'de'),
       E: k('keuken', 'de'),
       B: k('binnenplaats', 'de', 'op', true),
-      G: k('slotgracht', 'de', 'in', true),
+      G: { ...k('slotgracht', 'de', 'in', true), water: true },
     },
   },
   camping: {
@@ -87,7 +87,7 @@ export const LOCATIES = {
       V: k('voortent', 'de'),
       K: k('kampvuurplek', 'de', 'op', true),
       S: k('speelveld', 'het', 'op', true),
-      M: k('meertje', 'het', 'in', true),
+      M: { ...k('meertje', 'het', 'in', true), water: true },
     },
   },
   museum: {

@@ -287,7 +287,7 @@ test('eerst het verhaal, met de klok stil, en later terug te lezen', async ({ pa
 
 test('tik op een foto voor het verhaal van een verzonnen personage', async ({ page: p }, info) => {
   await p.goto('/#/familie');
-  await expect(p.locator('[data-personage]')).toHaveCount(14);
+  await expect(p.locator('[data-personage]')).toHaveCount(15);
   await p.locator('[data-personage="hendrika"]').click();
   await expect(p.getByRole('dialog')).toContainText('vier-op-een-rij');
   await p.waitForTimeout(300);

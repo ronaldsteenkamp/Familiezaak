@@ -1,12 +1,12 @@
 import { algemeneFeiten, gewicht, wareFeiten } from './clues.ts';
 import { redeneer, type Uitkomst } from './deduce.ts';
 import type { Aanwijzing, Kaart, Niveau, PersoonsFeit, Puzzel, Speler, Zaak } from './model.ts';
-import { geldigeOpstelling, genoemde, isBegaanbaar, paarFeit, plekFeit } from './rules.ts';
+import { geldigeOpstelling, genoemde, isBegaanbaar, isWater, paarFeit, plekFeit } from './rules.ts';
 import { maakRng, type Rng } from './rng.ts';
 import { zoekOplossingen } from './solver.ts';
 
 /** Ophogen bij elke wijziging die een andere zaak kan opleveren. */
-export const GENERATOR_VERSIE = 2;
+export const GENERATOR_VERSIE = 3;
 
 export type Opdracht = {
   seed: string;
@@ -15,6 +15,8 @@ export type Opdracht = {
   spelers: Speler[];
   slachtoffer: string;
   dader: string;
+  /** Wie er in het water hoort te staan. */
+  duiker?: string;
   wapen: string;
   maxPogingen?: number;
   /** Soorten die op deze kaart een andere soort zijn geworden, nodig voor reservezaken. */
@@ -23,7 +25,7 @@ export type Opdracht = {
 
 type Basis = Omit<Puzzel, 'aanwijzingen'>;
 
-export function maakOpstelling(p: Basis, dader: string, rng: Rng): number[] | null {
+export function maakOpstelling(p: Basis, dader: string, rng: Rng, duiker?: string): number[] | null {
   const { kaart, spelers } = p;
   const { n } = kaart;
   const plekken: number[] = [];
@@ -43,11 +45,13 @@ export function maakOpstelling(p: Basis, dader: string, rng: Rng): number[] | nu
   if (!vul(0)) return null;
 
   const perKamer = kaart.kamers.map((_, i) => plekken.filter((c) => kaart.kamerVan[c] === i));
-  const tweetallen = perKamer.filter((c) => c.length === 2);
+  const nat = duiker ? plekken.filter((c) => isWater(kaart, c)) : [];
+  const tweetallen = perKamer.filter((c) => c.length === 2 && (!duiker || nat.some((x) => !c.includes(x))));
   if (!tweetallen.length) return null;
   const [a, b] = rng.schud(rng.kies(tweetallen));
-  const rest = rng.schud(plekken.filter((c) => c !== a && c !== b));
-  const pos = spelers.map((s) => (s.id === p.slachtoffer ? a! : s.id === dader ? b! : rest.pop()!));
+  const duikt = duiker ? rng.kies(nat.filter((c) => c !== a && c !== b)) : -1;
+  const rest = rng.schud(plekken.filter((c) => c !== a && c !== b && c !== duikt));
+  const pos = spelers.map((s) => (s.id === p.slachtoffer ? a! : s.id === dader ? b! : s.id === duiker ? duikt : rest.pop()!));
   return geldigeOpstelling(p, pos) ? pos : null;
 }
 
@@ -65,7 +69,7 @@ export function maakZaak(o: Opdracht): Zaak | null {
   const rng = maakRng(`${o.seed}|${kaart.id}|${niveau}|v${GENERATOR_VERSIE}`);
   const basis: Basis = { kaart, spelers, slachtoffer: o.slachtoffer };
   for (let poging = 0; poging < (o.maxPogingen ?? 150); poging++) {
-    const pos = maakOpstelling(basis, o.dader, rng);
+    const pos = maakOpstelling(basis, o.dader, rng, o.duiker);
     const gevonden = pos && kiesAanwijzingen(basis, pos, niveau, rng);
     if (!pos || !gevonden) continue;
     const { aanwijzingen, uitkomst } = gevonden;

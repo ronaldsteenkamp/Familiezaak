@@ -9,7 +9,7 @@ import { HUISDIEREN, VOORWERPEN, voorwerpSoort, type VoorwerpSoort } from './voo
 export const VLOEREN = ['visgraat', 'planken', 'tegels', 'mozaiek', 'blauw', 'roze', 'lila', 'geel', 'stipjes', 'baksteen', 'staal', 'klinkers', 'gras', 'aarde', 'tent', 'water', 'sneeuw'] as const;
 export type VloerId = (typeof VLOEREN)[number];
 
-export type EigenKamer = Required<Omit<Kamer, 'vloer'>> & { vloer: VloerId };
+export type EigenKamer = Required<Omit<Kamer, 'vloer' | 'water'>> & { vloer: VloerId };
 export type Ding = { soort: string; cellen: number[] };
 /** Een deur tussen twee buitenruimtes wordt vanzelf een hekje. */
 export type Gat = { soort: 'deur' | 'raam'; as: 'h' | 'v'; r: number; k: number };

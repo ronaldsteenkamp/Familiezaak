@@ -13,6 +13,8 @@ export type Kamer = {
   /** "in de keuken", "op het dek" */
   voorzetsel: 'in' | 'op';
   buiten?: boolean;
+  /** Hier staat bij voorkeur een duiker. */
+  water?: boolean;
   /** Alleen bij een eigen locatie; anders kiest de tekening. */
   vloer?: string;
 };

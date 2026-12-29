@@ -60,6 +60,10 @@ export const PERSONAGES: Record<string, Personage> = {
     'De taartbezorger komt op de fiets en heeft in vier jaar maar één taart laten vallen. Dat was de bruidstaart van zijn eigen baas. Hij werkt daar nog, maar mag niet meer door de voordeur.',
     'Hij wacht altijd tot de taart wordt aangesneden, voor het geval er een stuk over is. Er is nooit een stuk over. Toch blijft hij het proberen. Zijn helm houdt hij op, dan kan hij snel weg.',
   ] },
+  duiker: { rol: 'Gastrol. Komt zelden uit het water', verhaal: [
+    'De duiker werd elf jaar geleden gebeld voor een trouwring in de gracht. Die is nooit gevonden. Wel vier fietsen, een waterkoker en het gebit van een notaris. Sindsdien duikt hij overal waar water is.',
+    'Op feestjes blijft hij liever in de vijver. Daar vraagt niemand wat hij voor werk doet. De schipper zwaait altijd naar hem, maar durft niet te kijken.',
+  ] },
 };
 
 const DEMONAAM = new Map([...DEMOFAMILIE.leden, ...DEMOFAMILIE.gasten].map((l) => [l.id, l.naam]));

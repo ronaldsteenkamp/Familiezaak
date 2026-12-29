@@ -2,7 +2,7 @@ import type { Opdracht } from '../engine/generate.ts';
 import type { Zaak } from '../engine/model.ts';
 import { maakBezetting } from '../family/bezetting.ts';
 import type { Familie } from '../family/model.ts';
-import { kiesWapen, type Rolverdeling } from '../family/rolverdeling.ts';
+import { kiesWapen, metDuiker, type Rolverdeling } from '../family/rolverdeling.ts';
 import { bewaar, laad } from '../opslag/opslag.ts';
 import { kiesAankleding, kleedAan } from '../scenes/aankleding.ts';
 import { kaartVoor } from '../scenes/eigen.ts';
@@ -27,7 +27,7 @@ export async function maakSpel({ familie, locatie, n, toon, rollen, seed, wapen,
   const basis = kaartVoor(familie, locatie, n);
   const aankleding = kiesAankleding(familie, basis, seed);
   const kaart = kleedAan(basis, aankleding);
-  const zaak = await maak({ seed, kaart, niveau: NIVEAU_VAN[n]!, ...rollen, wapen: wapen ?? kiesWapen(kaart, seed), vervangen: aankleding.vervangen });
+  const zaak = await maak({ seed, kaart, niveau: NIVEAU_VAN[n]!, ...metDuiker(rollen, familie, basis, seed), wapen: wapen ?? kiesWapen(kaart, seed), vervangen: aankleding.vervangen });
   // Dezelfde dag nog een keer: dan ligt de zaak er al, met je voortgang.
   if (dag && (await laad(zaak.id))) return zaak.id;
   const spel: Spel = { ...nieuwSpel(zaak, toon, Date.now(), maakBezetting(familie, zaak.spelers.map((s) => s.id))), aankleding, ...(basis.naam && { kaart: basis }), eigen, dag };

@@ -38,8 +38,13 @@ test('eigen familie invoeren, spelen, wijzigen en verwijderen', async ({ page: p
     await p.getByRole('switch', { name: 'Mag de dader zijn' }).uncheck();
     await p.getByRole('button', { name: 'Terug naar de familie' }).click();
   }
+  // De taartbezorger blijft thuis, dus voor het grootste bord is er iemand te weinig.
+  await p.locator('[data-lid="taartbezorger"]').click();
+  await p.getByRole('button', { name: 'Gegevens' }).click();
+  await p.getByRole('switch', { name: 'Doet mee' }).uncheck();
+  await p.getByRole('button', { name: 'Terug naar de familie' }).click();
   await p.reload();
-  await expect(p.locator('[data-lid]')).toHaveCount(9);
+  await expect(p.locator('[data-lid]')).toHaveCount(10);
   await p.getByRole('button', { name: 'Terug naar het album' }).click();
   await p.getByRole('button', { name: 'Open een nieuwe zaak' }).click();
   await expect(p.getByText('Er is nog 1 persoon nodig voor 10×10.')).toBeVisible();
@@ -64,7 +69,7 @@ test('eigen familie invoeren, spelen, wijzigen en verwijderen', async ({ page: p
   await p.getByRole('button', { name: 'Gegevens' }).click();
   await p.getByRole('button', { name: 'Verwijder Schets' }).click();
   await p.getByRole('button', { name: 'Verwijder', exact: true }).click();
-  await expect(p.locator('[data-lid]')).toHaveCount(8);
+  await expect(p.locator('[data-lid]')).toHaveCount(9);
   await p.goto(zaak);
   await expect(p.locator('[data-wie]')).toHaveCount(7);
   await p.locator('[data-wie]', { hasText: 'Testje' }).click();

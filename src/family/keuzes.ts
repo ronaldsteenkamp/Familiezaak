@@ -70,7 +70,11 @@ export const KOSTUUMS: readonly { naam: string; u: Partial<Uiterlijk> }[] = [
   { naam: 'Politie', u: { hoed: 'politie', hoedkleur: '#2f4668', kleding: 'politie', kleur: '#2f4668' } },
   { naam: 'Bouwvakker', u: { hoed: 'bouwhelm', hoedkleur: '#e3b32f', kleding: 'bouwvakker', kleur: '#e8842f' } },
   { naam: 'Piloot', u: { hoed: 'kapitein', hoedkleur: '#2f4668', kleding: 'piloot', kleur: '#2f4668', bril: 'piloot' } },
-  { naam: 'Duiker', u: { bril: 'ski', extra: 'snorkel', kleding: 'wielrenner', kleur: '#34303a' } },
+  { naam: 'Duiker', u: { hoed: 'duikkap', hoedkleur: '#34303a', bril: 'duikbril', extra: 'snorkel', kleding: 'duikpak', kleur: '#5f8fb0' } },
+  { naam: 'Zwemmer', u: { hoed: 'badmuts', hoedkleur: '#5f8fb0', bril: 'zwembril', kleding: 'badpak', kleur: '#35507a' } },
+  { naam: 'Badgast', u: { hoed: 'strohoed', kleding: 'streepbadpak', kleur: '#b9503f' } },
+  { naam: 'Zwembad', u: { bril: 'zwembril', kleding: 'zwembroek', kleur: '#e3b32f' } },
+  { naam: 'Surfer', u: { bril: 'zon', kleding: 'zwemshirt', kleur: '#3f8784' } },
   { naam: 'Galant', u: { hoed: 'hogehoed', hoedkleur: '#34303a', kleding: 'smoking', kleur: '#34303a', extra: 'monocle' } },
   { naam: 'Geslaagd', u: { hoed: 'afgestudeerd', hoedkleur: '#34303a', kleding: 'tovenaar', kleur: '#34303a' } },
 ];

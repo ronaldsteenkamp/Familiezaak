@@ -1,9 +1,32 @@
 import type { Kaart, Speler } from '../engine/model.ts';
+import { isBegaanbaar, isWater } from '../engine/rules.ts';
 import { maakRng, type Rng } from '../engine/rng.ts';
 import { WAPENS } from '../scenes/voorwerpen.ts';
 import type { Familie, Familielid } from './model.ts';
 
-export type Rolverdeling = { spelers: Speler[]; slachtoffer: string; dader: string };
+export type Rolverdeling = { spelers: Speler[]; slachtoffer: string; dader: string; /** Zelf gekozen, dus niet te vervangen. */ vast?: string[]; duiker?: string };
+
+export const DUIKER = 'duiker';
+/** Is er een rij of kolom waar je alleen in het water kunt staan? Dan moet er altijd iemand in. */
+export function moetTeWater(kaart: Kaart): boolean {
+  const lijn = Array.from({ length: kaart.n }, (_, i) => i);
+  return lijn.some((i) => [(j: number) => i * kaart.n + j, (j: number) => j * kaart.n + i].some((cel) => lijn.map(cel).filter((c) => isBegaanbaar(kaart, c)).every((c) => isWater(kaart, c))));
+}
+/** Moet er iemand het water in, dan komt de duiker in de plaats van iemand zonder rol. */
+export function metDuiker(r: Rolverdeling, familie: Familie, kaart: Kaart, seed: string): Rolverdeling {
+  const duiker = familie.gasten.find((l) => l.id === DUIKER && l.doetMee);
+  if (!duiker || !moetTeWater(kaart)) return r;
+  if (r.spelers.some((s) => s.id === DUIKER)) return { ...r, duiker: DUIKER };
+  const vrij = r.spelers.filter((s) => s.id !== r.slachtoffer && s.id !== r.dader && !r.vast?.includes(s.id));
+  if (!vrij.length) return r;
+  // Liefst een andere gastrol, anders iemand van de kant met de meeste mensen.
+  const gasten = vrij.filter((s) => familie.gasten.some((g) => g.id === s.id));
+  const telt = (kant: Speler['kant']) => r.spelers.filter((s) => s.kant === kant).length;
+  const meest = Math.max(...vrij.map((s) => telt(s.kant)));
+  const weg = maakRng(`duiker|${seed}`).kies(gasten.length ? gasten : vrij.filter((s) => telt(s.kant) === meest));
+  const { id, kant, kenmerken } = duiker;
+  return { ...r, duiker: DUIKER, spelers: r.spelers.map((s) => (s === weg ? { id, kant, kenmerken } : s)) };
+}
 
 /**
  * Verdeelt de rollen op basis van een beurtnummer (bijvoorbeeld de dag). Zo krijgt elk toestel dezelfde
@@ -37,7 +60,8 @@ function vulAan(gekozen: Familielid[], slachtoffer: Familielid, dader: Familieli
     // Minstens twee per kant gaat vanzelf goed zolang elke kant twee mensen heeft.
     gekozen.push(...rest.splice(i, 1));
   }
-  const gasten = rng.schud(familie.gasten.filter((l) => l.doetMee && !gekozen.includes(l)));
+  // De duiker hoort in het water en vult alleen aan als het echt niet anders kan.
+  const gasten = rng.schud(familie.gasten.filter((l) => l.doetMee && !gekozen.includes(l))).sort((a, b) => Number(b.id === DUIKER) - Number(a.id === DUIKER));
   while (gekozen.length < n && gasten.length) gekozen.push(gasten.pop()!);
   if (gekozen.length < n) throw new Error('te weinig personen voor deze kaart');
   return {
@@ -62,7 +86,7 @@ export function verdeelZelf(familie: Familie, n: number, wens: Wens, seed: strin
   if (!paren.length) throw new Error('Met deze keuzes is er geen dader en slachtoffer te vinden. Kies iemand minder of kijk bij Gegevens wie dat mag zijn.');
   const rng = maakRng(`zelf|${seed}`);
   const [slachtoffer, dader] = rng.kies(paren);
-  return vulAan([...new Set([...vast, slachtoffer, dader])], slachtoffer, dader, leden, familie, n, rng.geheel(2), rng);
+  return { ...vulAan([...new Set([...vast, slachtoffer, dader])], slachtoffer, dader, leden, familie, n, rng.geheel(2), rng), vast: vast.map((l) => l.id) };
 }
 
 /** Waarom er met deze familie geen zaak van n personen kan, of null als het kan. */

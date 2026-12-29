@@ -145,6 +145,6 @@ test('na één bezoek start en speelt de app zonder internet', async ({ browser 
   await p.reload();
   await expect(p.getByRole('heading', { name: 'De Familiezaak' })).toBeVisible();
   await speelVandaag(p);
-  await expect(p.locator('[data-wie]').first()).toContainText('Los');
+  await expect(p.locator('[data-wie]', { hasText: 'Los' }).first()).toBeVisible();
   await sluit(c);
 });

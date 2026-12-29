@@ -35,6 +35,7 @@ export const DEMOFAMILIE: Familie = {
     lid('de buurvrouw', null, { huid: '#f1c4a6', haar: '#ecd9a0', kapsel: 'tweeknotjes', hoofd: 'breed', wenkbrauwen: 'boog', ogen: 'groot', neus: 'wip', mond: 'duckface', blos: true, scheef: 2, kleding: 'badjas', kleur: '#7c6497', oorbel: '#3f8784', achtergrond: '#a5cdb5' }),
     lid('de schipper', null, { huid: '#edb68f', haar: '#8d8690', kapsel: 'slordig', hoofd: 'hoekig', wenkbrauwen: 'bezorgd', ogen: 'slaperig', neus: 'dop', mond: 'scheef', baard: 'baard', kleding: 'regenjas', kleur: '#f0cf5a', hoed: 'zuidwester', hoedkleur: '#f0cf5a', achtergrond: '#7db3c8' }),
     lid('de taartbezorger', null, { huid: '#a4653f', haar: '#2a222c', kapsel: 'dreads', hoofd: 'rond', wenkbrauwen: 'dun', ogen: 'open', neus: 'breed', mond: 'tong', scheef: -3, kleding: 'hoodie', kleur: '#d79a96', hoed: 'fietshelm', hoedkleur: '#a5cdb5', achtergrond: '#5a5168' }),
+    lid('de duiker', null, { huid: '#d7a077', haar: '#4a3a36', kapsel: 'kort', hoofd: 'ovaal', wenkbrauwen: 'recht', ogen: 'open', neus: 'rechtrond', mond: 'grijns', bril: 'duikbril', scheef: 3, kleding: 'duikpak', kleur: '#d98441', hoed: 'duikkap', hoedkleur: '#34303a', extra: 'snorkel', achtergrond: '#c9d06a' }),
   ],
   huisdieren: ([['kip', 'Krijsje'], ['geit', 'Mopper'], ['hamster', 'Bolle'], ['varken', 'Truffel'], ['goudvis', 'Kapitein'], ['kat', 'Vlek'], ['alpaca', 'Wolletje'], ['uil', 'Wakker']] as const).map(([soort, naam], i) => ({ id: `d-${i}`, soort, naam })),
   voorwerpen: [],

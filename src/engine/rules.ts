@@ -7,6 +7,8 @@ export const rijVan = (kaart: Kaart, c: number) => Math.floor(c / kaart.n);
 export const kolomVan = (kaart: Kaart, c: number) => c % kaart.n;
 
 export const soortOp = (kaart: Kaart, c: number): string | null => kaart.voorwerpen[kaart.voorwerpOp[c]!]?.soort ?? null;
+/** Water op een kaart van de app of een eigen locatie. */
+export const isWater = (kaart: Kaart, cel: number) => { const k = kaart.kamers[kaart.kamerVan[cel]!]!; return !!k.water || k.vloer === 'water'; };
 export const isBegaanbaar = (kaart: Kaart, c: number) => kaart.voorwerpen[kaart.voorwerpOp[c]!]?.begaanbaar ?? true;
 
 /** Vakjes links, rechts, boven en onder, in dezelfde kamer. */
