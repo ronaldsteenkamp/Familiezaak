@@ -55,7 +55,7 @@ export function Spullen({ familie: f, zetFamilie, terug }: FamilieProps & { teru
               <div>
                 <label className="veld"><span>Naam in plaats van {voorwerpSoort(v.soort).naam}</span><input value={v.naam} maxLength={MAX.voorwerp} onChange={(e) => ding(v.soort, { naam: schoon(e.target.value) })} /></label>
                 <div className="keuzes" role="group" aria-label="Lidwoord">{([['de', 'de'], ['het', 'het'], ['', 'geen']] as const).map(([k, t]) => <button key={t} aria-pressed={k === v.lidwoord} onClick={() => ding(v.soort, { lidwoord: k })}>{t}</button>)}</div>
-                <small>{v.naam.trim() ? `“Was vlak naast ${v.lidwoord ? `${v.lidwoord} ` : ''}${v.naam.trim()}.”` : 'Nog geen naam.'} Te zien op: {plekken(v.soort)}.{!v.lidwoord && ' Alleen als er één van op de kaart staat.'}</small>
+                <small>{v.naam.trim() ? `“Was direct naast ${v.lidwoord ? `${v.lidwoord} ` : ''}${v.naam.trim()}.”` : 'Nog geen naam.'} Te zien op: {plekken(v.soort)}.{!v.lidwoord && ' Alleen als er één van op de kaart staat.'}</small>
               </div>
               {weg({ voorwerpen: f.voorwerpen.filter((x) => x.soort !== v.soort) }, v.naam || 'dit voorwerp')}
             </li>

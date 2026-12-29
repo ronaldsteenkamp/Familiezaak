@@ -71,7 +71,7 @@ Ontbreekt de browser van Playwright, zet dan `PW_CHROMIUM_PAD` op een al aanwezi
 - Elke zaak begint met een verhaal (`src/ui/Begin.tsx`, teksten in `src/text/vertelling.ts`). De klok loopt pas op het bord. Het verhaal noemt nooit een kamer of waar iemand was, en maakt alleen grappen over de situatie. Per wapen hoort er een absurde verwonding bij, nooit bloederig. Nieuw wapen of nieuwe plaats: schrijf er ook een verhaal bij.
 - Alleen de verzonnen demofamilie en gastrollen hebben een achtergrondverhaal (`src/text/personages.ts`). `personageVan` geeft niets terug zodra id of naam afwijkt, zodat een echt persoon er nooit een krijgt.
 - Tekst is niet te selecteren en niets licht op bij aanraken, behalve in invoervelden en de familiecode. Het scherm blijft aan zolang de app open is (`src/wakker.ts`).
-- Zinnen zeggen "was vlak naast", niet "stond naast": iemand kan daar ook zitten of liggen.
+- Zinnen zeggen "was direct naast", niet "stond naast": iemand kan daar ook zitten of liggen.
 - Verandert de uitkomst van de generator, hoog dan `GENERATOR_VERSIE` op en maak de reservezaken en snapshots opnieuw.
 - `voorbeelden/aanwijzingen.md` is een snapshot van alle zinnen; de test faalt als een zin verandert.
 - Gezichten: penseelstijl uit `src/ui/tekening/penseel.ts` (dun in het licht, dik in de schaduw), opgebouwd uit de onderdelen in `src/family/uiterlijk.ts`. Hoeden, kleding, kapsels en versiering staan in eigen bestanden in `src/ui/tekening/`; kostuums in `KOSTUUMS` (`src/family/keuzes.ts`). Bestaande onderdelen niet veranderen, want echte gezichten gebruiken ze. Gebruik `klein` bij ongeveer 30 pixels en minder.
@@ -79,6 +79,7 @@ Ontbreekt de browser van Playwright, zet dan `PW_CHROMIUM_PAD` op een al aanwezi
 - Elke zaak bewaart een `bezetting`: wie er meededen en hoe ze eruitzagen. Zo blijven aanwijzingen over bril, baard, hoed of familie kloppen als iemand later verandert of verdwijnt.
 - Per zaak wisselt een deel van de voorwerpen (`WISSEL` in `voorwerpen.ts`, gekozen in `aankleding.ts`). Begaanbaar wisselt alleen met begaanbaar. In een zelfgetekend huis wisselt niets. Tekeningen van nieuwe voorwerpen en dieren staan in `src/ui/tekening/spullen.tsx`.
 - Nieuwe locatie: kamers en kaarten (7, 8 en 10) in `kaarten.ts`, vloeren in `Vloeren.tsx`, verhalen in `DECOR`, daarna `GENERATOR_VERSIE` ophogen en `npm run reserve`. De verhalen mogen geen kamernaam noemen.
+- Alleen een hint licht iets op het bord op, nooit het kiezen van een persoon. Een hint is één kaartje met de redenering en noemt nooit een vakje. Het slachtoffer komt altijd als laatste hint. Aanwijzingen van iemand die op het bord staat, zijn vanzelf doorgestreept. Dit zijn wensen van de gebruiker.
 - Spelen met de standaardpersonages (`familiezaak.standaard`) laat de eigen familie of het pakket onaangeroerd; elke wijziging aan de eigen familie zet het weer uit.
 - Huisdieren en eigen voorwerpen lopen via `src/scenes/aankleding.ts`: een dier neemt de plek van één niet-begaanbaar voorwerp in, een eigen voorwerp krijgt alleen een andere naam. Haal namen in de schermen altijd op met `benoem(kaart, soort)`.
 - Gebruik `kaartVan(spel)` voor de kaart van een zaak, niet rechtstreeks `zoekKaart`.

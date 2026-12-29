@@ -40,11 +40,11 @@ export function zin(kaart: Kaart, f: Feit, namen: Namen): string {
     case 'nietInKamer': return `Was *niet* ${kamer(f.kamer)}.`;
     case 'op': return `${hoofdletter(op(f.soort).werkwoord)} ${op(f.soort).voorzetsel} ${voorwerp(kaart, f.soort)}.`;
     case 'enigeOp': return `Was de *enige* die ${op(f.soort).voorzetsel} ${voorwerp(kaart, f.soort)} ${op(f.soort).bijzin ?? op(f.soort).werkwoord}.`;
-    case 'naast': return `Was vlak naast ${voorwerp(kaart, f.soort)}.`;
+    case 'naast': return `Was direct naast ${voorwerp(kaart, f.soort)}.`;
     case 'naastOpening': {
       const [lidwoord, woord] = OPENING[f.soort];
       const meer = kaart.openingen.filter((o) => o.soort === f.soort).length > 1;
-      return `Was vlak naast ${meer ? 'een' : lidwoord} *${woord}*.`;
+      return `Was direct naast ${meer ? 'een' : lidwoord} *${woord}*.`;
     }
     case 'rij': return `Was in de *${RANGTELWOORD[f.rij]} rij* van boven.`;
     case 'kolom': return `Was in de *${RANGTELWOORD[f.kolom]} kolom* van links.`;

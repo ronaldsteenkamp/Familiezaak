@@ -19,7 +19,19 @@ const foto = async (naam) => {
   await p.screenshot({ path: `schetsen/schermfotos/${naam}.png` });
 };
 const knop = (name) => p.getByRole('button', { name, exact: true });
-const zet = async () => { for (const n of ['Hint', 'Leg uit waarom', 'Toon de zet', 'Zet neer']) await knop(n).click(); };
+const zaak = () => p.evaluate(() => new Promise((goed) => {
+  const r = indexedDB.open('familiezaak', 1);
+  r.onsuccess = () => { const q = r.result.transaction('spellen').objectStore('spellen').getAll(); q.onsuccess = () => goed(q.result[0].zaak); };
+}));
+const zet = async (van, tot) => {
+  const plekken = Object.entries((await zaak()).oplossing);
+  for (const [wie, [rij, kolom]] of plekken.slice(van, tot)) {
+    const foto = p.locator(`[data-wie="${wie}"]`);
+    if ((await foto.getAttribute('aria-pressed')) !== 'true') await foto.click();
+    await p.locator(`[data-cel="${rij * plekken.length + kolom}"]`).focus();
+    await p.keyboard.press('Shift+Enter');
+  }
+};
 
 await p.goto(URL);
 await knop('Speel de zaak van vandaag').waitFor();
@@ -29,15 +41,12 @@ await knop('Begin met zoeken').waitFor();
 await foto('begin');
 await knop('Begin met zoeken').click();
 await p.getByRole('grid').waitFor();
-for (let i = 0; i < 3; i++) await zet();
+await zet(0, 3);
 await p.locator('.fotos .foto').nth(1).click();
 await foto('spelen');
-for (let i = 3; i < 7; i++) await zet();
+await zet(3, 7);
 await knop('Beschuldig de dader').click();
-const dader = await p.evaluate(() => new Promise((goed) => {
-  const r = indexedDB.open('familiezaak', 1);
-  r.onsuccess = () => { const q = r.result.transaction('spellen').objectStore('spellen').getAll(); q.onsuccess = () => goed(q.result[0].zaak.dader); };
-}));
+const { dader } = await zaak();
 await p.locator(`[data-dader="${dader}"]`).click();
 await p.locator('.daderfoto').waitFor();
 await p.waitForTimeout(1500);

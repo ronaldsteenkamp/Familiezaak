@@ -6,12 +6,7 @@ import { hoofdletter, inKamer, zin, type Namen } from './aanwijzingen.ts';
 const som = (delen: string[]) => (delen.length < 2 ? delen.join('') : `${delen.slice(0, -1).join(', ')} en ${delen.at(-1)}`);
 export const plekTekst = (kaart: Kaart, cel: number) => `*rij ${Math.floor(cel / kaart.n) + 1}, kolom ${(cel % kaart.n) + 1}*`;
 
-/** Stap 1: waar moet je kijken? */
-export function hintWaar(h: Hint, namen: Namen): string {
-  return h.lijn ? `Kijk naar *${h.lijn.as} ${h.lijn.welke + 1}*.` : `Kijk naar *${namen.persoon(h.wie)}*.`;
-}
-
-/** Stap 2: de redenering, zonder de zet zelf. */
+/** De redenering, zonder te verklappen op welk vakje iemand staat. */
 export function hintWaarom(h: Hint, namen: Namen, staatAl: (id: string) => boolean): string[] {
   const { kaart, spelers, aanwijzingen, slachtoffer } = h.puzzel;
   const naam = (i: number) => `*${namen.persoon(spelers[i]!.id)}*`;
@@ -54,11 +49,9 @@ export function hintWaarom(h: Hint, namen: Namen, staatAl: (id: string) => boole
     let r = regel(s);
     // Iemand die in de redenering vast komt te staan, maar nog niet op het bord staat.
     if (s.techniek === 'plaats' && s.geplaatst && spelers[s.wie[0]!]!.id !== h.wie && !staatAl(spelers[s.wie[0]!]!.id))
-      r = `Dan staat ${naam(s.wie[0]!)} op ${plekTekst(kaart, s.geplaatst.cel)}.`;
+      r = `Dan ligt de plek van ${naam(s.wie[0]!)} vast.`;
     if (r && !uit.includes(r)) uit.push(r);
   }
   return uit.length ? uit : [`Er is nog maar één vakje over voor *${namen.persoon(h.wie)}*.`];
 }
 
-/** Stap 3: de zet zelf. */
-export const hintZet = (h: Hint, namen: Namen) => `*${hoofdletter(namen.persoon(h.wie))}* staat op ${plekTekst(h.puzzel.kaart, h.cel)}.`;

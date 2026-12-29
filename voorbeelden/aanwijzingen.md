@@ -229,119 +229,119 @@ Vette woorden zijn in de app ook vet. "een" staat er als er meer van zijn op de 
 
 ## Naast een voorwerp
 
-- Was vlak naast het **bed**.
-- Was vlak naast een **plant**.
-- Was vlak naast de **fluitketel**.
-- Was vlak naast een **houten stoel**.
-- Was vlak naast de **tafel**.
-- Was vlak naast de **hangmat**.
-- Was vlak naast de **stapel reddingsboeien**.
-- Was vlak naast de **opblaasflamingo**.
-- Was vlak naast de **boze zwaan**.
-- Was vlak naast het **stuurwiel**.
-- Was vlak naast een **stapel reddingsboeien**.
-- Was vlak naast de **kapiteinsstoel**.
-- Was vlak naast het **anker**.
-- Was vlak naast het **viskrat**.
-- Was vlak naast de **loopplank**.
-- Was vlak naast een **hangmat**.
-- Was vlak naast de **plant**.
-- Was vlak naast de **bank**.
-- Was vlak naast de **hond**.
-- Was vlak naast een **opblaasflamingo**.
-- Was vlak naast een **luie stoel**.
-- Was vlak naast de **piano**.
-- Was vlak naast de **airfryer**.
-- Was vlak naast de **wankele spelletjestoren**.
-- Was vlak naast de **yogamat**.
-- Was vlak naast de **wasmand vol losse sokken**.
-- Was vlak naast het **trapje**.
-- Was vlak naast de **vastgelopen robotstofzuiger**.
-- Was vlak naast een **wasmand vol losse sokken**.
-- Was vlak naast de **luie stoel**.
-- Was vlak naast de **massagestoel**.
-- Was vlak naast het **koffiezetapparaat**.
-- Was vlak naast een **zitzak**.
-- Was vlak naast het **kleed**.
-- Was vlak naast het **aquarium**.
-- Was vlak naast de **kapstok met te veel jassen**.
-- Was vlak naast de **half afgemaakte puzzel**.
-- Was vlak naast het **logeermatras**.
-- Was vlak naast de **platenspeler**.
-- Was vlak naast de **schommelstoel**.
-- Was vlak naast de **hometrainer**.
-- Was vlak naast de **taart**.
-- Was vlak naast een **tuinstoel**.
-- Was vlak naast de **barbecue**.
-- Was vlak naast het **kratje fris**.
-- Was vlak naast het **picknickkleed**.
-- Was vlak naast de **trampoline**.
-- Was vlak naast de **kast**.
-- Was vlak naast een **tuinkabouter**.
-- Was vlak naast de **cadeauberg**.
-- Was vlak naast het **opblaasbad**.
-- Was vlak naast een **partytent-paal**.
-- Was vlak naast de **tuinkabouter**.
-- Was vlak naast een **wachtstoel**.
-- Was vlak naast de **recepturentafel**.
-- Was vlak naast een **kruk**.
-- Was vlak naast de **balie**.
-- Was vlak naast een **ladekast**.
-- Was vlak naast de **rolladder**.
-- Was vlak naast de **houten stoel**.
-- Was vlak naast de **weegschaal**.
-- Was vlak naast de **kruk**.
-- Was vlak naast de **koelkast**.
-- Was vlak naast het **folderrek**.
-- Was vlak naast de **stapel dozen**.
-- Was vlak naast de **medicijnrobot**.
-- Was vlak naast een **harnas**.
-- Was vlak naast de **troon**.
-- Was vlak naast een **hooibaal**.
-- Was vlak naast het **kanon**.
-- Was vlak naast de **telescoop**.
-- Was vlak naast de **boekenkast**.
-- Was vlak naast de **schatkist**.
-- Was vlak naast het **kampvuur**.
-- Was vlak naast de **slaapzak**.
-- Was vlak naast een **trampoline**.
-- Was vlak naast een **vitrine**.
-- Was vlak naast het **dinoskelet**.
-- Was vlak naast een **standbeeld**.
-- Was vlak naast het **harnas**.
-- Was vlak naast de **stoomketel**.
-- Was vlak naast een **tafel**.
-- Was vlak naast de **treinbank**.
-- Was vlak naast een **stapel koffers**.
-- Was vlak naast een **treinbank**.
-- Was vlak naast een **bed**.
-- Was vlak naast de **wachtstoel**.
-- Was vlak naast het **paneel vol knopjes**.
-- Was vlak naast de **microscoop**.
-- Was vlak naast een **zweefstoel**.
-- Was vlak naast de **loopband**.
-- Was vlak naast een **ruimtepak**.
-- Was vlak naast een **microscoop**.
-- Was vlak naast de **houtkachel**.
-- Was vlak naast de **tuinstoel**.
-- Was vlak naast de **saunabank**.
-- Was vlak naast een **paar ski's**.
-- Was vlak naast een **slee**.
-- Was vlak naast de **trapeze**.
-- Was vlak naast een **eenwieler**.
-- Was vlak naast het **kaartjesloket**.
-- Was vlak naast de **popcornmachine**.
-- Was vlak naast de **partytent-paal**.
-- Was vlak naast een **trapeze**.
-- Was vlak naast de **melkbus**.
-- Was vlak naast een **melkbus**.
+- Was direct naast het **bed**.
+- Was direct naast een **plant**.
+- Was direct naast de **fluitketel**.
+- Was direct naast een **houten stoel**.
+- Was direct naast de **tafel**.
+- Was direct naast de **hangmat**.
+- Was direct naast de **stapel reddingsboeien**.
+- Was direct naast de **opblaasflamingo**.
+- Was direct naast de **boze zwaan**.
+- Was direct naast het **stuurwiel**.
+- Was direct naast een **stapel reddingsboeien**.
+- Was direct naast de **kapiteinsstoel**.
+- Was direct naast het **anker**.
+- Was direct naast het **viskrat**.
+- Was direct naast de **loopplank**.
+- Was direct naast een **hangmat**.
+- Was direct naast de **plant**.
+- Was direct naast de **bank**.
+- Was direct naast de **hond**.
+- Was direct naast een **opblaasflamingo**.
+- Was direct naast een **luie stoel**.
+- Was direct naast de **piano**.
+- Was direct naast de **airfryer**.
+- Was direct naast de **wankele spelletjestoren**.
+- Was direct naast de **yogamat**.
+- Was direct naast de **wasmand vol losse sokken**.
+- Was direct naast het **trapje**.
+- Was direct naast de **vastgelopen robotstofzuiger**.
+- Was direct naast een **wasmand vol losse sokken**.
+- Was direct naast de **luie stoel**.
+- Was direct naast de **massagestoel**.
+- Was direct naast het **koffiezetapparaat**.
+- Was direct naast een **zitzak**.
+- Was direct naast het **kleed**.
+- Was direct naast het **aquarium**.
+- Was direct naast de **kapstok met te veel jassen**.
+- Was direct naast de **half afgemaakte puzzel**.
+- Was direct naast het **logeermatras**.
+- Was direct naast de **platenspeler**.
+- Was direct naast de **schommelstoel**.
+- Was direct naast de **hometrainer**.
+- Was direct naast de **taart**.
+- Was direct naast een **tuinstoel**.
+- Was direct naast de **barbecue**.
+- Was direct naast het **kratje fris**.
+- Was direct naast het **picknickkleed**.
+- Was direct naast de **trampoline**.
+- Was direct naast de **kast**.
+- Was direct naast een **tuinkabouter**.
+- Was direct naast de **cadeauberg**.
+- Was direct naast het **opblaasbad**.
+- Was direct naast een **partytent-paal**.
+- Was direct naast de **tuinkabouter**.
+- Was direct naast een **wachtstoel**.
+- Was direct naast de **recepturentafel**.
+- Was direct naast een **kruk**.
+- Was direct naast de **balie**.
+- Was direct naast een **ladekast**.
+- Was direct naast de **rolladder**.
+- Was direct naast de **houten stoel**.
+- Was direct naast de **weegschaal**.
+- Was direct naast de **kruk**.
+- Was direct naast de **koelkast**.
+- Was direct naast het **folderrek**.
+- Was direct naast de **stapel dozen**.
+- Was direct naast de **medicijnrobot**.
+- Was direct naast een **harnas**.
+- Was direct naast de **troon**.
+- Was direct naast een **hooibaal**.
+- Was direct naast het **kanon**.
+- Was direct naast de **telescoop**.
+- Was direct naast de **boekenkast**.
+- Was direct naast de **schatkist**.
+- Was direct naast het **kampvuur**.
+- Was direct naast de **slaapzak**.
+- Was direct naast een **trampoline**.
+- Was direct naast een **vitrine**.
+- Was direct naast het **dinoskelet**.
+- Was direct naast een **standbeeld**.
+- Was direct naast het **harnas**.
+- Was direct naast de **stoomketel**.
+- Was direct naast een **tafel**.
+- Was direct naast de **treinbank**.
+- Was direct naast een **stapel koffers**.
+- Was direct naast een **treinbank**.
+- Was direct naast een **bed**.
+- Was direct naast de **wachtstoel**.
+- Was direct naast het **paneel vol knopjes**.
+- Was direct naast de **microscoop**.
+- Was direct naast een **zweefstoel**.
+- Was direct naast de **loopband**.
+- Was direct naast een **ruimtepak**.
+- Was direct naast een **microscoop**.
+- Was direct naast de **houtkachel**.
+- Was direct naast de **tuinstoel**.
+- Was direct naast de **saunabank**.
+- Was direct naast een **paar ski's**.
+- Was direct naast een **slee**.
+- Was direct naast de **trapeze**.
+- Was direct naast een **eenwieler**.
+- Was direct naast het **kaartjesloket**.
+- Was direct naast de **popcornmachine**.
+- Was direct naast de **partytent-paal**.
+- Was direct naast een **trapeze**.
+- Was direct naast de **melkbus**.
+- Was direct naast een **melkbus**.
 
 ## Naast een raam, deur of hekje
 
-- Was vlak naast een **deur**.
-- Was vlak naast het **hekje**.
-- Was vlak naast een **raam**.
-- Was vlak naast een **hekje**.
+- Was direct naast een **deur**.
+- Was direct naast het **hekje**.
+- Was direct naast een **raam**.
+- Was direct naast een **hekje**.
 
 ## Rij
 

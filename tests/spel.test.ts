@@ -10,7 +10,7 @@ import { KAARTEN } from '../src/scenes/kaarten.ts';
 import { NIVEAU_VAN } from '../src/scenes/niveaus.ts';
 import { autoKruisjes, doe, gum, heeftFout, iedereenStaat, kruis, LEEG_BORD, nieuwSpel, notitie, notitiesOp, ongedaan, opnieuw, plaats, tijdTekst } from '../src/spel/spel.ts';
 import { UITLEGKAART, uitlegZaak } from '../src/spel/uitleg.ts';
-import { hintWaar, hintWaarom, hintZet } from '../src/text/hints.ts';
+import { hintWaarom } from '../src/text/hints.ts';
 import type { Namen } from '../src/text/aanwijzingen.ts';
 
 const namen: Namen = { persoon: (id) => [...DEMOFAMILIE.leden, ...DEMOFAMILIE.gasten].find((l) => l.id === id)!.naam, kant: (k) => DEMOFAMILIE.kanten[k] };
@@ -89,12 +89,16 @@ describe('hints', () => {
           const h = maakHint(p, s.bord.plaatsen)!;
           expect(s.bord.plaatsen[h.wie]).toBeUndefined();
           expect(h.cel).toBe(plek(z, h.wie));
+          // Het slachtoffer is altijd de laatste hint.
+          if (h.wie === z.slachtoffer) expect(Object.keys(s.bord.plaatsen)).toHaveLength(kaart.n - 1);
           for (const st of h.stappen) for (const w of st.weg) expect(plek(z, z.spelers[w.wie]!.id)).not.toBe(w.cel);
           // De genoemde aanwijzingen zijn genoeg.
           expect(redeneer(h.puzzel, { begin: z.spelers.map((x) => s.bord.plaatsen[x.id] ?? null) }).over[z.spelers.findIndex((x) => x.id === h.wie)]).toEqual([h.cel]);
           const waarom = hintWaarom(h, namen, (id) => s.bord.plaatsen[id] !== undefined);
-          for (const r of [...waarom, hintWaar(h, namen), hintZet(h, namen)]) expect(r).toMatch(/^[*A-Z].*\.$/);
+          for (const r of waarom) expect(r).toMatch(/^[*A-Z].*\.$/);
           expect(waarom.join()).not.toMatch(/undefined|null/);
+          // Een hint verklapt nooit een vakje.
+          expect(waarom.join()).not.toMatch(/rij \d+, kolom \d+/);
           lengtes.push(waarom.length);
           s = doe(s, plaats(s.bord, h.wie, h.cel));
         }

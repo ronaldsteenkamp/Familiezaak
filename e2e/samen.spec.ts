@@ -74,7 +74,7 @@ test('dagelijkse zaak en feestzaak uitspelen en het resultaat delen', async ({ b
   await p.getByRole('button', { name: 'Deel je resultaat' }).click();
   await expect(p.getByText('Gekopieerd.')).toBeVisible();
   const tekst = await p.evaluate(() => navigator.clipboard.readText());
-  expect(tekst.replace(/\r/g, '')).toMatch(/^De Familiezaak van zondag 27 december\nFeestzaak, 7×7\nOpgelost in 0:\d\d, 21 hints, 0 fouten\nhttp:\/\/localhost:4190\/$/);
+  expect(tekst.replace(/\r/g, '')).toMatch(/^De Familiezaak van zondag 27 december\nFeestzaak, 7×7\nOpgelost in 0:\d\d, 7 hints, 0 fouten\nhttp:\/\/localhost:4190\/$/);
   await past(p);
   await p.screenshot({ path: `e2e/beelden/feest-${info.project.name}.png`, fullPage: true });
   await p.getByRole('button', { name: 'Naar het album' }).click();

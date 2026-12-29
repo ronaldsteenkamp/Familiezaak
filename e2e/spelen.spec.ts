@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { zetAlles } from './hulp.ts';
 
 type Opgeslagen = { id: string; zaak: { n: number; dader: string; slachtoffer: string; oplossing: Record<string, [number, number]> }; bord: { plaatsen: Record<string, number>; notities: Record<string, number[]> }; hints: number };
 const spellen = (p: Page) =>
@@ -148,18 +149,43 @@ test('10 bij 10 zonder inzoomen: richten, schuiven en loslaten', async ({ page: 
   await rondAf(p, z);
 });
 
-test('alleen met hints een moeilijke zaak oplossen', async ({ page: p }, info) => {
+test('een hint legt uit en licht op, maar zet niemand neer', async ({ page: p }, info) => {
   const z = await nieuweZaak(p, /^Moeilijk/, 'Huis Kwast');
-  for (const id of z.ids) { await wie(p, id).click(); await pastOpScherm(p); }
+  const bord = () => p.locator('.bordvak > svg').evaluate((e) => e.innerHTML);
+  const begin = await bord();
+  for (const id of z.ids) {
+    await wie(p, id).click();
+    await pastOpScherm(p);
+    // Iemand kiezen licht niets op.
+    expect(await bord()).toBe(begin);
+  }
+  let opgelicht = 0;
   for (let i = 0; i < 8; i++) {
     await p.getByRole('button', { name: 'Hint', exact: true }).click();
-    await p.getByRole('button', { name: 'Leg uit waarom' }).click();
+    const kaart = p.getByRole('dialog', { name: 'Hint' });
+    await expect(kaart.locator('li').first()).toBeVisible();
+    await expect(kaart.getByRole('button')).toHaveCount(1);
+    await expect(kaart).not.toContainText(/rij \d+, kolom \d+/);
+    if ((await bord()) !== begin) opgelicht++;
     if (i === 1) await p.screenshot({ path: `e2e/beelden/hint-8-${info.project.name}.png` });
-    await p.getByRole('button', { name: 'Toon de zet' }).click();
-    await p.getByRole('button', { name: 'Zet neer' }).click();
-    await expect(p.locator('[data-persoon]')).toHaveCount(i + 1);
+    await kaart.getByRole('button', { name: 'Hint sluiten' }).click();
   }
-  expect((await spellen(p))[0]!.hints).toBe(24);
+  expect(opgelicht).toBe(8);
+  expect(await bord()).toBe(begin);
+  // Dezelfde hint opnieuw bekijken telt één keer.
+  await expect.poll(async () => (await spellen(p))[0]!.hints).toBe(1);
+  // Geplaatst is doorgestreept, en weer weg als iemand van het bord gaat.
+  const id = z.ids.find((x) => x !== z.slachtoffer)!;
+  if ((await wie(p, id).getAttribute('aria-pressed')) !== 'true') await wie(p, id).click();
+  const zinnen = p.locator('.vel.aan .zin');
+  const aantal = await zinnen.count();
+  await expect(p.locator('.vel.aan .zin.af')).toHaveCount(0);
+  await houd(p, z.plek[id]!);
+  await expect(p.locator('.vel.aan .zin.af')).toHaveCount(aantal);
+  await p.screenshot({ path: `e2e/beelden/doorgestreept-${info.project.name}.png` });
+  await p.getByRole('button', { name: 'Terug', exact: true }).click();
+  await expect(p.locator('.vel.aan .zin.af')).toHaveCount(0);
+  await zetAlles(p);
   await rondAf(p, z);
 });
 
@@ -181,12 +207,7 @@ test('uitleg van begin tot eind', async ({ page: p }, info) => {
   await houd(p, (+r! - 1) * 4 + +k! - 1);
   await p.getByRole('button', { name: 'Verder' }).click();
   await expect(p.locator('.uitlegger')).toContainText('notitie');
-  for (let i = 1; i < 4; i++) {
-    await p.getByRole('button', { name: 'Hint', exact: true }).click();
-    await p.getByRole('button', { name: 'Leg uit waarom' }).click();
-    await p.getByRole('button', { name: 'Toon de zet' }).click();
-    await p.getByRole('button', { name: 'Zet neer' }).click();
-  }
+  await zetAlles(p, true);
   await p.getByRole('button', { name: 'Beschuldig de dader' }).click();
   await p.locator('[data-dader="cokkie"]').click();
   await expect(p.getByRole('heading', { name: 'Cokkie was het!' })).toBeVisible();

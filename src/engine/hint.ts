@@ -12,14 +12,18 @@ export type Hint = {
   stappen: Stap[];
 };
 
-/** Zoekt vanaf een foutloos bord de makkelijkste volgende persoon, met een zo kort mogelijke redenering. */
+/** Zoekt vanaf een foutloos bord de makkelijkste volgende persoon, met een zo kort mogelijke redenering. Het slachtoffer komt altijd als laatste. */
 export function maakHint(puzzel: Puzzel, plaatsen: Readonly<Record<string, number>>): Hint | null {
   const begin = puzzel.spelers.map((s) => plaatsen[s.id] ?? null);
+  const dode = puzzel.spelers.findIndex((s) => s.id === puzzel.slachtoffer);
+  const alleenDode = begin.every((c, i) => c !== null || i === dode);
+  // Liever een redenering die ook onderweg niet op het slachtoffer steunt.
+  const lengte = (h: Hint) => h.stappen.length + (!alleenDode && h.stappen.some((s) => s.geplaatst?.wie === dode && begin[dode] === null) ? 1000 : 0);
   for (let maxZwaarte = 1; maxZwaarte <= 4; maxZwaarte++) {
-    const eersten = redeneer(puzzel, { begin, maxZwaarte }).stappen.filter((s) => s.geplaatst && begin[s.geplaatst.wie] === null);
+    const eersten = redeneer(puzzel, { begin, maxZwaarte }).stappen.filter((s) => s.geplaatst && begin[s.geplaatst.wie] === null && (alleenDode || s.geplaatst.wie !== dode));
     if (!eersten.length) continue;
     const opties = eersten.slice(0, 4).map((s) => kortste(puzzel, begin, s.geplaatst!, maxZwaarte));
-    return opties.reduce((a, b) => (b.stappen.length < a.stappen.length ? b : a));
+    return opties.reduce((a, b) => (lengte(b) < lengte(a) ? b : a));
   }
   return null;
 }

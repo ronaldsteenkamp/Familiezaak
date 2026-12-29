@@ -117,7 +117,8 @@ strong, h1, h2, h3, .naam, .kopje, blockquote, summary { font-family: var(--lett
 .zin i { flex: none; width: 17px; height: 17px; margin-top: 1px; border: 1.5px solid var(--inkt); background: #fff; }
 .zin i .icoon { width: 13px; height: 13px; stroke-width: 4.5; opacity: 0; }
 .zin.af i .icoon { opacity: 1; }
-.zin.af span { text-decoration: line-through; color: #5d5870; }
+.zin.af span, p.af { text-decoration: line-through; color: #5d5870; }
+.zin:disabled { opacity: 1; }
 .vel.klaarstrook { display: grid; justify-items: start; align-content: center; gap: 6px; }
 
 /* Laag scherm: compactere strook, zodat de foto's groot genoeg blijven. */

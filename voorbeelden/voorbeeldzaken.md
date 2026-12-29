@@ -22,9 +22,9 @@ Hekjes: tussen rij 4 en 5 in kolom 3.
 Ramen: boven rij 1 kolom 3; rechts van rij 2; boven rij 1 kolom 2.  
 
 - **Door** (Pannekoek): Lag in het **bed**.
-- **Truida** (Kwast, bril, hoed): Was in een **hoek** van een kamer. Was vlak naast de **tafel**.
+- **Truida** (Kwast, bril, hoed): Was in een **hoek** van een kamer. Was direct naast de **tafel**.
 - **Balthasar** (Kwast, baard): Was op het **dek**.
-- **Hilde** (Pannekoek, bril): Was vlak naast de **boze zwaan**.
+- **Hilde** (Pannekoek, bril): Was direct naast de **boze zwaan**.
 - **Hendrika** (Pannekoek): Was alleen met de **dader**.
 
 <details><summary>Oplossing</summary>
@@ -54,7 +54,7 @@ Deuren: tussen rij 3 en 4 in kolom 4; tussen kolom 2 en 3 in rij 2; tussen kolom
 Hekjes: tussen rij 2 en 3 in kolom 3.  
 Ramen: onder rij 5 kolom 5; links van rij 2.  
 
-- **Siep** (Kwast): Was vlak naast de **barbecue**.
+- **Siep** (Kwast): Was direct naast de **barbecue**.
 - **Truida** (Kwast, bril, hoed): Was in de **keuken**.
 - **Balthasar** (Kwast, baard): Was in de **vijfde rij** van boven.
 - **Hendrika** (Pannekoek): Zat op het **picknickkleed**.
@@ -90,7 +90,7 @@ Ramen: boven rij 1 kolom 1; boven rij 1 kolom 3; boven rij 1 kolom 5; rechts van
 - **Siep** (Kwast): Lag op de **yogamat**.
 - **Hilde** (Pannekoek, bril): Hing in een **luie stoel**.
 - **Hendrika** (Pannekoek): Was in **dezelfde kamer** als **Siep**.
-- **Gijsbert** (Pannekoek, baard): Was vlak naast de **tafel**. Was vlak naast een **deur**.
+- **Gijsbert** (Pannekoek, baard): Was direct naast de **tafel**. Was direct naast een **deur**.
 - **Truida** (Kwast, bril, hoed): Was **alleen** in een kamer.
 - **Balthasar** (Kwast, baard): Was alleen met de **dader**.
 - *Algemeen:* Precies **één persoon** lag in het **bed**.
@@ -123,9 +123,9 @@ Deuren: tussen rij 3 en 4 in kolom 1; tussen rij 4 en 5 in kolom 4; tussen kolom
 Ramen: onder rij 6 kolom 5; boven rij 1 kolom 1; onder rij 6 kolom 1; rechts van rij 4; rechts van rij 1; links van rij 4.  
 
 - **Hendrika** (Pannekoek): Was in **dezelfde kamer** als **Balthasar**.
-- **Balthasar** (Kwast, baard): Was in de **eerste rij** van boven. Was vlak naast een **houten stoel**.
+- **Balthasar** (Kwast, baard): Was in de **eerste rij** van boven. Was direct naast een **houten stoel**.
 - **Siep** (Kwast): Was **schuin naast** **Balthasar**, in dezelfde kamer.
-- **Cokkie** (Kwast, bril): Was vlak naast een **deur**.
+- **Cokkie** (Kwast, bril): Was direct naast een **deur**.
 - **Floor** (Pannekoek, hoed): Lag in het **bed**. Was in de **zesde rij** van boven.
 - **Gijsbert** (Pannekoek, baard): Was alleen met de **dader**.
 
@@ -157,11 +157,11 @@ Deuren: tussen kolom 3 en 4 in rij 3; tussen kolom 4 en 5 in rij 5; tussen kolom
 Hekjes: tussen rij 5 en 6 in kolom 5.  
 Ramen: links van rij 5; boven rij 1 kolom 1; boven rij 1 kolom 6.  
 
-- **Hendrika** (Pannekoek): Was vlak naast een **houten stoel**.
+- **Hendrika** (Pannekoek): Was direct naast een **houten stoel**.
 - **Balthasar** (Kwast, baard): Was in de **stuurhut**.
-- **Floor** (Pannekoek, hoed): Was in een **hoek** van een kamer. Was vlak naast een **stapel reddingsboeien**.
+- **Floor** (Pannekoek, hoed): Was in een **hoek** van een kamer. Was direct naast een **stapel reddingsboeien**.
 - **Truida** (Kwast, bril, hoed): Was in de **eerste kolom** van links. Was in het **water**.
-- **Hilde** (Pannekoek, bril): Was vlak naast een **deur**.
+- **Hilde** (Pannekoek, bril): Was direct naast een **deur**.
 - **Siep** (Kwast): Was alleen met de **dader**.
 
 <details><summary>Oplossing</summary>
@@ -194,11 +194,11 @@ Hekjes: tussen rij 3 en 4 in kolom 1.
 Ramen: rechts van rij 4; boven rij 1 kolom 3.  
 
 - **Hilde** (Pannekoek, bril): Was in een **hogere rij** dan **Truida**. Was op het **gazon**.
-- **Door** (Pannekoek): Was de **enige** die op een **tuinstoel** zat. Was vlak naast de **cadeauberg**.
+- **Door** (Pannekoek): Was de **enige** die op een **tuinstoel** zat. Was direct naast de **cadeauberg**.
 - **Gijsbert** (Pannekoek, baard): Was precies **vier kolommen** bij **Cokkie** vandaan.
 - **Truida** (Kwast, bril, hoed): Was **niet** op het **gazon**. Was in een kolom **verder naar links** dan **Barend**.
 - **Balthasar** (Kwast, baard): Was precies **drie rijen** bij **Door** vandaan. Was in een **hoek** van een kamer.
-- **Cokkie** (Kwast, bril): Was vlak naast een **deur**.
+- **Cokkie** (Kwast, bril): Was direct naast een **deur**.
 - **Barend** (Kwast, baard, hoed): Was alleen met de **dader**.
 
 <details><summary>Oplossing</summary>
@@ -233,7 +233,7 @@ Ramen: boven rij 1 kolom 6; onder rij 7 kolom 2; onder rij 7 kolom 3; boven rij 
 - **Balthasar** (Kwast, baard): Was in een **lagere rij** dan **Hendrika**. Was in de **hal**.
 - **Hendrika** (Pannekoek): Was precies **drie kolommen** bij **Balthasar** vandaan.
 - **Door** (Pannekoek): Was precies **vijf kolommen** bij **Cokkie** vandaan. Was **schuin naast** **Hendrika**, in dezelfde kamer.
-- **Cokkie** (Kwast, bril): Was vlak naast een **raam**.
+- **Cokkie** (Kwast, bril): Was direct naast een **raam**.
 - **Hilde** (Pannekoek, bril): Was in de **woonkamer**. Was **alleen** in een kamer.
 - **Truida** (Kwast, bril, hoed): Was alleen met de **dader**.
 
@@ -268,10 +268,10 @@ Ramen: links van rij 4; onder rij 8 kolom 6; onder rij 8 kolom 7; rechts van rij
 
 - **Balthasar** (Kwast, baard): Was in dezelfde kamer als iemand van **de familie Pannekoek**. Was in de **zevende rij** van boven.
 - **Hilde** (Pannekoek, bril): Was in een kolom **verder naar rechts** dan **Siep**.
-- **Floor** (Pannekoek, hoed): Was vlak naast het **logeermatras**.
-- **Hendrika** (Pannekoek): Was vlak naast een **houten stoel**. Was **alleen** in een kamer.
+- **Floor** (Pannekoek, hoed): Was direct naast het **logeermatras**.
+- **Hendrika** (Pannekoek): Was direct naast een **houten stoel**. Was **alleen** in een kamer.
 - **Door** (Pannekoek): Was **niet** in de **hal**.
-- **Barend** (Kwast, baard, hoed): Was precies **zeven kolommen** bij **Floor** vandaan. Was vlak naast een **raam**.
+- **Barend** (Kwast, baard, hoed): Was precies **zeven kolommen** bij **Floor** vandaan. Was direct naast een **raam**.
 - **Siep** (Kwast): Was precies **zeven rijen** bij **Cokkie** vandaan. Was in **dezelfde kamer** als **Floor**.
 - **Cokkie** (Kwast, bril): Was alleen met de **dader**.
 
@@ -307,12 +307,12 @@ Deuren: tussen rij 6 en 7 in kolom 9; tussen kolom 6 en 7 in rij 5; tussen kolom
 Hekjes: tussen rij 8 en 9 in kolom 5.  
 Ramen: links van rij 6; boven rij 1 kolom 8; rechts van rij 2; boven rij 1 kolom 5; boven rij 1 kolom 4; links van rij 1; links van rij 4.  
 
-- **Balthasar** (Kwast, baard): Was vlak naast een **houten stoel**. Was in de **kajuit**.
+- **Balthasar** (Kwast, baard): Was direct naast een **houten stoel**. Was in de **kajuit**.
 - **Hendrika** (Pannekoek): Lag in het **bed**.
 - **Gijsbert** (Pannekoek, baard): Was in een **hoek** van een kamer.
 - **Truida** (Kwast, bril, hoed): Was in de **vierde kolom** van links.
-- **Hilde** (Pannekoek, bril): Was vlak naast een **stapel reddingsboeien**. Was in **dezelfde kamer** als **Gijsbert**.
-- **Cokkie** (Kwast, bril): Was vlak naast de **hond**.
+- **Hilde** (Pannekoek, bril): Was direct naast een **stapel reddingsboeien**. Was in **dezelfde kamer** als **Gijsbert**.
+- **Cokkie** (Kwast, bril): Was direct naast de **hond**.
 - **Barend** (Kwast, baard, hoed): Zat op de **bank**.
 - **Floor** (Pannekoek, hoed): Was in de **zesde rij** van boven. Was in de **achtste kolom** van links.
 - **Siep** (Kwast): Dobberde op een **opblaasflamingo**.
@@ -354,10 +354,10 @@ Ramen: boven rij 1 kolom 3; links van rij 1; rechts van rij 1.
 - **Cokkie** (Kwast, bril): Was **alleen** in een kamer.
 - **Siep** (Kwast): Was in de **achtste rij** van boven. Was in de **tiende kolom** van links.
 - **Barend** (Kwast, baard, hoed): Zat op een **houten stoel**.
-- **Truida** (Kwast, bril, hoed): Was vlak naast een **deur**.
-- **Door** (Pannekoek): Was vlak naast de **plant**.
-- **Hilde** (Pannekoek, bril): Was in de **zesde kolom** van links. Was vlak naast een **tuinkabouter**.
-- **Gijsbert** (Pannekoek, baard): Was vlak naast een **partytent-paal**.
+- **Truida** (Kwast, bril, hoed): Was direct naast een **deur**.
+- **Door** (Pannekoek): Was direct naast de **plant**.
+- **Hilde** (Pannekoek, bril): Was in de **zesde kolom** van links. Was direct naast een **tuinkabouter**.
+- **Gijsbert** (Pannekoek, baard): Was direct naast een **partytent-paal**.
 - **Balthasar** (Kwast, baard): Was in **dezelfde kamer** als **Siep**.
 - **Floor** (Pannekoek, hoed): Was alleen met de **dader**.
 
@@ -388,7 +388,7 @@ Deuren: tussen kolom 3 en 4 in rij 2; tussen rij 4 en 5 in kolom 3; tussen rij 3
 Ramen: onder rij 5 kolom 4; boven rij 1 kolom 5; links van rij 2; onder rij 5 kolom 3.  
 
 - **Hilde** (Pannekoek, bril): Was in de **voorraadkamer**.
-- **Truida** (Kwast, bril, hoed): Was vlak naast de **recepturentafel**.
+- **Truida** (Kwast, bril, hoed): Was direct naast de **recepturentafel**.
 - **Door** (Pannekoek): Was in de **vijfde rij** van boven.
 - **Barend** (Kwast, baard, hoed): Zat op een **kruk**.
 - **Hendrika** (Pannekoek): Was alleen met de **dader**.
@@ -422,10 +422,10 @@ Deuren: tussen kolom 4 en 5 in rij 3; tussen kolom 3 en 4 in rij 5; tussen rij 5
 Ramen: onder rij 7 kolom 2; links van rij 6; links van rij 3; boven rij 1 kolom 1; onder rij 7 kolom 5; rechts van rij 5; rechts van rij 4; boven rij 1 kolom 6.  
 
 - **Hilde** (Pannekoek, bril): Zat op een **wachtstoel**. Was precies **drie kolommen** bij **Siep** vandaan.
-- **Hendrika** (Pannekoek): Was vlak naast een **ladekast**.
+- **Hendrika** (Pannekoek): Was direct naast een **ladekast**.
 - **Balthasar** (Kwast, baard): Was in een **lagere rij** dan **Truida**.
 - **Gijsbert** (Pannekoek, baard): Zat op de **houten stoel**.
-- **Barend** (Kwast, baard, hoed): Was vlak naast de **rolladder**.
+- **Barend** (Kwast, baard, hoed): Was direct naast de **rolladder**.
 - **Siep** (Kwast): Was in de **tweede rij** van boven.
 - **Truida** (Kwast, bril, hoed): Was alleen met de **dader**.
 

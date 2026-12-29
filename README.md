@@ -19,7 +19,7 @@ De mensen op deze schermfoto's zijn verzonnen.
 ## Zo werkt het
 
 - In elke rij en elke kolom staat precies één persoon.
-- Bij elke verdachte horen aanwijzingen, zoals "Was vlak naast een plant". Ze zijn allemaal waar.
+- Bij elke verdachte horen aanwijzingen, zoals "Was direct naast een plant". Ze zijn allemaal waar.
 - De dader was als enige alleen met het slachtoffer in een kamer.
 - Elke zaak heeft één oplossing en is zonder gokken op te lossen. Kom je er niet uit, dan legt een hint de volgende stap uit.
 

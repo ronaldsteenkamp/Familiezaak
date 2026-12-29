@@ -42,8 +42,28 @@ export const speelVandaag = async (p: Page) => {
   await expect(p.getByRole('grid')).toBeVisible();
   return (await zaken(p)).find((z) => z.id === decodeURIComponent(p.url().split('#/zaak/')[1]!))!;
 };
+/** Zet iedereen die nog niet staat op de goede plek, met het toetsenbord. Werkt op elk bord. */
+export const zetAlles = async (p: Page, hints = false) => {
+  const id = decodeURIComponent(p.url().split('#/zaak/')[1] ?? '');
+  const alle = await zaken(p);
+  const { oplossing } = (alle.find((z) => z.id === id) ?? alle.at(-1)!).zaak as { oplossing: Record<string, [number, number]> };
+  const n = Object.keys(oplossing).length;
+  for (const [wie, [r, k]] of Object.entries(oplossing)) {
+    if (await p.locator(`[data-persoon="${wie}"]`).count()) continue;
+    if (hints) {
+      await p.getByRole('button', { name: 'Hint', exact: true }).click();
+      await p.getByRole('button', { name: 'Hint sluiten' }).click();
+    }
+    const foto = p.locator(`[data-wie="${wie}"]`);
+    if ((await foto.getAttribute('aria-pressed')) !== 'true') await foto.click();
+    await p.locator(`[data-cel="${r * n + k}"]`).focus();
+    await p.keyboard.press('Shift+Enter');
+    await expect(p.locator(`[data-persoon="${wie}"]`)).toHaveCount(1);
+  }
+};
 export const losOp = async (p: Page, n: number, dader: string) => {
-  for (let i = 0; i < n; i++) for (const naam of ['Hint', 'Leg uit waarom', 'Toon de zet', 'Zet neer']) await p.getByRole('button', { name: naam, exact: true }).click();
+  await zetAlles(p, true);
+  await expect(p.locator('[data-persoon]')).toHaveCount(n);
   await p.getByRole('button', { name: 'Beschuldig de dader' }).click();
   await p.locator(`[data-dader="${dader}"]`).click();
 };

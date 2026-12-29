@@ -57,7 +57,7 @@ it('eigen namen staan in de zinnen', () => {
   // Twee wachtstoelen: een naam zonder lidwoord zou onduidelijk zijn.
   expect(zin(kaart, { type: 'op', soort: 'wachtstoel' }, namen)).toBe('Zat op een *wachtstoel*.');
   const k6 = kleedAan(zoekKaart('woonboot', 10), kiesAankleding({ huisdieren: [F.huisdieren[2]!], voorwerpen: F.voorwerpen }, zoekKaart('woonboot', 10), 'x'));
-  expect(zin(k6, { type: 'naast', soort: 'hond' }, namen)).toBe('Was vlak naast *Boef de hond*.');
+  expect(zin(k6, { type: 'naast', soort: 'hond' }, namen)).toBe('Was direct naast *Boef de hond*.');
   expect(zin(k6, { type: 'op', soort: 'bank' }, namen)).toBe("Zat op *oma's bank*.");
 });
 

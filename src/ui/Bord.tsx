@@ -137,9 +137,8 @@ export function licht(kaart: Kaart, feiten: Feit[]): Licht {
 type Props = {
   kaart: Kaart;
   bord: BordStand;
-  gekozen: string | null;
   licht: Licht;
-  /** Vakjes die een hint of de uitleg aanwijst. */
+  /** De rij of kolom waar een hint over gaat. */
   wijs?: Set<number>;
   /** Vinger vasthouden en schuiven om te richten, in plaats van tikken en lang drukken. */
   richten: boolean;
@@ -148,7 +147,7 @@ type Props = {
   opLang: (cel: number) => void;
 };
 
-export function Bord({ kaart, bord, gekozen, licht: l, wijs, richten, opRicht, opTik, opLang }: Props) {
+export function Bord({ kaart, bord, licht: l, wijs, richten, opRicht, opTik, opLang }: Props) {
   const { lid } = useCast();
   const id = useId();
   const { n } = kaart;
@@ -269,7 +268,7 @@ export function Bord({ kaart, bord, gekozen, licht: l, wijs, richten, opRicht, o
             return (
               <g key={c} transform={plekVan(c)}>
                 {wie.slice(0, 9).map((p, i) => (
-                  <circle key={p} data-notitie={p} cx={24 + (i % 3) * 27} cy={78 - Math.floor(i / 3) * 27} r={p === gekozen ? 14 : 11.5} fill={lid(p).uiterlijk.achtergrond} stroke={p === gekozen ? '#fff' : INKT} strokeWidth={p === gekozen ? 6 : 4.5} />
+                  <circle key={p} data-notitie={p} cx={24 + (i % 3) * 27} cy={78 - Math.floor(i / 3) * 27} r={11.5} fill={lid(p).uiterlijk.achtergrond} stroke={INKT} strokeWidth={4.5} />
                 ))}
               </g>
             );
@@ -283,7 +282,6 @@ export function Bord({ kaart, bord, gekozen, licht: l, wijs, richten, opRicht, o
                   <g key={p} data-notitie={p}>
                     <svg x={x} y={y} width={maat} height={maat} viewBox="12 5 76 76"><AvatarTekening u={lid(p).uiterlijk} klein /></svg>
                     <rect x={x} y={y} width={maat} height={maat} fill="none" stroke={INKT} strokeWidth="4" />
-                    {p === gekozen && <rect x={x - 4} y={y - 4} width={maat + 8} height={maat + 8} fill="none" stroke="#fff" strokeWidth="5" />}
                   </g>
                 );
               })}
@@ -296,7 +294,7 @@ export function Bord({ kaart, bord, gekozen, licht: l, wijs, richten, opRicht, o
           <g key={p} transform={`${plekVan(c)} translate(${groot ? 6 : 12} ${groot ? 6 : 12}) scale(${groot ? 0.88 : 0.76})`} data-persoon={p}>
             <g clipPath={`url(#${id}munt)`}><AvatarTekening u={lid(p).uiterlijk} klein={groot} /></g>
             <circle cx="50" cy="50" r="46" fill="none" stroke={INKT} strokeWidth="7" />
-            {(p === gekozen || l.personen.includes(p)) && <circle cx="50" cy="50" r="53" fill="none" stroke={p === gekozen ? '#fff' : '#f6df6e'} strokeWidth="7" />}
+            {l.personen.includes(p) && <circle cx="50" cy="50" r="53" fill="none" stroke="#f6df6e" strokeWidth="7" />}
           </g>
         ))}
 

@@ -7,7 +7,7 @@ import {
   autoKruisjes, doe, gum, heeftFout, iedereenStaat, kanStaan, kruis, notitie, notitiesOp, ongedaan, opnieuw, plaats, tijdTekst, wieStaatOp, type Spel,
 } from '../spel/spel.ts';
 import { benoem, hoofdletter, kenmerkTekst, SLACHTOFFERZIN, zin } from '../text/aanwijzingen.ts';
-import { hintWaar, hintWaarom, hintZet } from '../text/hints.ts';
+import { hintWaarom } from '../text/hints.ts';
 import { soortOp } from '../engine/rules.ts';
 import { Begin } from './Begin.tsx';
 import { Bord, licht } from './Bord.tsx';
@@ -29,7 +29,9 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
   const [gereedschap, setGereedschap] = useState<Gereedschap>('potlood');
   const [open, setOpen] = useState<Open>(null);
   const [melding, setMelding] = useState<{ tekst: string; nr: number } | null>(null);
-  const [hint, setHint] = useState<{ h: Hint; stap: 1 | 2 | 3 } | null>(null);
+  const [hint, setHint] = useState<Hint | null>(null);
+  /** Dezelfde hint nog eens bekijken telt niet opnieuw. */
+  const gehad = useRef('');
   const [doel, setDoel] = useState<number | null>(null);
   const [bewaren, setBewaren] = useState(true);
   const [onthul, setOnthul] = useState(begin.klaar);
@@ -75,6 +77,9 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
     return () => clearTimeout(t);
   }, [melding]);
 
+  // Staat er iemand bij of af, dan klopt de uitleg niet meer.
+  useEffect(() => setHint(null), [bord.plaatsen]);
+
   const zet = (b: typeof bord) => setSpel((s) => doe(s, b));
   const opVakje = (cel: number, plaatsen: boolean) => {
     if (gereedschap === 'gum') return zet(gum(bord, cel));
@@ -103,12 +108,10 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
     }
     const h = maakHint(puzzel, bord.plaatsen);
     if (!h) return zeg('Geen hint gevonden.');
-    setHint({ h, stap: 1 });
-    setSpel((s) => ({ ...s, hints: s.hints + 1 }));
-  };
-  const volgendeHint = () => {
-    if (!hint) return;
-    setHint({ ...hint, stap: (hint.stap + 1) as 2 | 3 });
+    setHint(h);
+    const deze = JSON.stringify(bord.plaatsen);
+    if (gehad.current === deze) return;
+    gehad.current = deze;
     setSpel((s) => ({ ...s, hints: s.hints + 1 }));
   };
   const controleer = () => {
@@ -136,21 +139,27 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
   const vink = (i: number) => setSpel((s) => ({ ...s, afgevinkt: s.afgevinkt.includes(i) ? s.afgevinkt.filter((x) => x !== i) : [...s.afgevinkt, i] }));
 
   const vanPersoon = (id: string) => zaak.aanwijzingen.flatMap((a, i) => (a.wie === id ? [i] : []));
-  const nrs = gekozen === 'algemeen' ? algemeen : gekozen ? vanPersoon(gekozen) : [];
-  const l = useMemo(() => licht(kaart, nrs.map((i) => zaak.aanwijzingen[i]!.feit)), [kaart, zaak, gekozen]); // eslint-disable-line
+  // Alleen een hint licht iets op: waar de gebruikte aanwijzingen over gaan, nooit het vakje zelf.
+  const l = useMemo(() => licht(kaart, hint ? hint.puzzel.aanwijzingen.map((a) => a.feit) : []), [kaart, hint]);
   const wijs = useMemo(() => {
-    if (!hint) return undefined;
-    if (hint.stap === 3) return new Set([hint.h.cel]);
-    const lijn = hint.h.lijn;
+    const lijn = hint?.lijn;
     return lijn && new Set(Array.from({ length: n }, (_, i) => (lijn.as === 'rij' ? lijn.welke * n + i : i * n + lijn.welke)));
   }, [hint, n]);
 
   // Gewone functies en geen componenten: anders bouwt React ze bij elke seconde van de klok opnieuw op.
-  const zinKnop = (i: number) => (
-    <button key={i} className={`zin ${spel.afgevinkt.includes(i) ? 'af' : ''}`} aria-pressed={spel.afgevinkt.includes(i)} title="Tik om af te vinken" onClick={() => vink(i)}>
-      <i aria-hidden="true">{ICOON.vink}</i><span><Vet t={zin(kaart, zaak.aanwijzingen[i]!.feit, namen)} /></span>
-    </button>
-  );
+  const geplaatst = (id: string | null) => id !== null && bord.plaatsen[id] !== undefined;
+  const zinKnop = (i: number) => {
+    const a = zaak.aanwijzingen[i]!;
+    // Staat iemand op het bord, dan zijn de aanwijzingen van die persoon vanzelf doorgestreept.
+    const vast = geplaatst(a.wie);
+    const af = vast || spel.afgevinkt.includes(i);
+    return (
+      <button key={i} className={`zin ${af ? 'af' : ''}`} aria-pressed={af} disabled={vast} title={vast ? undefined : 'Tik om af te vinken'} onClick={() => vink(i)}>
+        <i aria-hidden="true">{ICOON.vink}</i><span><Vet t={zin(kaart, a.feit, namen)} /></span>
+      </button>
+    );
+  };
+  const slachtofferzin = <p className={geplaatst(zaak.slachtoffer) ? 'af' : ''}><Vet t={SLACHTOFFERZIN} /></p>;
   const over = (id: string) => {
     const p = lid(id);
     const kenmerken = p.kenmerken.map(kenmerkTekst).join(', ');
@@ -197,7 +206,7 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
       </header>
 
       <Bord
-        kaart={kaart} bord={bord} gekozen={persoon} licht={l} wijs={wijs} richten={richten}
+        kaart={kaart} bord={bord} licht={l} wijs={wijs} richten={richten}
         opRicht={setDoel} opTik={(c) => opVakje(c, tikPlaatst)} opLang={(c) => opVakje(c, !tikPlaatst)}
       />
 
@@ -218,7 +227,7 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
           {vel('zaak', uitleg ? <p>Kies iemand uit het album.</p> : <><div className="wie"><strong>De zaak</strong></div><p>{v.inleiding}</p></>)}
           {personen.map((p) => vel(p.id, <>
             <div className="wie"><strong>{hoofdletter(namen.persoon(p.id))}</strong>{over(p.id)}</div>
-            {p.id === zaak.slachtoffer && <p><Vet t={SLACHTOFFERZIN} /></p>}
+            {p.id === zaak.slachtoffer && slachtofferzin}
             {vanPersoon(p.id).map(zinKnop)}
           </>))}
           {algemeen.length > 0 && vel('algemeen', <><div className="wie"><strong>Voor iedereen</strong></div>{algemeen.map(zinKnop)}</>)}
@@ -247,13 +256,8 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
 
       {hint && (
         <div className="hintkaart" role="dialog" aria-label="Hint">
-          <div className="paneel-kop"><h2>Hint {hint.stap} van 3</h2><button onClick={() => setHint(null)} aria-label="Hint sluiten">{ICOON.kruis}</button></div>
-          {hint.stap === 1 && <p><Vet t={hintWaar(hint.h, namen)} /></p>}
-          {hint.stap === 2 && <ul>{hintWaarom(hint.h, namen, (id) => bord.plaatsen[id] !== undefined).map((r) => <li key={r}><Vet t={r} /></li>)}</ul>}
-          {hint.stap === 3 && <p><Vet t={hintZet(hint.h, namen)} /></p>}
-          {hint.stap < 3
-            ? <button className="knop" onClick={volgendeHint}>{hint.stap === 1 ? 'Leg uit waarom' : 'Toon de zet'}</button>
-            : <button className="knop" onClick={() => { zet(plaats(bord, hint.h.wie, hint.h.cel)); setHint(null); }}>Zet neer</button>}
+          <div className="paneel-kop"><h2>Hint</h2><button onClick={() => setHint(null)} aria-label="Hint sluiten">{ICOON.kruis}</button></div>
+          <ul>{hintWaarom(hint, namen, geplaatst).map((r) => <li key={r}><Vet t={r} /></li>)}</ul>
         </div>
       )}
 
@@ -264,7 +268,7 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
             {personen.map((p) => (
               <li key={p.id}>
                 <button className="mini" aria-label={`Kies ${namen.persoon(p.id)}`} onClick={() => { kies(p.id); setOpen(null); }}><Avatar u={lid(p.id).uiterlijk} dichtbij /></button>
-                <div><strong>{hoofdletter(namen.persoon(p.id))}</strong> {over(p.id)}{p.id === zaak.slachtoffer ? <p><Vet t={SLACHTOFFERZIN} /></p> : vanPersoon(p.id).map((i) => zinKnop(i))}</div>
+                <div><strong>{hoofdletter(namen.persoon(p.id))}</strong> {over(p.id)}{p.id === zaak.slachtoffer ? slachtofferzin : vanPersoon(p.id).map((i) => zinKnop(i))}</div>
               </li>
             ))}
             {algemeen.length > 0 && <li><span className="mini briefje">!</span><div><strong>Voor iedereen</strong>{algemeen.map((i) => zinKnop(i))}</div></li>}
@@ -305,7 +309,7 @@ export const Regels = () => (
     <li>In elke <b>rij</b> en elke <b>kolom</b> staat precies één persoon.</li>
     <li>Alle aanwijzingen zijn waar, ook die van de dader.</li>
     <li>De dader is de enige andere persoon in de kamer van het slachtoffer.</li>
-    <li><b>Vlak naast</b> is links, rechts, boven of onder, in dezelfde kamer. Schuin of door een muur telt niet.</li>
+    <li><b>Direct naast</b> is links, rechts, boven of onder, in dezelfde kamer. Schuin of door een muur telt niet.</li>
     <li>Op een stoel, bed of kleed kan iemand staan, zitten of liggen. Op een tafel of plant niet.</li>
     <li>Een <b>hogere rij</b> ligt dichter bij de bovenkant. De kolom maakt dan niet uit.</li>
     <li>Een <b>hoek</b> heeft muren aan twee aangrenzende kanten.</li>

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { zetAlles } from './hulp.ts';
 
 test.beforeEach(({ page }) => { page.on('pageerror', (e) => { throw e; }); });
 const past = async (p: Page) => expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -68,8 +69,7 @@ test('eigen familie invoeren, spelen, wijzigen en verwijderen', async ({ page: p
   await expect(p.locator('[data-wie]')).toHaveCount(7);
   await p.locator('[data-wie]', { hasText: 'Testje' }).click();
   await expect(p.locator('.vel.aan .over')).toHaveText('Links · een bril');
-  for (let i = 0; i < 7; i++)
-    for (const naam of ['Hint', 'Leg uit waarom', 'Toon de zet', 'Zet neer']) await p.getByRole('button', { name: naam, exact: true }).click();
+  await zetAlles(p);
   await p.getByRole('button', { name: 'Beschuldig de dader' }).click();
   await p.locator('[data-dader]', { hasText: 'Testje' }).click();
   await expect(p.getByText('Een eigen bekentenis.')).toBeVisible();
@@ -125,7 +125,7 @@ test('huisdier, eigen voorwerp en zelf samengestelde zaak', async ({ page: p }, 
   await p.screenshot({ path: `e2e/beelden/tekeningen-${info.project.name}.png` });
   await p.getByRole('dialog').getByRole('button', { name: 'houten stoel' }).click();
   await p.locator('[data-ding="stoel"]').getByRole('textbox').fill('piepende stoel');
-  await expect(p.getByText('“Was vlak naast de piepende stoel.”')).toBeVisible();
+  await expect(p.getByText('“Was direct naast de piepende stoel.”')).toBeVisible();
   await past(p);
   await p.screenshot({ path: `e2e/beelden/spullen-${info.project.name}.png`, fullPage: true });
   await p.goto('/');
@@ -157,8 +157,7 @@ test('huisdier, eigen voorwerp en zelf samengestelde zaak', async ({ page: p }, 
   await p.getByRole('button', { name: 'Verwijder Pluis' }).click();
   await p.goto(zaak);
   await expect(p.getByRole('gridcell', { name: /Pluis de kat/ })).toHaveCount(1);
-  for (let i = 0; i < 7; i++)
-    for (const naam of ['Hint', 'Leg uit waarom', 'Toon de zet', 'Zet neer']) await p.getByRole('button', { name: naam, exact: true }).click();
+  await zetAlles(p);
   await p.getByRole('button', { name: 'Beschuldig de dader' }).click();
   await p.locator('[data-dader]', { hasText: 'Proefje' }).click();
   await expect(p.getByText('Eigen slot van de zaak.')).toBeVisible();
