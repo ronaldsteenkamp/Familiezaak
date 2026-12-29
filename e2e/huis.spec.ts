@@ -66,6 +66,15 @@ test('een huis natekenen, laten controleren en erin spelen tot het einde', async
   await ding(p, 'wasmand', 32);
   await ding(p, 'tuinstoel', 40, 12);
   await expect(p.locator('[data-cel="1"]')).toHaveAttribute('aria-label', /bank$/);
+  // Vasthouden haalt een voorwerp weg, ook als er iets anders gekozen is. Loslaten zet dan niets neer.
+  const bank = (await p.locator('[data-cel="1"]').boundingBox())!;
+  await p.mouse.move(bank.x + 10, bank.y + 10);
+  await p.mouse.down();
+  await expect(p.locator('[data-cel="0"]')).toHaveAttribute('aria-label', 'rij 1, kolom 1, woonkamer');
+  await p.mouse.up();
+  await expect(p.locator('[data-cel="1"]')).toHaveAttribute('aria-label', 'rij 1, kolom 2, woonkamer');
+  await p.getByRole('button', { name: 'Ongedaan maken' }).click();
+  await expect(p.locator('[data-cel="1"]')).toHaveAttribute('aria-label', /bank$/);
   await p.getByRole('button', { name: 'Gum' }).click();
   expect((await p.locator('.tekenplek').boundingBox())!.y).toBeGreaterThanOrEqual(0);
   await tik(p, 12);

@@ -83,6 +83,7 @@ Ontbreekt de browser van Playwright, zet dan `PW_CHROMIUM_PAD` op een al aanwezi
 - Spelen met de standaardpersonages (`familiezaak.standaard`) laat de eigen familie of het pakket onaangeroerd; elke wijziging aan de eigen familie zet het weer uit.
 - Huisdieren en eigen voorwerpen lopen via `src/scenes/aankleding.ts`: een dier neemt de plek van één niet-begaanbaar voorwerp in, een eigen voorwerp krijgt alleen een andere naam. Haal namen in de schermen altijd op met `benoem(kaart, soort)`.
 - Gebruik `kaartVan(spel)` voor de kaart van een zaak, niet rechtstreeks `zoekKaart`.
+- **Zodra de app echt live gaat** (de eigenaar zegt wanneer; nu is het nog een proeftijd): zet `PROEFTIJD` in `src/ui/Album.tsx` op `false`, zodat gesloten zaken niet meer te verwijderen zijn, en pas de browsertest aan.
 - Vrienden staan bij `leden` met `kant: null` en `vriend: true`. Ze mogen dader of slachtoffer zijn; gastrollen (`gasten`) nooit.
 - De duiker is een gastrol voor water (`water: true` in `kaarten.ts`, of de vloer `water` in een eigen huis). Kan een rij of kolom alleen in het water, dan neemt `metDuiker` (`rolverdeling.ts`) hem mee in plaats van een ander zonder rol, nooit van iemand die zelf gekozen is. De generator zet hem in het water. Oude families krijgen hem erbij in `leesFamilie`.
 - Wie de speler in het water neerzet, krijgt daar zwemkleding aan (`src/family/zwemkleding.ts`), en bij de onthulling de dader die echt in het water stond. Nooit eerder tonen: dat verklapt de oplossing. Bril, baard en hoed blijven.
@@ -98,7 +99,7 @@ Ontbreekt de browser van Playwright, zet dan `PW_CHROMIUM_PAD` op een al aanwezi
 - Punten staan in `src/spel/punten.ts` en gelden voor app en server; de server rekent ze zelf uit. Standen, familiestrijd, reeksen en titels: `src/spel/stand.ts` (puur).
 - Scores wachten in localStorage (`familiezaak.scorebord`) tot de server ze bevestigt. Dubbel versturen mag: één score per persoon per dag, de eerste telt.
 - Toegang: sleutel uit de familiecode met een eigen salt. Beheer: aparte code in `prive/pakket/beheer.txt`. De server krijgt van beide alleen een hash, via `npm run publiceer`.
-- Eigen huizen: `src/scenes/eigen.ts` (tekenen, regels, omzetten naar een `Kaart`), `src/scenes/keuring.ts` (24 proefzaken en advies), schermen `Huizen.tsx` en `Huis.tsx`. Ze staan in localStorage (`familiezaak.huizen`) en reizen mee in `familie.locaties`.
+- Eigen huizen: `src/scenes/eigen.ts` (tekenen, regels, omzetten naar een `Kaart`), `src/scenes/keuring.ts` (24 proefzaken en advies), schermen `Huizen.tsx` en `Huis.tsx`. Bij Spullen zet tikken iets neer (bij loslaten) en haalt vasthouden het weg. Ze staan in localStorage (`familiezaak.huizen`) en reizen mee in `familie.locaties`.
 - Alleen gekeurde huizen zijn te kiezen; elke wijziging laat de keuring vervallen. Ze doen niet mee in de dagelijkse zaak. Een zaak in een eigen huis bewaart zijn eigen plattegrond (`spel.kaart`).
 - Meubels: lijnen van 3,2 met een inktlaag eronder (`.diep`), zodat ze net als de gezichten dun-dik zijn. Kleuren gedempt. `node scripts/karton.mjs` tekent de papierkorrel.
 - Standaardteksten zijn kort en alledaags. Geen woordgrappen over het spel zelf en geen drieslagen.

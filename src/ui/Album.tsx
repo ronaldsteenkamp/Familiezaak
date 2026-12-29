@@ -18,6 +18,9 @@ import { Regels } from './Speelscherm.tsx';
 import { Avatar } from './tekening/Avatar.tsx';
 import { isVanVandaag, Vandaag, type Dagbron } from './Vandaag.tsx';
 
+/** In de proeftijd mag je gesloten zaken weggooien. Zet dit op false zodra de app echt live gaat: dan blijven ze bewaard. */
+const PROEFTIJD: boolean = true;
+
 export type Bron = 'eigen' | 'pakket' | 'demo';
 /** `bekend`: iedereen die nog in de familie zit, of null bij de demofamilie. Anderen verdwijnen uit oude zaken. */
 export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bord, naarMeedoen, open, uitleg, naarFamilie, speelStandaard, naarMaken, instellingen, zetInstellingen }: { speelStandaard: () => void; familie: Familie; bron: Bron; dagbron: Dagbron; versteBron: () => Promise<Dagbron>; bekend: ReadonlySet<string> | null; melding: string; bord: ReactNode; naarMeedoen: () => void; naarFamilie: () => void; naarMaken: () => void; open: (id: string) => void; uitleg: () => void; instellingen: Instellingen; zetInstellingen: (i: Instellingen) => void }) {
@@ -58,7 +61,7 @@ export function Album({ familie, bron, dagbron, versteBron, bekend, melding, bor
         <span className="plaat"><Kaartje kaart={kaartVan(s)} /></span>
         <span><strong>{titel(s)}</strong><small>{s.dag && `${langeDag(s.dag.datum)} · `}{s.kaart?.naam ?? FOTO[s.zaak.locatie]}, {s.zaak.n}×{s.zaak.n} · {tijdTekst(s.seconden)}{s.klaar ? ' · opgelost' : ` · ${Object.keys(s.bord.plaatsen).length} van ${s.zaak.n} geplaatst`}</small></span>
       </button>
-      <button className="weg" aria-label="Zaak verwijderen" onClick={() => setWeg(s)}>{ICOON.kruis}</button>
+      {(PROEFTIJD || !s.klaar) && <button className="weg" aria-label="Zaak verwijderen" onClick={() => setWeg(s)}>{ICOON.kruis}</button>}
     </li>
   );
   const vanVandaag = (s: Spel) => isVanVandaag(s, datum, dagbron(datum).versie);
