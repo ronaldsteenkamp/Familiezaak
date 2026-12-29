@@ -385,12 +385,38 @@ Vette woorden zijn in de app ook vet. "een" staat er als er meer van zijn op de 
 
 - Was **schuin naast** **Cokkie**, in dezelfde kamer.
 
-## Hoger, lager, links, rechts
+## Noordelijker, zuidelijker, oostelijker, westelijker
 
-- Was in een **hogere rij** dan **Cokkie**.
-- Was in een **lagere rij** dan **Cokkie**.
-- Was in een kolom **verder naar links** dan **Cokkie**.
-- Was in een kolom **verder naar rechts** dan **Cokkie**.
+- Was **noordelijker** dan **Cokkie**.
+- Was **zuidelijker** dan **Cokkie**.
+- Was **westelijker** dan **Cokkie**.
+- Was **oostelijker** dan **Cokkie**.
+
+## Ten noordwesten van
+
+- Was ten **noordoosten** van **Cokkie**.
+- Was ten **noordwesten** van **Cokkie**.
+- Was ten **zuidoosten** van **Cokkie**.
+- Was ten **zuidwesten** van **Cokkie**.
+
+## Noordelijkste rijen
+
+- Was in de **noordelijkste twee rijen**.
+- Was in de **zuidelijkste twee rijen**.
+- Was in de **oostelijkste twee kolommen**.
+- Was in de **westelijkste twee kolommen**.
+- Was in de **noordelijkste drie rijen**.
+- Was in de **zuidelijkste drie rijen**.
+- Was in de **oostelijkste drie kolommen**.
+- Was in de **westelijkste drie kolommen**.
+- Was in de **noordelijkste vier rijen**.
+- Was in de **zuidelijkste vier rijen**.
+- Was in de **oostelijkste vier kolommen**.
+- Was in de **westelijkste vier kolommen**.
+- Was in de **noordelijkste vijf rijen**.
+- Was in de **zuidelijkste vijf rijen**.
+- Was in de **oostelijkste vijf kolommen**.
+- Was in de **westelijkste vijf kolommen**.
 
 ## Precies zoveel rijen of kolommen
 

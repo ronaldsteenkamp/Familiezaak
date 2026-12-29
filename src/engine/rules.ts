@@ -65,6 +65,11 @@ export function plekFeit(kaart: Kaart, c: number, f: Feit): boolean | undefined 
     case 'naastOpening': return naastOpening(kaart, c, f.soort);
     case 'rij': return rijVan(kaart, c) === f.rij;
     case 'kolom': return kolomVan(kaart, c) === f.kolom;
+    case 'helft': {
+      const x = f.kant === 'noord' || f.kant === 'zuid' ? rijVan(kaart, c) : kolomVan(kaart, c);
+      const helft = Math.floor(kaart.n / 2);
+      return f.kant === 'noord' || f.kant === 'west' ? x < helft : x >= kaart.n - helft;
+    }
     case 'hoek': return inHoek(kaart, c);
     default: return undefined;
   }
@@ -79,6 +84,7 @@ export function paarFeit(kaart: Kaart, a: number, b: number, f: Feit): boolean |
     case 'schuinNaast': return schuinNaast(kaart, a, b);
     case 'richting':
       return f.richting === 'hoger' ? dr < 0 : f.richting === 'lager' ? dr > 0 : f.richting === 'links' ? dk < 0 : dk > 0;
+    case 'windstreek': return (f.ns === 'noord' ? dr < 0 : dr > 0) && (f.ow === 'west' ? dk < 0 : dk > 0);
     case 'afstand': return Math.abs(f.as === 'rij' ? dr : dk) === f.aantal;
     default: return undefined;
   }

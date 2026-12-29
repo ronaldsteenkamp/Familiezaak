@@ -1,4 +1,4 @@
-import type { Aanwijzing, PersoonsFeit, Zaak } from './model.ts';
+import type { Aanwijzing, Feit, PersoonsFeit, Zaak } from './model.ts';
 import { maakZaak, type Opdracht } from './generate.ts';
 import { isWater } from './rules.ts';
 
@@ -14,7 +14,7 @@ export function vulRollen(reserve: Zaak, o: Opdracht): Zaak {
   const anderen = o.spelers.map((s) => s.id).filter((id) => id !== o.slachtoffer && id !== o.dader && !(nat && id === o.duiker));
   for (const rol of reserve.spelers.filter((s) => s !== nat))
     naar.set(rol.id, rol.id === reserve.slachtoffer ? o.slachtoffer : rol.id === reserve.dader ? o.dader : anderen.shift()!);
-  const soort = (f: PersoonsFeit): PersoonsFeit => ('soort' in f && o.vervangen?.[f.soort] ? ({ ...f, soort: o.vervangen[f.soort]! } as PersoonsFeit) : f);
+  const soort = <F extends Feit>(f: F): F => ('soort' in f && o.vervangen?.[f.soort] ? { ...f, soort: o.vervangen[f.soort]! } : f);
   const feit = (g: PersoonsFeit, f = soort(g)): PersoonsFeit =>
     'met' in f ? { ...f, met: naar.get(f.met)! } : 'van' in f ? { ...f, van: naar.get(f.van)! } : f;
   return {
@@ -25,7 +25,7 @@ export function vulRollen(reserve: Zaak, o: Opdracht): Zaak {
     slachtoffer: o.slachtoffer,
     dader: o.dader,
     wapen: o.wapen,
-    aanwijzingen: reserve.aanwijzingen.map((a): Aanwijzing => (a.wie === null ? a : { wie: naar.get(a.wie)!, feit: feit(a.feit) })),
+    aanwijzingen: reserve.aanwijzingen.map((a): Aanwijzing => (a.wie === null ? { ...a, feit: soort(a.feit) } : { wie: naar.get(a.wie)!, feit: feit(a.feit) })),
     oplossing: Object.fromEntries(Object.entries(reserve.oplossing).map(([id, plek]) => [naar.get(id)!, plek])),
   };
 }

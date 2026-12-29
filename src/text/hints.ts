@@ -10,10 +10,7 @@ export const plekTekst = (kaart: Kaart, cel: number) => `*rij ${Math.floor(cel /
 export function hintWaarom(h: Hint, namen: Namen, staatAl: (id: string) => boolean): string[] {
   const { kaart, spelers, aanwijzingen, slachtoffer } = h.puzzel;
   const naam = (i: number) => `*${namen.persoon(spelers[i]!.id)}*`;
-  const alGeplaatst = h.stappen.filter((s) => s.techniek === 'streep' && staatAl(spelers[s.wie[0]!]!.id)).map((s) => naam(s.wie[0]!));
   const uit: string[] = [];
-  if (alGeplaatst.length)
-    uit.push(`De rij en kolom van ${som([...new Set(alGeplaatst)])} ${new Set(alGeplaatst).size > 1 ? 'vallen' : 'valt'} af.`.replace('valt af', 'vallen af'));
 
   const regel = (s: Stap): string | null => {
     const lijnen = s.lijn && som(s.lijn.welke.map((x) => `${s.lijn!.as} ${x + 1}`));

@@ -16,7 +16,9 @@ export const SOORTEN: Record<PersoonsFeit['type'], { vanaf: Niveau; gewicht: [nu
   alleen: { vanaf: 'normaal', gewicht: [0, 2, 2] },
   samen: { vanaf: 'normaal', gewicht: [0, 2.5, 2] },
   schuinNaast: { vanaf: 'normaal', gewicht: [0, 2.5, 2] },
-  richting: { vanaf: 'moeilijk', gewicht: [0, 0, 2.5] },
+  richting: { vanaf: 'normaal', gewicht: [0, 1.5, 2.5] },
+  windstreek: { vanaf: 'normaal', gewicht: [0, 2, 2.5] },
+  helft: { vanaf: 'normaal', gewicht: [0, 1, 1.2] },
   afstand: { vanaf: 'moeilijk', gewicht: [0, 0, 2.5] },
   kenmerkInKamer: { vanaf: 'moeilijk', gewicht: [0, 0, 2] },
   kantInKamer: { vanaf: 'moeilijk', gewicht: [0, 0, 1.5] },
@@ -29,6 +31,7 @@ export const gewicht = (type: PersoonsFeit['type'], niveau: Niveau) => SOORTEN[t
 export function alleFeiten(p: Omit<Puzzel, 'aanwijzingen'>, wie: string): PersoonsFeit[] {
   const { kaart, spelers } = p;
   const uit: PersoonsFeit[] = [{ type: 'hoek' }, { type: 'alleen' }];
+  for (const kant of ['noord', 'zuid', 'oost', 'west'] as const) uit.push({ type: 'helft', kant });
   for (const { id } of kaart.kamers) uit.push({ type: 'inKamer', kamer: id }, { type: 'nietInKamer', kamer: id });
   for (const [soort, vakjes] of begaanbareSoorten(kaart)) {
     uit.push({ type: 'op', soort });
@@ -42,6 +45,7 @@ export function alleFeiten(p: Omit<Puzzel, 'aanwijzingen'>, wie: string): Persoo
     // Samen met het slachtoffer zou de dader meteen verklappen.
     if (id !== p.slachtoffer) uit.push({ type: 'samen', met: id }, { type: 'schuinNaast', met: id });
     for (const richting of ['hoger', 'lager', 'links', 'rechts'] as Richting[]) uit.push({ type: 'richting', richting, van: id });
+    for (const ns of ['noord', 'zuid'] as const) for (const ow of ['oost', 'west'] as const) uit.push({ type: 'windstreek', ns, ow, van: id });
     for (let aantal = 1; aantal < kaart.n; aantal++)
       uit.push({ type: 'afstand', as: 'rij', aantal, van: id }, { type: 'afstand', as: 'kolom', aantal, van: id });
   }

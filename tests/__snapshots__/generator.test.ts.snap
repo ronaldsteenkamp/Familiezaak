@@ -5,49 +5,63 @@ exports[`generator > dezelfde seed geeft altijd dezelfde zaak 1`] = `
   "aanwijzingen": [
     {
       "feit": {
-        "soort": "raam",
-        "type": "naastOpening",
+        "ns": "zuid",
+        "ow": "west",
+        "type": "windstreek",
+        "van": "hilde",
       },
       "wie": "hendrika",
     },
     {
       "feit": {
-        "met": "door",
-        "type": "schuinNaast",
+        "kamer": "K",
+        "type": "inKamer",
       },
       "wie": "siep",
     },
     {
       "feit": {
-        "soort": "hangmat",
-        "type": "naast",
+        "soort": "raam",
+        "type": "naastOpening",
       },
       "wie": "siep",
     },
     {
       "feit": {
-        "soort": "boeien",
+        "soort": "kapiteinsstoel",
         "type": "naast",
       },
       "wie": "door",
     },
     {
       "feit": {
-        "soort": "flamingo",
-        "type": "op",
+        "kamer": "W",
+        "type": "inKamer",
       },
       "wie": "balthasar",
     },
     {
       "feit": {
-        "met": "siep",
-        "type": "samen",
+        "soort": "deur",
+        "type": "naastOpening",
+      },
+      "wie": "balthasar",
+    },
+    {
+      "feit": {
+        "type": "alleen",
+      },
+      "wie": "truida",
+    },
+    {
+      "feit": {
+        "type": "hoek",
       },
       "wie": "truida",
     },
   ],
   "dader": "hendrika",
-  "generatorVersie": 3,
+  "generatorVersie": 4,
   "id": "woonboot-6-normaal-t1",
   "kaart": "woonboot-6",
   "locatie": "woonboot",
@@ -59,24 +73,24 @@ exports[`generator > dezelfde seed geeft altijd dezelfde zaak 1`] = `
       1,
     ],
     "door": [
-      4,
-      4,
+      1,
+      3,
     ],
     "hendrika": [
-      0,
-      0,
+      3,
+      4,
     ],
     "hilde": [
-      1,
       2,
-    ],
-    "siep": [
-      3,
       5,
     ],
+    "siep": [
+      4,
+      0,
+    ],
     "truida": [
+      0,
       2,
-      3,
     ],
   },
   "seed": "t1",
@@ -121,7 +135,7 @@ exports[`generator > dezelfde seed geeft altijd dezelfde zaak 1`] = `
       ],
     },
   ],
-  "stappen": 18,
+  "stappen": 25,
   "wapen": "krant",
   "zwaarte": 3,
 }

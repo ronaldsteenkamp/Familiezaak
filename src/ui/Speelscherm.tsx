@@ -5,9 +5,9 @@ import { kleedVoor } from '../family/zwemkleding.ts';
 import type { Instellingen } from '../opslag/opslag.ts';
 import { bewaar } from '../opslag/opslag.ts';
 import {
-  autoKruisjes, doe, gum, heeftFout, iedereenStaat, kanStaan, kruis, notitie, notitiesOp, ongedaan, opnieuw, plaats, tijdTekst, wieStaatOp, type Spel,
+  autoKruisjes, doe, gum, heeftFout, iedereenStaat, isUitgewerkt, kanStaan, kruis, notitie, notitiesOp, ongedaan, opnieuw, plaats, tijdTekst, wieStaatOp, type Spel,
 } from '../spel/spel.ts';
-import { benoem, hoofdletter, kenmerkTekst, SLACHTOFFERZIN, zin } from '../text/aanwijzingen.ts';
+import { benoem, hoofdletter, kenmerkTekst, metWindstreek, SLACHTOFFERZIN, zin } from '../text/aanwijzingen.ts';
 import { hintWaarom } from '../text/hints.ts';
 import { soortOp } from '../engine/rules.ts';
 import { Begin } from './Begin.tsx';
@@ -152,8 +152,8 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
   const geplaatst = (id: string | null) => id !== null && bord.plaatsen[id] !== undefined;
   const zinKnop = (i: number) => {
     const a = zaak.aanwijzingen[i]!;
-    // Staat iemand op het bord, dan zijn de aanwijzingen van die persoon vanzelf doorgestreept.
-    const vast = geplaatst(a.wie);
+    // Uitgewerkte aanwijzingen zijn vanzelf doorgestreept.
+    const vast = isUitgewerkt(kaart, zaak, bord.plaatsen, a);
     const af = vast || spel.afgevinkt.includes(i);
     return (
       <button key={i} className={`zin ${af ? 'af' : ''}`} aria-pressed={af} disabled={vast} title={vast ? undefined : 'Tik om af te vinken'} onClick={() => vink(i)}>
@@ -265,7 +265,7 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
 
       {open === 'alle' && (
         <Paneel titel="Alle aanwijzingen" sluit={() => setOpen(null)}>
-          <p className="klein">Tik op een zin om hem af te vinken.</p>
+          <p className="klein">Tik op een zin om hem af te vinken.{zaak.aanwijzingen.some((a) => metWindstreek(a.feit)) && ' Het noorden is boven.'}</p>
           <ul className="lijst">
             {personen.map((p) => (
               <li key={p.id}>
@@ -313,7 +313,8 @@ export const Regels = () => (
     <li>De dader is de enige andere persoon in de kamer van het slachtoffer.</li>
     <li><b>Direct naast</b> is links, rechts, boven of onder, in dezelfde kamer. Schuin of door een muur telt niet.</li>
     <li>Op een stoel, bed of kleed kan iemand staan, zitten of liggen. Op een tafel of plant niet.</li>
-    <li>Een <b>hogere rij</b> ligt dichter bij de bovenkant. De kolom maakt dan niet uit.</li>
+    <li>Het <b>noorden</b> is boven, het <b>westen</b> links. <b>Noordelijker</b> is in een hogere rij; de kolom maakt dan niet uit.</li>
+    <li><b>Ten noordwesten van</b> iemand is hoger én verder naar links. Hoe ver maakt niet uit.</li>
     <li>Een <b>hoek</b> heeft muren aan twee aangrenzende kanten.</li>
     <li>Bij "iemand met een bril" of "iemand van een familie" telt de persoon zelf niet mee.</li>
   </ul>

@@ -35,7 +35,7 @@ describe('solver en redeneerder', () => {
       p.aanwijzingen.forEach((a) => soorten.add(a.feit.type));
     }
     expect(technieken.size).toBe(11);
-    expect(soorten.size).toBe(18);
+    expect(soorten.size).toBe(20);
   });
 
   it('meldt tegenspraak bij een onmogelijk bord', () => {

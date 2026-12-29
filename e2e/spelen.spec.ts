@@ -174,11 +174,12 @@ test('een hint legt uit en licht op, maar zet niemand neer', async ({ page: p },
   expect(await bord()).toBe(begin);
   // Dezelfde hint opnieuw bekijken telt één keer.
   await expect.poll(async () => (await spellen(p))[0]!.hints).toBe(1);
-  // Geplaatst is doorgestreept, en weer weg als iemand van het bord gaat.
+  // Geplaatst is doorgestreept, behalve wat over een ander gaat, en weer weg als iemand van het bord gaat.
   const id = z.ids.find((x) => x !== z.slachtoffer)!;
   if ((await wie(p, id).getAttribute('aria-pressed')) !== 'true') await wie(p, id).click();
   const zinnen = p.locator('.vel.aan .zin');
-  const aantal = await zinnen.count();
+  const namen = await p.locator('[data-wie] .naam').allTextContents();
+  const aantal = (await zinnen.allTextContents()).filter((t) => ![...namen, 'iemand'].some((n) => t.includes(n))).length;
   await expect(p.locator('.vel.aan .zin.af')).toHaveCount(0);
   await houd(p, z.plek[id]!);
   await expect(p.locator('.vel.aan .zin.af')).toHaveCount(aantal);

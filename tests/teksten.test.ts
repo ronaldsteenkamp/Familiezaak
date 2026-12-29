@@ -15,7 +15,7 @@ it('alle zinnen, om door te lezen in voorbeelden/aanwijzingen.md', async () => {
   const kop: Record<string, string> = {
     inKamer: 'In een kamer', nietInKamer: 'Niet in een kamer', op: 'Op of in een voorwerp', enigeOp: 'De enige op een voorwerp',
     naast: 'Naast een voorwerp', naastOpening: 'Naast een raam, deur of hekje', rij: 'Rij', kolom: 'Kolom', hoek: 'Hoek', alleen: 'Alleen',
-    samen: 'Samen', schuinNaast: 'Schuin naast', richting: 'Hoger, lager, links, rechts', afstand: 'Precies zoveel rijen of kolommen',
+    samen: 'Samen', schuinNaast: 'Schuin naast', richting: 'Noordelijker, zuidelijker, oostelijker, westelijker', windstreek: 'Ten noordwesten van', helft: 'Noordelijkste rijen', afstand: 'Precies zoveel rijen of kolommen',
     kenmerkInKamer: 'Iemand met een kenmerk', kantInKamer: 'Iemand van een kant', kamerLeeg: 'Algemeen: lege kamer', eenOp: 'Algemeen: precies één',
   };
   const zinnen = new Map<string, Set<string>>(Object.keys(kop).map((t) => [t, new Set()]));

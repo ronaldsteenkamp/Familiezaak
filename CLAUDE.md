@@ -33,7 +33,7 @@ Het volledige plan staat in `prive/plan.md` (alleen lokaal). Lees het bij het be
    Twee personen staan dus nooit naast elkaar; gebruik daarvoor "schuin naast" (zelfde kamer).
 6. Voorwerpen zijn wel of niet begaanbaar. Begaanbaar betekent niet dat er iemand staat.
 7. Ramen en deuren zitten in de muur en zijn geen vakje.
-8. "Hoger dan Y" = een rij dichter bij de bovenkant. "In een hoek" = muren aan twee aangrenzende zijden.
+8. Het noorden is boven. "Noordelijker dan Y" = een rij dichter bij de bovenkant. "Ten noordwesten van Y" = hoger én verder naar links, afstand maakt niet uit. "De noordelijkste drie rijen" = de helft zonder de middelste rij. "In een hoek" = muren aan twee aangrenzende zijden.
 9. "Iemand van kant B was in die kamer": de verdachte zelf telt niet mee.
 10. Precies één oplossing, te vinden zonder gokken.
 
@@ -79,7 +79,7 @@ Ontbreekt de browser van Playwright, zet dan `PW_CHROMIUM_PAD` op een al aanwezi
 - Elke zaak bewaart een `bezetting`: wie er meededen en hoe ze eruitzagen. Zo blijven aanwijzingen over bril, baard, hoed of familie kloppen als iemand later verandert of verdwijnt.
 - Per zaak wisselt een deel van de voorwerpen (`WISSEL` in `voorwerpen.ts`, gekozen in `aankleding.ts`). Begaanbaar wisselt alleen met begaanbaar. In een zelfgetekend huis wisselt niets. Tekeningen van nieuwe voorwerpen en dieren staan in `src/ui/tekening/spullen.tsx`.
 - Nieuwe locatie: kamers en kaarten (7, 8 en 10) in `kaarten.ts`, vloeren in `Vloeren.tsx`, verhalen in `DECOR`, daarna `GENERATOR_VERSIE` ophogen en `npm run reserve`. De verhalen mogen geen kamernaam noemen.
-- Alleen een hint licht iets op het bord op, nooit het kiezen van een persoon. Een hint is één kaartje met de redenering en noemt nooit een vakje. Het slachtoffer komt altijd als laatste hint. Aanwijzingen van iemand die op het bord staat, zijn vanzelf doorgestreept. Dit zijn wensen van de gebruiker.
+- Alleen een hint licht iets op het bord op, nooit het kiezen van een persoon. Een hint is één kaartje met de redenering en noemt nooit een vakje. Het slachtoffer komt altijd als laatste hint. Een hint noemt niet welke rijen en kolommen al afvallen. Aanwijzingen van iemand die op het bord staat, zijn vanzelf doorgestreept, maar gaat een aanwijzing ook over een ander, dan pas als die ander er ook staat (`isUitgewerkt`). Dit zijn wensen van de gebruiker.
 - Spelen met de standaardpersonages (`familiezaak.standaard`) laat de eigen familie of het pakket onaangeroerd; elke wijziging aan de eigen familie zet het weer uit.
 - Huisdieren en eigen voorwerpen lopen via `src/scenes/aankleding.ts`: een dier neemt de plek van één niet-begaanbaar voorwerp in, een eigen voorwerp krijgt alleen een andere naam. Haal namen in de schermen altijd op met `benoem(kaart, soort)`.
 - Gebruik `kaartVan(spel)` voor de kaart van een zaak, niet rechtstreeks `zoekKaart`.

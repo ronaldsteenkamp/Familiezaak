@@ -1,9 +1,9 @@
-import type { Kaart, Zaak } from '../engine/model.ts';
+import type { Aanwijzing, Kaart, Zaak } from '../engine/model.ts';
 import type { Bezetting } from '../family/bezetting.ts';
 import { kleedAan, type Aankleding } from '../scenes/aankleding.ts';
 import { zoekKaart } from '../scenes/kaarten.ts';
 import type { Dag } from './dag.ts';
-import { isBegaanbaar } from '../engine/rules.ts';
+import { genoemde, isBegaanbaar } from '../engine/rules.ts';
 
 export type Bord = {
   /** Vakje per geplaatste persoon. */
@@ -124,3 +124,18 @@ export const kanStaan = (kaart: Kaart, cel: number) => isBegaanbaar(kaart, cel);
 
 export const tijdTekst = (s: number) =>
   `${s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}` : Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+/**
+ * Is deze aanwijzing uitgewerkt met wie er nu op het bord staan? De verdachte zelf moet er staan. Zegt de aanwijzing
+ * ook iets over de plek van een ander, dan blijft hij staan tot die ander er ook staat.
+ */
+export function isUitgewerkt(kaart: Kaart, zaak: Pick<Zaak, 'spelers'>, plaatsen: Bord['plaatsen'], a: Aanwijzing): boolean {
+  if (a.wie === null || plaatsen[a.wie] === undefined) return false;
+  const f = a.feit;
+  const ander = genoemde(f);
+  if (ander !== null) return plaatsen[ander] !== undefined;
+  if (f.type !== 'kantInKamer' && f.type !== 'kenmerkInKamer') return true;
+  const kamer = kaart.kamerVan[plaatsen[a.wie]!];
+  return zaak.spelers.some((s) => s.id !== a.wie && plaatsen[s.id] !== undefined && kaart.kamerVan[plaatsen[s.id]!] === kamer
+    && (f.type === 'kantInKamer' ? s.kant === f.kant : s.kenmerken.includes(f.kenmerk)));
+}

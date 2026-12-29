@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Feit, Puzzel } from '../src/engine/model.ts';
-import { buren, feitWaar, geldigeOpstelling, naastOpening } from '../src/engine/rules.ts';
+import { buren, feitWaar, geldigeOpstelling, naastOpening, plekFeit } from '../src/engine/rules.ts';
+import { KAARTEN } from '../src/scenes/kaarten.ts';
 import { maakKaart } from '../src/scenes/maakKaart.ts';
 import { speler } from './hulp.ts';
 
@@ -73,6 +74,20 @@ describe('aanwijzingen', () => {
     expect(waar({ type: 'schuinNaast', met: 'b' }, c(1, 1), c(2, 0))).toBe(true);
     expect(waar({ type: 'schuinNaast', met: 'b' }, c(1, 1), c(2, 2))).toBe(false);
     expect(waar({ type: 'schuinNaast', met: 'b' }, c(0, 1), c(2, 0))).toBe(false);
+  });
+  it('windstreken', () => {
+    const ten = (ns: 'noord' | 'zuid', ow: 'oost' | 'west') => ({ type: 'windstreek', ns, ow, van: 'b' }) as const;
+    expect(waar(ten('noord', 'west'), c(0, 0), c(2, 1))).toBe(true);
+    expect(waar(ten('noord', 'oost'), c(0, 0), c(2, 1))).toBe(false);
+    expect(waar(ten('zuid', 'west'), c(0, 0), c(2, 1))).toBe(false);
+    expect(waar(ten('zuid', 'oost'), c(2, 1), c(0, 0))).toBe(true);
+    // Van een oneven aantal rijen hoort de middelste nergens bij.
+    const k = KAARTEN.find((x) => x.n === 7)!;
+    const rijen = (kant: 'noord' | 'zuid') => [0, 1, 2, 3, 4, 5, 6].filter((r) => plekFeit(k, r * 7, { type: 'helft', kant }));
+    expect(rijen('noord')).toEqual([0, 1, 2]);
+    expect(rijen('zuid')).toEqual([4, 5, 6]);
+    expect(plekFeit(k, 2, { type: 'helft', kant: 'west' })).toBe(true);
+    expect(plekFeit(k, 3, { type: 'helft', kant: 'oost' })).toBe(false);
   });
   it('richting en afstand', () => {
     expect(waar({ type: 'richting', richting: 'hoger', van: 'b' }, c(0, 1))).toBe(true);

@@ -42,6 +42,7 @@ export type Kaart = {
 /** Leeg lidwoord: de naam staat op zichzelf, zoals bij een huisdier. */
 export type Benaming = { naam: string; lidwoord: 'de' | 'het' | '' };
 
+export type Windstreek = 'noord' | 'zuid' | 'oost' | 'west';
 export type Richting = 'hoger' | 'lager' | 'links' | 'rechts';
 
 /** Een feit over één verdachte. */
@@ -59,6 +60,10 @@ export type PersoonsFeit =
   | { type: 'samen'; met: string }
   | { type: 'schuinNaast'; met: string }
   | { type: 'richting'; richting: Richting; van: string }
+  /** Allebei tegelijk: ten noordwesten is hoger en verder naar links, hoe ver maakt niet uit. */
+  | { type: 'windstreek'; ns: 'noord' | 'zuid'; ow: 'oost' | 'west'; van: string }
+  /** In de buitenste helft van de rijen of kolommen, zonder de middelste. */
+  | { type: 'helft'; kant: Windstreek }
   | { type: 'afstand'; as: 'rij' | 'kolom'; aantal: number; van: string }
   | { type: 'kenmerkInKamer'; kenmerk: string }
   | { type: 'kantInKamer'; kant: Kant };

@@ -6,7 +6,7 @@ import { maakRng, type Rng } from './rng.ts';
 import { zoekOplossingen } from './solver.ts';
 
 /** Ophogen bij elke wijziging die een andere zaak kan opleveren. */
-export const GENERATOR_VERSIE = 3;
+export const GENERATOR_VERSIE = 4;
 
 export type Opdracht = {
   seed: string;
@@ -196,6 +196,6 @@ function kiesAanwijzingen(basis: Basis, pos: number[], niveau: Niveau, rng: Rng)
 /** Twee feiten die samen op één kaartje onzin of herhaling geven. */
 function dubbelop(a: PersoonsFeit, b: PersoonsFeit): boolean {
   const t = [a.type, b.type].sort().join('+');
-  if (['inKamer+nietInKamer', 'enigeOp+op', 'samen+schuinNaast', 'alleen+samen', 'alleen+schuinNaast'].includes(t)) return true;
+  if (['inKamer+nietInKamer', 'enigeOp+op', 'samen+schuinNaast', 'alleen+samen', 'alleen+schuinNaast', 'helft+rij', 'helft+kolom'].includes(t)) return true;
   return genoemde(a) !== null && genoemde(a) === genoemde(b);
 }

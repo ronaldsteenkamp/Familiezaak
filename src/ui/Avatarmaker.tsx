@@ -92,7 +92,7 @@ export function Avatarmaker({ u, zet, familie, id }: { u: Uiterlijk; zet: (u: Ui
           <p className="klein">Het gezicht en het haar blijven hetzelfde. Spijt? Tik onderaan op “Zet terug”.</p>
         </Blok>
       )}
-      {groep === 'Achtergrond' && <>{kleur('Eigen kleur', 'achtergrond', GROND)}<p className="klein">Op het grote bord zijn notities stippen in deze kleur. Kies er een die nog niemand heeft.</p></>}
+      {groep === 'Achtergrond' && <>{kleur('Eigen kleur', 'achtergrond', GROND)}<p className="klein">De kleine foto’s op het bord herken je aan deze kleur. Kies er een die nog niemand heeft.</p></>}
       <div className="knoppen onderaan">
         <button className="knop rustig" onClick={() => { setVorige(vorige ?? u); zet(willekeurigUiterlijk(`${Date.now()}`, u.achtergrond)); }}>Verras me</button>
         {vorige && <button className="knop rustig" onClick={() => { zet(vorige); setVorige(null); }}>Zet terug</button>}

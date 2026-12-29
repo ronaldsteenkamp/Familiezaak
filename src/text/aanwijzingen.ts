@@ -53,9 +53,9 @@ export function zin(kaart: Kaart, f: Feit, namen: Namen): string {
     case 'samen': return `Was in *dezelfde kamer* als ${naam(f.met)}.`;
     case 'schuinNaast': return `Was *schuin naast* ${naam(f.met)}, in dezelfde kamer.`;
     case 'richting':
-      return f.richting === 'hoger' || f.richting === 'lager'
-        ? `Was in een *${f.richting === 'hoger' ? 'hogere' : 'lagere'} rij* dan ${naam(f.van)}.`
-        : `Was in een kolom *verder naar ${f.richting}* dan ${naam(f.van)}.`;
+      return `Was *${{ hoger: 'noordelijker', lager: 'zuidelijker', links: 'westelijker', rechts: 'oostelijker' }[f.richting]}* dan ${naam(f.van)}.`;
+    case 'windstreek': return `Was ten *${f.ns}${f.ow}en* van ${naam(f.van)}.`;
+    case 'helft': return `Was in de *${f.kant}elijkste ${TELWOORD[Math.floor(kaart.n / 2)]} ${f.kant === 'noord' || f.kant === 'zuid' ? 'rijen' : 'kolommen'}*.`;
     case 'afstand': {
       const eenheid = f.as === 'rij' ? (f.aantal === 1 ? 'rij' : 'rijen') : f.aantal === 1 ? 'kolom' : 'kolommen';
       return `Was precies *${TELWOORD[f.aantal]} ${eenheid}* bij ${naam(f.van)} vandaan.`;
@@ -66,5 +66,8 @@ export function zin(kaart: Kaart, f: Feit, namen: Namen): string {
     case 'eenOp': return `Precies *één persoon* ${op(f.soort).werkwoord} ${op(f.soort).voorzetsel} ${voorwerp(kaart, f.soort)}.`;
   }
 }
+
+/** Staat er een windstreek in de zin? Dan helpt het om te weten waar het noorden is. */
+export const metWindstreek = (f: Feit) => ['richting', 'windstreek', 'helft'].includes(f.type);
 
 export const SLACHTOFFERZIN = 'Was alleen met de *dader*.';

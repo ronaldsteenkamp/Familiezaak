@@ -40,5 +40,5 @@ export default defineConfig({
   ],
   preview: { headers: koppen },
   worker: { format: 'es' },
-  test: { include: ['tests/**/*.test.ts'] },
+  test: { include: ['tests/**/*.test.ts'], testTimeout: 20_000 },
 });

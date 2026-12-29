@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { maakHint } from '../src/engine/hint.ts';
 import { redeneer } from '../src/engine/deduce.ts';
 import { maakZaak } from '../src/engine/generate.ts';
-import type { Zaak } from '../src/engine/model.ts';
+import type { PersoonsFeit, Zaak } from '../src/engine/model.ts';
 import { zoekOplossingen } from '../src/engine/solver.ts';
 import { DEMOFAMILIE } from '../src/family/demo.ts';
 import { kiesWapen, verdeelRollen } from '../src/family/rolverdeling.ts';
 import { KAARTEN } from '../src/scenes/kaarten.ts';
 import { NIVEAU_VAN } from '../src/scenes/niveaus.ts';
-import { autoKruisjes, doe, gum, heeftFout, iedereenStaat, kruis, LEEG_BORD, nieuwSpel, notitie, notitiesOp, ongedaan, opnieuw, plaats, tijdTekst } from '../src/spel/spel.ts';
+import { autoKruisjes, doe, gum, heeftFout, iedereenStaat, isUitgewerkt, kruis, LEEG_BORD, nieuwSpel, notitie, notitiesOp, ongedaan, opnieuw, plaats, tijdTekst } from '../src/spel/spel.ts';
 import { UITLEGKAART, uitlegZaak } from '../src/spel/uitleg.ts';
 import { hintWaarom } from '../src/text/hints.ts';
 import type { Namen } from '../src/text/aanwijzingen.ts';
@@ -75,6 +75,23 @@ describe('uitleg', () => {
     expect(h.wie).not.toBe(z.slachtoffer);
     expect(h.stappen.map((s) => s.techniek)).toEqual(['aanwijzing', 'plaats']);
   });
+});
+
+it('een aanwijzing over een ander is pas uitgewerkt als die ander er ook staat', () => {
+  const z = uitlegZaak();
+  const [a, b, c] = z.spelers.map((s) => s.id) as [string, string, string];
+  const op = (feit: PersoonsFeit, plaatsen: Record<string, number>) => isUitgewerkt(UITLEGKAART, z, plaatsen, { wie: a, feit });
+  const ten: PersoonsFeit = { type: 'windstreek', ns: 'noord', ow: 'west', van: b };
+  expect(op(ten, { [a]: 0 })).toBe(false);
+  expect(op(ten, { [b]: 9 })).toBe(false);
+  expect(op(ten, { [a]: 0, [c]: 9 })).toBe(false);
+  expect(op(ten, { [a]: 0, [b]: 9 })).toBe(true);
+  expect(op({ type: 'hoek' }, { [a]: 0 })).toBe(true);
+  // "Iemand van een familie": pas als zo iemand in dezelfde kamer staat.
+  const kant = z.spelers.find((s) => s.id === b)!.kant!;
+  expect(op({ type: 'kantInKamer', kant }, { [a]: 0 })).toBe(false);
+  expect(op({ type: 'kantInKamer', kant }, { [a]: 0, [b]: 2 })).toBe(false);
+  expect(op({ type: 'kantInKamer', kant }, { [a]: 0, [b]: 5 })).toBe(true);
 });
 
 describe('hints', () => {

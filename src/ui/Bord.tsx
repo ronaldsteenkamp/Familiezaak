@@ -1,6 +1,6 @@
 import { memo, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import type { Feit, Kaart } from '../engine/model.ts';
-import { isBegaanbaar, soortOp } from '../engine/rules.ts';
+import { isBegaanbaar, plekFeit, soortOp } from '../engine/rules.ts';
 import { kleedVoor } from '../family/zwemkleding.ts';
 import { autoKruisjes, wieStaatOp, type Bord as BordStand } from '../spel/spel.ts';
 import { benoem } from '../text/aanwijzingen.ts';
@@ -126,6 +126,7 @@ export function licht(kaart: Kaart, feiten: Feit[]): Licht {
     for (let c = 0; c < kaart.n ** 2; c++) {
       if ('kamer' in f && kaart.kamers[kaart.kamerVan[c]!]!.id === f.kamer) cellen.add(c);
       if ('soort' in f && soortOp(kaart, c) === f.soort) cellen.add(c);
+      if (f.type === 'helft' && plekFeit(kaart, c, f)) cellen.add(c);
       if (f.type === 'rij' && Math.floor(c / kaart.n) === f.rij) cellen.add(c);
       if (f.type === 'kolom' && c % kaart.n === f.kolom) cellen.add(c);
     }
@@ -265,14 +266,6 @@ export function Bord({ kaart, bord, licht: l, wijs, richten, opRicht, opTik, opL
           // Volgorde van de kaartjes, zodat een notitie nooit van plek wisselt met een ander.
           const wie = Object.keys(bord.notities).filter((p) => bord.plaatsen[p] === undefined && bord.notities[p]!.includes(c));
           if (!wie.length) return null;
-          if (groot)
-            return (
-              <g key={c} transform={plekVan(c)}>
-                {wie.slice(0, 9).map((p, i) => (
-                  <circle key={p} data-notitie={p} cx={24 + (i % 3) * 27} cy={78 - Math.floor(i / 3) * 27} r={11.5} fill={lid(p).uiterlijk.achtergrond} stroke={INKT} strokeWidth={4.5} />
-                ))}
-              </g>
-            );
           const zichtbaar = wie.length > 4 ? wie.slice(0, 3) : wie;
           return (
             <g key={c} transform={plekVan(c)}>
