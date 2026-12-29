@@ -100,7 +100,7 @@ export function verhaal(zaak: Pick<Zaak, 'seed' | 'wapen' | 'slachtoffer' | 'dad
     return {
       ...vertel(zaak, namen, feest, MILDE_VONDST[m.titel], false),
       titel: m.titel,
-      inleiding: `${slachtoffer} ${m.gemist}. Eén ander was op dat moment in dezelfde kamer.`,
+      inleiding: `${slachtoffer} ${m.gemist}.`,
       motief: m.motief,
       bekentenis: bekentenis || rng.kies(BEKENTENISSEN),
       laatsteWoorden: '',
@@ -112,7 +112,7 @@ export function verhaal(zaak: Pick<Zaak, 'seed' | 'wapen' | 'slachtoffer' | 'dad
   return {
     ...vertel(zaak, namen, feest, VONDST[zaak.wapen], true),
     titel: TITELS[zaak.wapen] ?? 'Een onbekend voorwerp',
-    inleiding: `${slachtoffer} is gevonden naast ${wapen}. Eén ander was op dat moment in dezelfde kamer.`,
+    inleiding: `${slachtoffer} is gevonden naast ${wapen}.`,
     motief: motief || rng.kies(MOTIEVEN),
     bekentenis: bekentenis || rng.kies(BEKENTENISSEN),
     laatsteWoorden: profiel(zaak.slachtoffer).laatsteWoorden || '',
