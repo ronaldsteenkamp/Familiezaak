@@ -3,7 +3,7 @@ import type { Uiterlijk, Uitdrukking } from '../../family/uiterlijk.ts';
 import { CREME, Klein, L, licht, meng, OPEN as open, PEN, rek, ROMP, rond, schuif, spiegel, V } from './inkt.tsx';
 import { haarRand, HOEDEN, type NieuweHoed } from './hoeden.tsx';
 import { KAPSELS, type Haar } from './kapsels.ts';
-import { EXTRAS, VERSIERING } from './opsmuk.tsx';
+import { EXTRAS, VERSIERING, wangplek } from './opsmuk.tsx';
 import { PAKKEN, type NieuwPak } from './pakken.tsx';
 import { omtrek, vlak, type Punten } from './penseel.ts';
 
@@ -541,7 +541,7 @@ export const AvatarTekening = memo(function AvatarTekening({ u, stand = 'neutraa
         <V k={u.huid} p={hoofd} />
         {HOGE_HAARLIJN.has(u.kapsel) && <path d={vlak(rek(VOORHOOFD, 1 + (f - 1) * 0.6))} fill={u.huid} />}
         {u.blos && [35, 66].map((x) => <ellipse key={x} cx={50 + (x - 50) * Math.min(1, f * 0.97) + (f < 1 ? (x < 50 ? 3 : -3) : 0)} cy={x < 50 ? 61.5 : 61} rx="6" ry="4" fill={wang} opacity="0.28" />)}
-        {u.sproeten && !klein && [[36, 59], [40, 61], [37, 63], [62, 59], [66, 61], [62, 63]].map(([x, y]) => <circle key={`${x},${y}`} cx={x} cy={y} r="0.9" fill={meng(u.huid, '#7a3418', 0.5)} />)}
+        {u.sproeten && !klein && [[36, 59], [40, 61], [37, 63], [62, 59], [66, 61], [62, 63]].map(([x, y]) => <circle key={`${x},${y}`} cx={u.hoofd === 'smal' ? 50 + (x! - 50) * f : x} cy={y} r="0.9" fill={meng(u.huid, '#7a3418', 0.5)} />)}
         {u.baard === 'stoppels' && <path d={vlak(hoofd.map(([x, y]) => [50 + (x - 50) * (y < 60 ? 0.88 : 0.96), y < 60 ? 66 - Math.abs(x - 50) * 0.33 : 50 + (y - 50) * 0.96] as const))} fill={u.haar} opacity="0.24" />}
         {u.baard === 'baard' && <><V k={u.haar} p={baard} /><path d={vlak([[41, 69], [50, 66.5], [60, 68], [58, 74], [51, 76.5], [44, 75]])} fill={u.huid} /><Strepen haar={u.haar} p={[[[34, 70], [38, 77]], [[66, 70], [62, 77]], [[50, 79], [51, 83]]]} /></>}
         {u.baard === 'vol' && (
@@ -577,7 +577,7 @@ export const AvatarTekening = memo(function AvatarTekening({ u, stand = 'neutraa
         <Bril u={u} deel="montuur" stand={stand} />
         <Wenkbrauwen u={u} stand={stand} />
         <Neus u={u} />
-        {u.extra && EXTRAS[u.extra]()}
+        {u.extra && <g transform={wangplek(u.extra, hoofd)}>{EXTRAS[u.extra]()}</g>}
         {u.versiering && !u.hoed && VERSIERING[u.versiering](u.versieringkleur ?? VERSIERINGKLEUR[u.versiering] ?? '#b9503f')}
         {u.oorbel && [50 - 25 * f, 50 + 25 * f].map((x) => <V key={x} d={1.7} k={u.oorbel!} p={[[x, 62], [x + 2.8, 65.6], [x, 69.6], [x - 2.8, 65.6]]} />)}
         {u.headset && <Headset u={u} f={f} klein={klein} />}

@@ -34,7 +34,7 @@ export const EXTRAS = {
   clownsneus: () => <><V k="#cf3f33" p={rond(51, 60, 7, 6.6, 10)} /><circle cx="53.5" cy="57.5" r="1.6" fill="#fff" opacity="0.8" /></>,
   heldenmasker: () => <Masker />,
   snorharen: () => <><V k="#c26a72" d={1.4} p={[[46.5, 58], [55.5, 58], [51, 63]]} />{[-1, 1].map((s) => [0, 1, 2].map((i) => <L key={`${s}${i}`} d={1.5} p={[[51 + s * 13, 62 + i * 2.6], [51 + s * 28, 58.5 + i * 4.4]]} />))}</>,
-  pleister: () => <g transform="rotate(-24 65 62)"><V k="#e8c79c" d={1.5} p={[[57, 59.5], [57, 59.5], [73, 59.5], [73, 59.5], [73, 65], [73, 65], [57, 65], [57, 65]]} /><path d="M62.5 60H67.500V64.500H62.500Z" fill="#cfa87a" /></g>,
+  pleister: () => <g transform="translate(65 62) rotate(-32) scale(0.68 0.8) translate(-65 -62)"><V k="#e8c79c" d={1.7} p={[[57, 59.5], [57, 59.5], [73, 59.5], [73, 59.5], [73, 65], [73, 65], [57, 65], [57, 65]]} /><path d="M62.5 60H67.500V64.500H62.500Z" fill="#cfa87a" /></g>,
   moedervlek: () => <circle cx="61.5" cy="66" r="1.5" fill={PEN} />,
   litteken: () => <><L d={1.9} k="#a8483f" p={[[66, 55], [69, 61], [68, 68]]} /><L d={1.4} k="#a8483f" p={[[65, 59], [71, 58]]} /><L d={1.4} k="#a8483f" p={[[66, 63.5], [72, 63]]} /></>,
   strepen: () => <>{[[31, 45], [57, 71]].map(([a, b]) => <g key={a}><L d={2.8} k="#b9503f" p={[[a!, 59], [b!, 58.5]]} /><L d={2.8} k="#f7f5ee" p={[[a! + 1, 62.5], [b! - 1, 62]]} /></g>)}</>,
@@ -51,3 +51,21 @@ export const EXTRAS = {
 const Masker = () => <path d={vlak([[24, 45], [36, 40], [50, 44], [64, 39.5], [76, 44], [73, 56], [62, 60], [51, 54], [40, 61], [28, 57]]) + vlak(rond(40, 51, 6.6, 5.8, 9)) + vlak(rond(61, 50.2, 6.6, 5.8, 9))} fill={PEN} fillRule="evenodd" />;
 export type Versiering = keyof typeof VERSIERING;
 export type Extra = keyof typeof EXTRAS;
+
+/** Hoe ver deze versiering links en rechts van het midden komt. Op een smal hoofd schuift hij naar binnen, zodat hij op de wang blijft. */
+const WANG: Partial<Record<Extra, number>> = { pleister: 20.5, litteken: 22.5, strepen: 21.5, sterren: 21 };
+export function wangplek(extra: Extra, hoofd: readonly (readonly [number, number])[]): string | undefined {
+  const uit = WANG[extra];
+  if (!uit) return undefined;
+  // De smalste kant van het hoofd op de hoogte van de wang. De pleister zit schuin, met zijn buitenkant hoog.
+  const ruimte = Math.min(...(extra === 'pleister' ? [58, 61] : [56, 62, 68]).flatMap((y) => {
+    const x = hoofd.flatMap((a, i) => {
+      const b = hoofd[(i + 1) % hoofd.length]!;
+      return (a[1] <= y) === (b[1] <= y) ? [] : [a[0] + ((y - a[1]) / (b[1] - a[1])) * (b[0] - a[0])];
+    });
+    return [Math.max(...x) - 50, 50 - Math.min(...x)];
+  })) - 1.5;
+  if (ruimte >= uit) return undefined;
+  // Een pleister of litteken schuift op, versiering op beide wangen wordt smaller.
+  return extra === 'pleister' || extra === 'litteken' ? `translate(${(ruimte - uit).toFixed(1)} 0)` : `translate(50 0) scale(${(ruimte / uit).toFixed(3)} 1) translate(-50 0)`;
+}
