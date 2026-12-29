@@ -39,8 +39,10 @@ export function Huis({ huis: l, zet, bewaard, terug }: { huis: EigenLocatie; zet
   const nu = useRef(l);
   nu.current = l;
   const verfde = useRef<number | null>(null);
+  /** Een vinger op het bord bij Spullen: loslaten zet neer, vasthouden haalt weg. */
+  const druk = useRef<{ cel: number; x: number; y: number; klok?: ReturnType<typeof setTimeout> } | null>(null);
   const werker = useRef<Worker | null>(null);
-  useEffect(() => () => werker.current?.terminate(), []);
+  useEffect(() => () => { werker.current?.terminate(); clearTimeout(druk.current?.klok); }, []);
 
   const kaart = useMemo(() => naarKaart(l), [l]);
   const fouten = useMemo(() => foutenIn(l), [l]);
@@ -85,6 +87,7 @@ export function Huis({ huis: l, zet, bewaard, terug }: { huis: EigenLocatie; zet
     if (naar) wijzig(naar);
     else setZeg(`${hoofdletter(voorwerpSoort(soort).naam)} past hier niet. Er zijn twee vrije vakjes naast elkaar nodig, in dezelfde kamer.`);
   };
+  const stopDruk = () => { clearTimeout(druk.current?.klok); druk.current = null; };
   const omlaag = (e: PointerEvent) => {
     if (e.button || !e.isPrimary) return;
     const { x, y } = plek(e);
@@ -95,15 +98,29 @@ export function Huis({ huis: l, zet, bewaard, terug }: { huis: EigenLocatie; zet
       const past = (o: Omit<Gat, 'soort'>) => pastGat(nu.current, { ...o, soort: stand });
       return gat(randen(r, k).filter((o) => past(o) && ver(o) < 0.5).sort((a, b) => ver(a) - ver(b))[0], stand);
     }
-    if (stand !== 'spullen') {
-      vlak.current!.setPointerCapture(e.pointerId);
-      verfde.current = r * n + k;
+    const cel = r * n + k;
+    vlak.current!.setPointerCapture(e.pointerId);
+    if (stand === 'spullen') {
+      stopDruk();
+      druk.current = { cel, x: e.clientX, y: e.clientY };
+      if (dingOp(nu.current, cel))
+        druk.current.klok = setTimeout(() => {
+          druk.current = null;
+          setZeg('');
+          navigator.vibrate?.(12);
+          wijzig(gum(nu.current, cel));
+        }, 420);
+      return;
     }
+    verfde.current = cel;
     // Eén veeg is één stap terug, ook als het eerste vakje al goed was.
-    if (stand === 'kamers' || stand === 'gum') { const oud = nu.current; setVorige((v) => [...v.slice(-49), oud]); }
-    doe(r * n + k, stand === 'spullen');
+    const oud = nu.current;
+    setVorige((v) => [...v.slice(-49), oud]);
+    doe(cel, false);
   };
   const schuif = (e: PointerEvent) => {
+    const d = druk.current;
+    if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12) stopDruk();
     if (verfde.current === null) return;
     const { x, y } = plek(e);
     const [r1, k1] = [Math.floor(y), Math.floor(x)];
@@ -113,7 +130,14 @@ export function Huis({ huis: l, zet, bewaard, terug }: { huis: EigenLocatie; zet
     for (let i = 1; i <= stappen; i++) doe(Math.round(r0 + ((r1 - r0) * i) / stappen) * n + Math.round(k0 + ((k1 - k0) * i) / stappen), false);
     verfde.current = r1 * n + k1;
   };
+  const omhoog = () => {
+    const d = druk.current;
+    stopDruk();
+    if (d) doe(d.cel);
+    los();
+  };
   const los = () => {
+    stopDruk();
     if (verfde.current === null) return;
     verfde.current = null;
     setVorige((v) => (v.at(-1) === nu.current ? v.slice(0, -1) : v));
@@ -174,7 +198,7 @@ export function Huis({ huis: l, zet, bewaard, terug }: { huis: EigenLocatie; zet
         <div className="bordvak">
           <svg viewBox={`-${RAND} -${RAND} ${n * 100 + 2 * RAND} ${n * 100 + 2 * RAND}`} aria-hidden="true"><Plattegrond kaart={kaart} /></svg>
           <div ref={vlak} className="vlak richten" role="grid" aria-label={`Tekening, ${n} bij ${n} vakjes`} style={{ gridTemplateColumns: `repeat(${n}, 1fr)`, padding: `${(RAND / (n * 100 + 18)) * 100}%` }}
-            onPointerDown={omlaag} onPointerMove={schuif} onPointerUp={los} onPointerCancel={los} onContextMenu={(e) => e.preventDefault()} onKeyDown={toets}>
+            onPointerDown={omlaag} onPointerMove={schuif} onPointerUp={omhoog} onPointerCancel={los} onContextMenu={(e) => e.preventDefault()} onKeyDown={toets}>
             {l.kamerVan.map((id, c) => (
               <button key={c} type="button" role="gridcell" data-cel={c} tabIndex={c === focus ? 0 : -1} onFocus={() => setFocus(c)} onClick={(e) => e.detail === 0 && viaToets(c)}
                 aria-label={[`rij ${Math.floor(c / n) + 1}, kolom ${(c % n) + 1}`, l.kamers.find((x) => x.id === id)!.naam, dingOp(l, c) && voorwerpSoort(dingOp(l, c)!.soort).naam].filter(Boolean).join(', ')} />
@@ -200,7 +224,7 @@ export function Huis({ huis: l, zet, bewaard, terug }: { huis: EigenLocatie; zet
         )}
         {stand === 'spullen' && (
           <>
-            <p>Kies een voorwerp en tik op een vakje. Tik nog een keer om een groot voorwerp te draaien.</p>
+            <p>Kies een voorwerp en tik op een vakje. Tik nog een keer om een groot voorwerp te draaien. Houd het vast om het weg te halen.</p>
             {groep('Hier kan iemand op of in', true)}
             {groep('Hier kan niemand staan', false)}
           </>
