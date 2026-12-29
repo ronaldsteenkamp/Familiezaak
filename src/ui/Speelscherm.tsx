@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { maakHint, type Hint } from '../engine/hint.ts';
 import type { Kaart } from '../engine/model.ts';
+import { kleedVoor } from '../family/zwemkleding.ts';
 import type { Instellingen } from '../opslag/opslag.ts';
 import { bewaar } from '../opslag/opslag.ts';
 import {
@@ -147,6 +148,7 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
   }, [hint, n]);
 
   // Gewone functies en geen componenten: anders bouwt React ze bij elke seconde van de klok opnieuw op.
+  const gezicht = (id: string) => kleedVoor(kaart, id, lid(id).uiterlijk, bord.plaatsen[id]);
   const geplaatst = (id: string | null) => id !== null && bord.plaatsen[id] !== undefined;
   const zinKnop = (i: number) => {
     const a = zaak.aanwijzingen[i]!;
@@ -237,7 +239,7 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
           {personen.map((p) => (
             <button key={p.id} className="foto" data-wie={p.id} aria-pressed={p.id === gekozen} onClick={() => kies(p.id === gekozen ? null : p.id)}>
               <span className="plaat">
-                <Avatar u={lid(p.id).uiterlijk} stand={p.id === zaak.slachtoffer ? 'slachtoffer' : p.id === gekozen ? 'verdacht' : 'neutraal'} dichtbij={kolommen > 4} />
+                <Avatar u={gezicht(p.id)} stand={p.id === zaak.slachtoffer ? 'slachtoffer' : p.id === gekozen ? 'verdacht' : 'neutraal'} dichtbij={kolommen > 4} />
                 <i /><i /><i /><i />
                 {bord.plaatsen[p.id] !== undefined && <em aria-label="staat op het bord">{ICOON.vink}</em>}
               </span>
@@ -267,7 +269,7 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
           <ul className="lijst">
             {personen.map((p) => (
               <li key={p.id}>
-                <button className="mini" aria-label={`Kies ${namen.persoon(p.id)}`} onClick={() => { kies(p.id); setOpen(null); }}><Avatar u={lid(p.id).uiterlijk} dichtbij /></button>
+                <button className="mini" aria-label={`Kies ${namen.persoon(p.id)}`} onClick={() => { kies(p.id); setOpen(null); }}><Avatar u={gezicht(p.id)} dichtbij /></button>
                 <div><strong>{hoofdletter(namen.persoon(p.id))}</strong> {over(p.id)}{p.id === zaak.slachtoffer ? slachtofferzin : vanPersoon(p.id).map((i) => zinKnop(i))}</div>
               </li>
             ))}
@@ -280,7 +282,7 @@ export function Speelscherm({ begin, kaart, instellingen, zetInstellingen, terug
           <div className="fotos kies">
             {personen.filter((p) => p.id !== zaak.slachtoffer).map((p) => (
               <button key={p.id} className="foto" data-dader={p.id} onClick={() => beschuldig(p.id)}>
-                <span className="plaat"><Avatar u={lid(p.id).uiterlijk} stand="verdacht" /></span><span className="naam">{namen.persoon(p.id).replace(/^de /, '')}</span>
+                <span className="plaat"><Avatar u={gezicht(p.id)} stand="verdacht" /></span><span className="naam">{namen.persoon(p.id).replace(/^de /, '')}</span>
               </button>
             ))}
           </div>

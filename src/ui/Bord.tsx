@@ -1,6 +1,7 @@
 import { memo, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import type { Feit, Kaart } from '../engine/model.ts';
 import { isBegaanbaar, soortOp } from '../engine/rules.ts';
+import { kleedVoor } from '../family/zwemkleding.ts';
 import { autoKruisjes, wieStaatOp, type Bord as BordStand } from '../spel/spel.ts';
 import { benoem } from '../text/aanwijzingen.ts';
 import { kamernamen } from './kamernamen.ts';
@@ -292,7 +293,7 @@ export function Bord({ kaart, bord, licht: l, wijs, richten, opRicht, opTik, opL
 
         {Object.entries(bord.plaatsen).map(([p, c]) => (
           <g key={p} transform={`${plekVan(c)} translate(${groot ? 6 : 12} ${groot ? 6 : 12}) scale(${groot ? 0.88 : 0.76})`} data-persoon={p}>
-            <g clipPath={`url(#${id}munt)`}><AvatarTekening u={lid(p).uiterlijk} klein={groot} /></g>
+            <g clipPath={`url(#${id}munt)`}><AvatarTekening u={kleedVoor(kaart, p, lid(p).uiterlijk, c)} klein={groot} /></g>
             <circle cx="50" cy="50" r="46" fill="none" stroke={INKT} strokeWidth="7" />
             {l.personen.includes(p) && <circle cx="50" cy="50" r="53" fill="none" stroke="#f6df6e" strokeWidth="7" />}
           </g>

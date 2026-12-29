@@ -1,3 +1,4 @@
+import { kleedVoor } from '../family/zwemkleding.ts';
 import { kaartVan, tijdTekst, type Spel } from '../spel/spel.ts';
 import { hoofdletter, inKamer } from '../text/aanwijzingen.ts';
 import type { Verhaal } from '../text/verhaal.ts';
@@ -11,10 +12,11 @@ export function Onthulling({ spel, verhaal: v, terug, bekijk, naarScorebord }: {
   const p = lid(dader);
   const over = [p.bijnaam && `“${p.bijnaam}”`, p.beroep].filter(Boolean).join(', ');
   const wie = p.aanspreekvorm === 'naam' ? namen.persoon(dader) : p.aanspreekvorm;
-  const u = lid(dader).uiterlijk;
   // De uitleg heeft een eigen kaart en geen verhaal.
   const [r, k] = spel.zaak.oplossing[slachtoffer]!;
   const kaart = spel.id === 'uitleg' ? null : kaartVan(spel);
+  const [dr, dk] = spel.zaak.oplossing[dader]!;
+  const u = kaart ? kleedVoor(kaart, dader, p.uiterlijk, dr * kaart.n + dk) : p.uiterlijk;
   const plek = kaart && inKamer(kaart.kamers[kaart.kamerVan[r * kaart.n + k]!]!);
   return (
     <main className="scherm onthulling">

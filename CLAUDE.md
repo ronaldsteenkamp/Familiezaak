@@ -85,6 +85,7 @@ Ontbreekt de browser van Playwright, zet dan `PW_CHROMIUM_PAD` op een al aanwezi
 - Gebruik `kaartVan(spel)` voor de kaart van een zaak, niet rechtstreeks `zoekKaart`.
 - Vrienden staan bij `leden` met `kant: null` en `vriend: true`. Ze mogen dader of slachtoffer zijn; gastrollen (`gasten`) nooit.
 - De duiker is een gastrol voor water (`water: true` in `kaarten.ts`, of de vloer `water` in een eigen huis). Kan een rij of kolom alleen in het water, dan neemt `metDuiker` (`rolverdeling.ts`) hem mee in plaats van een ander zonder rol, nooit van iemand die zelf gekozen is. De generator zet hem in het water. Oude families krijgen hem erbij in `leesFamilie`.
+- Wie de speler in het water neerzet, krijgt daar zwemkleding aan (`src/family/zwemkleding.ts`), en bij de onthulling de dader die echt in het water stond. Nooit eerder tonen: dat verklapt de oplossing. Bril, baard en hoed blijven.
 - Familiepakket: `src/family/pakket.ts` (AES-GCM, PBKDF2, code van 20 tekens). `public/pakket.json` is versleuteld, staat in `.gitignore` en gaat alleen via `npm run publiceer` naar de site. Zo komt er nooit een pakket in de git-geschiedenis.
 - Het pakketbestand bevat de nieuwste familie en zo nodig de vorige. `vanaf` bepaalt welke voor de dagelijkse zaak telt; een nieuw pakket gaat altijd de volgende dag in.
 - Dagelijkse zaak en feestzaken: `src/spel/dag.ts`. Verandert de uitkomst daarvan (verdeling, locatie, aankleding), hoog dan ook `GENERATOR_VERSIE` op.

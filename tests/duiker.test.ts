@@ -7,6 +7,8 @@ import { zoekOplossingen } from '../src/engine/solver.ts';
 import { leesFamilie, schrijfFamilie } from '../src/family/bestand.ts';
 import { DEMOFAMILIE } from '../src/family/demo.ts';
 import { DUIKER, metDuiker, moetTeWater, verdeelRollen, verdeelZelf } from '../src/family/rolverdeling.ts';
+import { kenmerkenVan } from '../src/family/uiterlijk.ts';
+import { kleedVoor, UITDEEL } from '../src/family/zwemkleding.ts';
 import { KAARTEN } from '../src/scenes/kaarten.ts';
 import { NIVEAU_VAN } from '../src/scenes/niveaus.ts';
 
@@ -49,5 +51,23 @@ describe('de duiker', () => {
     oud.gasten = oud.gasten.filter((g: { id: string }) => g.id !== DUIKER);
     expect(leesFamilie(oud)).toEqual(DEMOFAMILIE);
     expect(leesFamilie({ ...oud, gasten: [] }).gasten).toEqual([]);
+  });
+});
+
+describe('zwemkleding', () => {
+  const boot = nat.find((k) => k.id === 'woonboot-7')!;
+  const water = boot.kamerVan.findIndex((_, c) => isWater(boot, c)), droog = boot.kamerVan.findIndex((_, c) => !isWater(boot, c));
+  it('draagt iedereen die in het water is neergezet, met dezelfde bril, baard en hoed', () => {
+    for (const l of [...DEMOFAMILIE.leden, ...DEMOFAMILIE.gasten]) {
+      const u = kleedVoor(boot, l.id, l.uiterlijk, water);
+      expect(UITDEEL).toContain(u.kleding);
+      expect(kenmerkenVan(u)).toEqual(kenmerkenVan(l.uiterlijk));
+      expect(kleedVoor(boot, l.id, l.uiterlijk, water)).toBe(u);
+    }
+  });
+  it('verklapt niets: op het droge en zolang iemand nergens staat verandert er niets', () => {
+    const { id, uiterlijk: u } = DEMOFAMILIE.leden[0]!;
+    expect(kleedVoor(boot, id, u, undefined)).toBe(u);
+    expect(kleedVoor(boot, id, u, droog)).toBe(u);
   });
 });
